@@ -1,28 +1,22 @@
 {
-  "surum": "1.20.0",
-  "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-Kurulum-1.20.0.exe",
-  "sha256": "4be04d55904d98ae7d49e58c63e5c7cf35c117d217a3281d8f1be351d02c4f6e",
+  "surum": "1.20.1",
   "dosyalar": {
-    "win32-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-Kurulum-1.20.0.exe",
-      "sha256": "4be04d55904d98ae7d49e58c63e5c7cf35c117d217a3281d8f1be351d02c4f6e"
-    },
     "linux-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-1.20.0-linux-x64.deb",
-      "sha256": "d86ecc054e2d63a50016ddc2aa8478c7fc176ba7a35230f47299fa9e0e001b6d"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-1.20.1-linux-x64.deb",
+      "sha256": "aaec1ffcc58779e114cf48dc6ffb550c6f10fbea7446394655d764074db3f9f0"
     },
     "darwin-arm64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-1.20.0-mac-arm64.dmg",
-      "sha256": "4903583d0ce3035eb8854da28f50a8076f252ffe3ecb9e312d2d695537ac8fbc"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-1.20.1-mac-arm64.dmg",
+      "sha256": "cf190ef101654bab50000589f0f3d346f3a2e6131ee7035a2021eb04ae40e8b7"
     },
     "darwin-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-1.20.0-mac-x64.dmg",
-      "sha256": "65e4edcd9a1c2f914451a9f0fc27899354515f81a2bdd8535164a21075d36f71"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-1.20.1-mac-x64.dmg",
+      "sha256": "6527754f3bdc63e2ed9543a66265c5dde2df0e4c3cd9b19cc21b583d2f020e78"
     }
   },
   "notlar": "### Yeni\n\n- **256-Bit Sıfır-Sızıntılı P2P Telefon Senkronizasyonu ve Karekod Eşleştirme:** **Ayarlar > Telefon (P2P)** sayfasından karekod oluşturup [nogai.com.tr](https://nogai.com.tr) PWA ekranından okutarak bilgisayarınızı telefonunuzla yönetin. 256-bit anahtar yalnızca PC kasasında ve telefonunuzda durur; P2P açıldığı saniye sunucu devreden çıkar.\n- **Üst çubukta telefon kontrolü güvenlik bildirimi:** Eşli telefon varken üst başlık çubuğunda her zaman kırmızı bildirim (\"Bu NogAi telefon tarafından da kontrol ediliyor\") görünür; kendi eşliğiniz değilse tek tıkla **Bağlantıyı Kopar** diyebilirsiniz.\n- **Dosya bazlı artımlı güncelleme:** NogAi Studio içinden **Güncelleme al** dediğinizde tüm proje/kurulum silinip yeniden yüklenmez; yalnızca değişen dosyalar (`NogAiStudio-Fark-1.20.1.zip`) yerinde güncellenir.\n",
   "fark": {
-    "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-Fark-1.20.0.zip",
-    "sha256": "39c8f9c1c97cd9fa920848c166838ab4c1ca6028060333ce1e5ad33d954533e3"
+    "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-Fark-1.20.1.zip",
+    "sha256": "37f6fad63cb058c5ca23a411f191680abe1441d572d166b4fda1b1f87590045d"
   }
 }
