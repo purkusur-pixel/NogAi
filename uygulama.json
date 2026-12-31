@@ -1,11 +1,17 @@
 {
   "surum": "1.20.1",
-  "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-Guncelleme-1.19.0-1.20.1.exe",
-  "sha256": "d7a71ebd89591f794c722da084a0313a98e6a3ba3bf24ca5c1e8038f9198f04b",
   "dosyalar": {
-    "win32-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-Guncelleme-1.19.0-1.20.1.exe",
-      "sha256": "d7a71ebd89591f794c722da084a0313a98e6a3ba3bf24ca5c1e8038f9198f04b"
+    "linux-x64": {
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-1.20.1-linux-x64.deb",
+      "sha256": "aaec1ffcc58779e114cf48dc6ffb550c6f10fbea7446394655d764074db3f9f0"
+    },
+    "darwin-arm64": {
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-1.20.1-mac-arm64.dmg",
+      "sha256": "6efaac567fbc19af330017032614e7e73c2a2060e4c4968fbfbe118409561ae2"
+    },
+    "darwin-x64": {
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.1/NogAiStudio-1.20.1-mac-x64.dmg",
+      "sha256": "811ddaf64f230c0892de951a5030680e9743d8332d03d2140c660e64f0f631ce"
     }
   },
   "notlar": "### Yeni\n\n- **256-Bit Sıfır-Sızıntılı P2P Telefon Senkronizasyonu ve Karekod Eşleştirme:** **Ayarlar > Telefon (P2P)** sayfasından karekod oluşturup [nogai.com.tr](https://nogai.com.tr) PWA ekranından okutarak bilgisayarınızı telefonunuzla yönetin. 256-bit anahtar yalnızca PC kasasında ve telefonunuzda durur; P2P açıldığı saniye sunucu devreden çıkar.\n- **Üst çubukta telefon kontrolü güvenlik bildirimi:** Eşli telefon varken üst başlık çubuğunda her zaman kırmızı bildirim (\"Bu NogAi telefon tarafından da kontrol ediliyor\") görünür; kendi eşliğiniz değilse tek tıkla **Bağlantıyı Kopar** diyebilirsiniz.\n- **Dosya bazlı artımlı güncelleme:** NogAi Studio içinden **Güncelleme al** dediğinizde tüm proje/kurulum silinip yeniden yüklenmez; yalnızca değişen dosyalar (`NogAiStudio-Fark-1.20.1.zip`) yerinde güncellenir.\n",
