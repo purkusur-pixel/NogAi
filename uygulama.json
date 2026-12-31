@@ -1,24 +1,9 @@
 {
-  "surum": "1.19.4",
-  "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-Kurulum-1.19.4.exe",
-  "sha256": "ef3a2be3275b56525d623021a9d163538f438dd6be22a075c1cdafd2a25c5a7b",
-  "dosyalar": {
-    "win32-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-Kurulum-1.19.4.exe",
-      "sha256": "ef3a2be3275b56525d623021a9d163538f438dd6be22a075c1cdafd2a25c5a7b"
-    },
-    "linux-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-linux-x64.deb",
-      "sha256": "ed84a5c653743372236a162bfedc2ab1706e938318e39a947986a62a70565609"
-    },
-    "darwin-arm64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-mac-arm64.dmg",
-      "sha256": "2aa180d9cb5134bf832f0b24379e9bce0a348494642a2480b215072becc5e21a"
-    },
-    "darwin-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-mac-x64.dmg",
-      "sha256": "801e2a093166bb87e192a1ef5261ecb2342139742496d7336127bc120db3eae7"
-    }
-  },
-  "notlar": "### Düzeltilen\n\n- **Program içinden küçük güncelleme \"Kurulu dosyalar bu küçük güncellemeye uymuyor\" diyerek duruyordu.** Program ilk açılışta kendi önbellek dosyalarını yeniden yazıyor, güncelleme de bunları bozulmuş dosya sanıyordu. Artık önbellek denetlenmez; güncelleme 1 MB kadar iner ve yalnızca değişen dosyaları yazar.\n- Küçük güncelleme bir kez uymazsa yalnızca o sürüm tam paketle kurulur, sonraki sürümde yine küçük güncelleme denenir.\n\n### Değişen\n\n- Güncelleme ekranı dosyaları tek tek sıralamak yerine ne yaptığını yazar: karşılaştırma, değişen dosyaları yazma, denetleme, yerine koyma. Sorun çıkarsa hangi dosyadan kaynaklandığını gösterir.\n\n---\n\nNogAi Studio, Türkçe yazarak iş yaptırdığınız bir yapay zekâ programıdır. Seçtiğiniz klasörde çalışır; belge, sunu, tablo, görsel, video ve web sitesi hazırlar.\n\n**Kullanmak için Evren API anahtarı gerekir.** Anahtarı [evren.ssyz.org.tr](https://evren.ssyz.org.tr) adresinden alıp programa bir kez girersiniz. Anahtarınız yoksa onun yerine kendi ChatGPT, Gemini veya Copilot hesabınızı [bağlayabilirsiniz](https://github.com/purkusur-pixel/NogAi#evren-api-yerine-kendi-hesab%C4%B1n%C4%B1z).\n\n## Hangi dosyayı indirmeliyim?\n\n| Bilgisayarınız | Dosya |\n|---|---|\n| Windows 10 veya 11 | `NogAiStudio-Kurulum-1.19.4.exe` |\n| Mac, M1 ve sonrası | `NogAiStudio-1.19.4-mac-arm64.dmg` |\n| Mac, Intel | `NogAiStudio-1.19.4-mac-x64.dmg` |\n| Ubuntu 22.04+, Debian 12+ | `NogAiStudio-1.19.4-linux-x64.deb` |\n\nListede görünen `NogAiStudio-Guncelleme-…` dosyasını elle indirmeyin. Windows'ta kurulu program, güncellenirken onu kendisi alır.\n\nGitHub'ın kendiliğinden eklediği \"Source code\" dosyaları program değildir, indirmeniz gerekmez. Kurulum adımları [ana sayfada](https://github.com/purkusur-pixel/NogAi#kurulum) yazıyor.\n\n## Bilmeniz gerekenler\n\n- Kurulum dosyaları ücretli geliştirici imzası taşımaz, Windows ve Mac ilk açılışta uyarı verir. Ne yapacağınız [kurulum bölümünde](https://github.com/purkusur-pixel/NogAi#kurulum) yazıyor.\n- Program "
+  "surum": "1.20.0",
+  "dosyalar": {},
+  "notlar": "### Yeni\n\n- **256-Bit Sıfır-Sızıntılı P2P Telefon Senkronizasyonu ve Karekod Eşleştirme:** **Ayarlar > Telefon (P2P)** sayfasından karekod oluşturup [nogai.com.tr](https://nogai.com.tr) PWA ekranından okutarak bilgisayarınızı telefonunuzla yönetin. 256-bit anahtar yalnızca PC kasasında ve telefonunuzda durur; P2P açıldığı saniye sunucu devreden çıkar.\n- **Üst çubukta telefon kontrolü güvenlik bildirimi:** Eşli telefon varken üst başlık çubuğunda her zaman kırmızı bildirim (\"Bu NogAi telefon tarafından da kontrol ediliyor\") görünür; kendi eşliğiniz değilse tek tıkla **Bağlantıyı Kopar** diyebilirsiniz.\n- **Dosya bazlı artımlı güncelleme:** NogAi Studio içinden **Güncelleme al** dediğinizde tüm proje/kurulum silinip yeniden yüklenmez; yalnızca değişen dosyalar (`NogAiStudio-Fark-1.20.0.zip`) yerinde güncellenir.\n",
+  "fark": {
+    "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.0/NogAiStudio-Fark-1.20.0.zip",
+    "sha256": "39c8f9c1c97cd9fa920848c166838ab4c1ca6028060333ce1e5ad33d954533e3"
+  }
 }
