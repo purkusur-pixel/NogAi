@@ -2,6 +2,13 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.20.2 (1 Ocak 2027)
+
+### Yeni
+
+- **Antigravity Tam Kontrol MCP Köprüsü (`nogai-kontrol`):** **Ayarlar > Antigravity (MCP)** sayfasından tek tıkla kurulan yerel MCP sunucusu ve `araclar/nogai_kontrol.py` Python SDK'sı ile NogAi Studio artık Antigravity ve dış kodlar tarafından tamamen kontrol edilebilir: sohbet/ajan yönetimi, onay ve Turbo kontrolü, 55+ skill çalıştırma ve yeni Python skill'i oluşturma, model/API ayarları, proje yönetimi, artımlı güncelleme ve canlı JavaScript/VS Code API çalıştırma (`nogai_kod_calistir`).
+- **Çevrimdışı kontrol ve soğuk başlatma:** NogAi Studio kapalıyken bile MCP araçları kayıtlı sohbetleri, ayarları ve skill'leri yönetir; canlı görev çağrıldığında NogAi Studio'yu otomatik başlatır ve 127.0.0.1 üzerinde 256-bit tek kullanımlık Bearer belirteciyle bağlanır.
+
 ## 1.20.1 (1 Ocak 2027)
 
 ### Yeni

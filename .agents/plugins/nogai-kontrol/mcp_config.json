@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "nogai-kontrol": {
+      "command": "C:/Users/PC/AppData/Local/Programs/NogAi Studio/NogAi Studio.exe",
+      "args": [
+        "c:/Users/PC/Desktop/sporyazilimlari/nogai/.agents/plugins/nogai-kontrol/server/index.js"
+      ],
+      "env": {
+        "ELECTRON_RUN_AS_NODE": "1",
+        "NOGAI_KAYNAK_KOK": "c:/Users/PC/Desktop/sporyazilimlari/nogai"
+      }
+    }
+  }
+}

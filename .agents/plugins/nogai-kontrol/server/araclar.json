@@ -1,0 +1,713 @@
+{
+  "surum": "1.20.2",
+  "araclar": [
+    {
+      "name": "nogai_durum",
+      "description": "NogAi Studio'nun anlık tam durumunu döndürür: kurulu sürüm, canlı bağlantı, açık proje klasörü, aktif sohbet, meşguliyet, bekleyen onaylar, seçili sağlayıcı/model, Turbo, açık skill sayısı, RAG, görsel motoru, telefon P2P ve güncelleme bilgisi.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ayrinti": {
+            "type": "boolean",
+            "description": "True ise açık skill'lerin ve son sohbetlerin tam listesini de ekler"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nogai_uygulama_yonet",
+      "description": "NogAi Studio masaüstü uygulamasının yaşam döngüsünü ve pencere görünümünü yönetir: kapalıysa başlatır, pencereyi yeniden yükler, odaklar, belirli bir ayar/araç sayfasını açar, kurulu sürümü kaynaktan yamalar veya uygulamayı kapatır.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Yapılacak işlem",
+            "enum": [
+              "baslat",
+              "yeniden_yukle",
+              "odakla",
+              "ajan_ekrani",
+              "ayarlar_ac",
+              "terminal_ac",
+              "dosya_ac",
+              "kurulu_yamala",
+              "kapat"
+            ]
+          },
+          "klasor": {
+            "type": "string",
+            "description": "eylem='baslat' için açılacak çalışma klasörü (isteğe bağlı)"
+          },
+          "bolum": {
+            "type": "string",
+            "description": "eylem='ayarlar_ac' için ayar sekmesi (model, modeller, gorsel, telefon, depo, skiller, masaustu, antigravity, belgeler, ajan, kilavuz, guncelleme)"
+          },
+          "yol": {
+            "type": "string",
+            "description": "eylem='dosya_ac' için açılacak dosya yolu"
+          },
+          "dis": {
+            "type": "boolean",
+            "description": "eylem='dosya_ac' için işletim sisteminin varsayılan programıyla aç"
+          },
+          "bekle_sn": {
+            "type": "integer",
+            "description": "eylem='baslat' için canlı MCP köprüsünün hazır olmasını bekleme süresi (varsayılan 25 sn)"
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_guncelleme",
+      "description": "NogAi Studio uygulama ve skill güncellemelerini denetler, artımlı/tam güncellemeyi uygular, GitHub skill paketlerini günceller veya NogAi kaynak deposunda yeni sürüm paketlerini (NogAiStudio-Fark, uygulama.json, katalog.json) üretir.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Güncelleme işlemi",
+            "enum": [
+              "denetle",
+              "uygula",
+              "skilleri_guncelle",
+              "skill_paket_kur",
+              "surum_paketle"
+            ]
+          },
+          "skill_id": {
+            "type": "string",
+            "description": "eylem='skill_paket_kur' için katalogdan kurulacak skill kimliği"
+          },
+          "yeniden_yukle": {
+            "type": "boolean",
+            "description": "eylem='uygula' sonrası pencere otomatik yenilensin mi (varsayılan true)"
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_sohbet_listele",
+      "description": "NogAi Studio'daki tüm sohbet oturumlarını listeler veya metin/başlık/klasöre göre arar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "arama": {
+            "type": "string",
+            "description": "Başlık veya mesaj içeriğinde aranacak metin (isteğe bağlı)"
+          },
+          "klasor": {
+            "type": "string",
+            "description": "Yalnızca bu proje klasörüne ait sohbetleri filtrele (isteğe bağlı)"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Döndürülecek en çok sohbet sayısı (varsayılan 30, en çok 200)"
+          },
+          "bas": {
+            "type": "integer",
+            "description": "Sayfalama başlangıç sırası (varsayılan 0)"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nogai_sohbet_oku",
+      "description": "Belirtilen (veya şu an açık olan) NogAi sohbetinin mesajlarını, ajan düşüncelerini, araç çağrılarını, plan adımlarını, kod farklarını ve bekleyen onay kartlarını okur.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Sohbet kimliği (boş bırakılırsa aktif sohbet okunur)"
+          },
+          "markdown": {
+            "type": "boolean",
+            "description": "True ise sohbeti okunabilir Markdown raporu olarak döndürür"
+          },
+          "son_kac_oge": {
+            "type": "integer",
+            "description": "Yalnızca son N öğeyi getir (varsayılan 50, tümü için 0)"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nogai_sohbet_gonder",
+      "description": "NogAi Studio ajanına yeni mesaj/görev gönderir ve isteğe bağlı olarak tamamlanana (veya onay isteyene) kadar bekler. Yeni sohbet açabilir, dosya ekleyebilir, o tur için model/kip/Turbo seçebilir ve onayları otomatik geçebilir.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metin": {
+            "type": "string",
+            "description": "NogAi ajanına gönderilecek mesaj veya görev yönergesi"
+          },
+          "ekler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sohbete eklenecek dosyaların tam veya çalışma klasörüne göre yolları"
+          },
+          "yeni_sohbet": {
+            "type": "boolean",
+            "description": "Göndermeden önce yeni boş sohbet aç"
+          },
+          "sohbet_id": {
+            "type": "string",
+            "description": "Mesaj gönderilecek mevcut sohbet kimliği (isteğe bağlı)"
+          },
+          "turbo": {
+            "type": "boolean",
+            "description": "Göndermeden önce Turbo kipini aç/kapat (isteğe bağlı)"
+          },
+          "kip": {
+            "type": "string",
+            "description": "Çalışma biçimi (isteğe bağlı)",
+            "enum": [
+              "planlama",
+              "onayli",
+              "hizli"
+            ]
+          },
+          "calisma": {
+            "type": "string",
+            "description": "Çalışma alanı türü (isteğe bağlı)",
+            "enum": [
+              "akademik",
+              "kod"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Bu istek için geçilecek model adı (isteğe bağlı)"
+          },
+          "otomatik_onayla": {
+            "type": "boolean",
+            "description": "Bu tur boyunca çıkan onay kartlarını takılmadan otomatik onayla (varsayılan: Antigravity izin kipine uyar)"
+          },
+          "otomatik_baslat": {
+            "type": "boolean",
+            "description": "NogAi Studio kapalıysa otomatik başlatıp mesajı gönder (varsayılan true)"
+          },
+          "bekle": {
+            "type": "boolean",
+            "description": "Yanıt tamamlanana veya onay bekleyene dek bekle (varsayılan true)"
+          },
+          "bekleme_sn": {
+            "type": "integer",
+            "description": "En çok bekleme süresi, saniye (varsayılan 120; aşılırsa ajan arkada çalışmaya devam eder)"
+          }
+        },
+        "required": [
+          "metin"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_sohbet_yonet",
+      "description": "NogAi sohbetlerini yönetir: yeni sohbet açar, başka sohbete geçer, çalışan ajanı durdurur, sohbeti yeniden adlandırır/siler, tek bir dosya farkını veya tüm Turbo turunu geri alır, mesaj kutusuna taslak yazar veya debug raporunu okur.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Sohbet işlemi",
+            "enum": [
+              "yeni",
+              "ac",
+              "durdur",
+              "adlandir",
+              "sil",
+              "fark_oku",
+              "fark_geri_al",
+              "turbo_geri_al",
+              "taslak_yaz",
+              "debug_oku"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Sohbet kimliği, fark kimliği (fark_id), Turbo yedek kimliği (turbo_id) veya debug kimliği"
+          },
+          "baslik": {
+            "type": "string",
+            "description": "eylem='adlandir' için yeni sohbet başlığı"
+          },
+          "metin": {
+            "type": "string",
+            "description": "eylem='taslak_yaz' için sohbet kutusuna yazılacak taslak metin"
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_onay_yonet",
+      "description": "NogAi Studio'da bekleyen kullanıcı onay kartlarını listeler, kodla onaylar/reddeder veya Turbo modunu diyalog takılmadan açıp kapatır.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Onay veya Turbo işlemi",
+            "enum": [
+              "listele",
+              "yanitla",
+              "turbo"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "eylem='yanitla' için onay kimliği (tüm bekleyen onayları yanıtlamak için 'hepsi')"
+          },
+          "izin": {
+            "type": "boolean",
+            "description": "eylem='yanitla' için true=izin ver, false=reddet"
+          },
+          "hep": {
+            "type": "boolean",
+            "description": "eylem='yanitla' için bu sohbette aynı hedefe hep izin ver"
+          },
+          "not": {
+            "type": "string",
+            "description": "eylem='yanitla' için ajana iletilecek ek açıklama/düzeltme notu"
+          },
+          "acik": {
+            "type": "boolean",
+            "description": "eylem='turbo' için Turbo modu açık (true) veya kapalı (false)"
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_proje_yonet",
+      "description": "NogAi Studio'daki çalışma klasörlerini (projeleri), proje hafızasını (NOGAI.md), proje gereksinimlerini ve ajan ekranı sayfalarını (Literatür, Kaynakça, Makale, Veri Analizi, Dosyalar, Proje) yönetir.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Proje işlemi",
+            "enum": [
+              "listele",
+              "ac",
+              "hafiza_oku",
+              "hafiza_yaz",
+              "gereksinim",
+              "dosyalar",
+              "ekran_cagir"
+            ]
+          },
+          "klasor": {
+            "type": "string",
+            "description": "eylem='ac' için açılacak klasörün tam yolu"
+          },
+          "pencere_yenile": {
+            "type": "boolean",
+            "description": "eylem='ac' için VS Code penceresini o klasörle yeniden aç (varsayılan true)"
+          },
+          "icerik": {
+            "type": "string",
+            "description": "eylem='hafiza_yaz' için NOGAI.md içeriği"
+          },
+          "ekle": {
+            "type": "boolean",
+            "description": "eylem='hafiza_yaz' için mevcut NOGAI.md sonuna madde olarak ekle"
+          },
+          "yol": {
+            "type": "string",
+            "description": "eylem='dosyalar' için alt klasör yolu"
+          },
+          "yontem": {
+            "type": "string",
+            "description": "eylem='ekran_cagir' için ekran.js YONTEM adı (ör. literatur, ara, kaynakca, veriDosyalari, veriTani, veriIsle, makale, makaleIsle, paketTara)"
+          },
+          "veri": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_arac_calistir",
+      "description": "NogAi Studio'nun herhangi bir yerleşik ajan aracını (dosya_oku, dosya_yaz, dosya_duzenle, komut_calistir, belge_ara, depo_gonder, gorsel_uret_yerel, is_bolustur vb.) veya kurulu 55+ skill'in herhangi bir aracını doğrudan çalıştırır.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "arac": {
+            "type": "string",
+            "description": "Çalıştırılacak yerleşik araç veya skill aracı adı (ör. 'dosya_listele', 'komut_calistir', 'word_yaz', 'slayt_olustur', 'akademik_ara'). Tüm listeyi görmek için 'ara_listele' verin."
+          },
+          "girdi": {
+            "type": "object",
+            "properties": {}
+          },
+          "klasor": {
+            "type": "string",
+            "description": "Aracın çalışacağı proje klasörü (boşsa NogAi Studio açık klasörü kullanılır)"
+          },
+          "otomatik_baslat": {
+            "type": "boolean",
+            "description": "NogAi Studio kapalıysa otomatik başlatıp aracı çalıştır (varsayılan true)"
+          },
+          "bekleme_sn": {
+            "type": "integer",
+            "description": "Aracın tamamlanmasını bekleme süresi, saniye (varsayılan 55; uzarsa is_no döner)"
+          }
+        },
+        "required": [
+          "arac"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_skill_yonet",
+      "description": "NogAi Studio'daki tüm hazır ve özel skill'leri yönetir: listeler, yönerge ve araç şemalarını okur, etkinleştirir/kapatır, isteğe bağlı skill'i indirip hazırlar, Python kütüphanelerini kurar, skill ayarlarını/anahtarlarını yazar, sıfırdan yeni Python skill'i oluşturur, içe aktarır, .evrenskill olarak paketler veya siler.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Skill işlemi",
+            "enum": [
+              "listele",
+              "oku",
+              "etkinlestir",
+              "kapat",
+              "hazirla",
+              "kutuphane_kur",
+              "ayar_yaz",
+              "olustur",
+              "ice_aktar",
+              "paketle",
+              "sil",
+              "yenile"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Skill kimliği (ör. akademik-arama, veri-analizi, blender-modeli)"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "eylem='oku' için skill içindeki belirli bir dosya (ör. scripts/word.py)"
+          },
+          "ayar_ad": {
+            "type": "string",
+            "description": "eylem='ayar_yaz' için ayar veya gizli anahtar adı"
+          },
+          "ayar_deger": {
+            "type": "string",
+            "description": "eylem='ayar_yaz' için yeni değer"
+          },
+          "baslik": {
+            "type": "string",
+            "description": "eylem='olustur' için skill görünen adı"
+          },
+          "aciklama": {
+            "type": "string",
+            "description": "eylem='olustur' için modelin skill'i ne zaman seçeceğini anlatan açıklama"
+          },
+          "kod": {
+            "type": "string",
+            "description": "eylem='olustur' için tip notasyonlu Python kodu"
+          },
+          "yonerge": {
+            "type": "string",
+            "description": "eylem='olustur' için SKILL.md kullanım yönergesi"
+          },
+          "gereksinimler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "eylem='olustur' için gereken pip paketleri"
+          },
+          "kaynak": {
+            "type": "string",
+            "description": "eylem='ice_aktar' için .evrenskill/.zip yolu, klasör yolu veya GitHub https adresi"
+          },
+          "hedef": {
+            "type": "string",
+            "description": "eylem='paketle' için kaydedilecek .evrenskill dosya yolu"
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_ayar_ve_model",
+      "description": "NogAi Studio'nun tüm ayarlarını, sağlayıcılarını (Evren, OpenAI, Gemini, Claude, Ollama, Antigravity CLI, Codex, Copilot, OmniRoute, özel API), aktif modelini, çalışma/onay kiplerini, RAG ve görsel motoru ayarlarını okur veya değiştirir.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eylem": {
+            "type": "string",
+            "description": "Ayar/model işlemi",
+            "enum": [
+              "oku",
+              "yaz",
+              "baglanti_dene",
+              "modelleri_getir",
+              "saglayici_ekle",
+              "saglayici_sil",
+              "ozel_model_olustur",
+              "ollama_durum"
+            ]
+          },
+          "saglayici": {
+            "type": "string",
+            "description": "Seçilecek veya düzenlenecek sağlayıcı kimliği (ör. evren, openai, gemini, anthropic, ollama, agy-yerel, codex-yerel, copilot-yerel, omniroute)"
+          },
+          "model": {
+            "type": "string",
+            "description": "Seçilecek model adı (veya otomatik)"
+          },
+          "base_url": {
+            "type": "string",
+            "description": "Sağlayıcı API adresi (isteğe bağlı)"
+          },
+          "api_anahtari": {
+            "type": "string",
+            "description": "İşletim sistemi kasasına kaydedilecek API anahtarı (boş metin verilirse siler)"
+          },
+          "gorsel_okur": {
+            "type": "boolean",
+            "description": "Seçili model görsel okuyabiliyor mu"
+          },
+          "yer": {
+            "type": "string",
+            "description": "Ana çalışma yeri",
+            "enum": [
+              "api",
+              "yerel"
+            ]
+          },
+          "kip": {
+            "type": "string",
+            "description": "Planlama kipi",
+            "enum": [
+              "planlama",
+              "onayli",
+              "hizli"
+            ]
+          },
+          "calisma": {
+            "type": "string",
+            "description": "Çalışma kipi",
+            "enum": [
+              "akademik",
+              "kod"
+            ]
+          },
+          "onay_kipi": {
+            "type": "string",
+            "description": "Dosya değişiklik onayı",
+            "enum": [
+              "sor",
+              "duzenlemeler"
+            ]
+          },
+          "sicaklik": {
+            "type": "number",
+            "description": "Model sıcaklığı (0 - 2)"
+          },
+          "en_cok_adim": {
+            "type": "integer",
+            "description": "Bir turda en çok ajan adımı (1 - 500)"
+          },
+          "cikti_klasoru": {
+            "type": "string",
+            "description": "Üretilen dosyaların klasörü"
+          },
+          "gunluk_sinir": {
+            "type": "integer",
+            "description": "Günlük ana model token sınırı (0 = sınırsız)"
+          },
+          "yerel_baglam": {
+            "type": "integer",
+            "description": "Yerel model bağlam boyu (12288, 16384, 32768, 65536)"
+          },
+          "yerel_disari": {
+            "type": "boolean",
+            "description": "Yereldeyken ek işler API'ye çıkabilsin mi"
+          },
+          "tema": {
+            "type": "string",
+            "description": "Uygulama teması",
+            "enum": [
+              "koyu",
+              "acik",
+              "sistem"
+            ]
+          },
+          "rag_motor": {
+            "type": "string",
+            "description": "Belge arama motoru",
+            "enum": [
+              "kapali",
+              "basit",
+              "raganything"
+            ]
+          },
+          "ekip_acik": {
+            "type": "boolean",
+            "description": "Modellerin iş bölümü açık mı"
+          },
+          "ad": {
+            "type": "string",
+            "description": "eylem='saglayici_ekle' veya 'ozel_model_olustur' için ad"
+          },
+          "yonerge": {
+            "type": "string",
+            "description": "eylem='ozel_model_olustur' için kalıcı sistem yönergesi"
+          }
+        },
+        "required": [
+          "eylem"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_kod_calistir",
+      "description": "NogAi Studio'nun canlı Extension Host ortamında doğrudan JavaScript/VS Code API kodu çalıştırır, herhangi bir VS Code komutunu tetikler veya iç panel/ekran RPC yöntemlerini çağırır. Tam ve sınırsız kod kontrolü sağlar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tur": {
+            "type": "string",
+            "description": "Çalıştırma türü",
+            "enum": [
+              "js",
+              "vscode_komut",
+              "panel_yontem",
+              "ekran_yontem"
+            ]
+          },
+          "kod": {
+            "type": "string",
+            "description": "tur='js' için async fonksiyon gövdesi. Erişilebilir değişkenler: o, vscode, sohbet, ayarlar, skiller, rag, gorsel, depolar, site, telefon, antigravity, panel, duzen, Ajan, fs, path, os, parametreler. Sonucu 'return ...' ile döndürün."
+          },
+          "komut": {
+            "type": "string",
+            "description": "tur='vscode_komut' için VS Code komut kimliği (ör. 'evren.yeniSohbet', 'workbench.action.reloadWindow')"
+          },
+          "argumanlar": {
+            "type": "array",
+            "items": {},
+            "description": "tur='vscode_komut' için komut argümanları"
+          },
+          "yontem": {
+            "type": "string",
+            "description": "tur='panel_yontem' veya 'ekran_yontem' için yöntem adı"
+          },
+          "parametreler": {
+            "type": "object",
+            "properties": {}
+          },
+          "otomatik_baslat": {
+            "type": "boolean",
+            "description": "NogAi Studio kapalıysa otomatik başlatıp kodu çalıştır (varsayılan true)"
+          }
+        },
+        "required": [
+          "tur"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "nogai_is_durumu",
+      "description": "Uzun süren ve is_no döndüren arka plan NogAi araç/sohbet işleminin güncel durumunu veya tamamlanan sonucunu alır.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "is_no": {
+            "type": "string",
+            "description": "Önceki çağrının döndürdüğü iş numarası"
+          },
+          "bekleme_sn": {
+            "type": "integer",
+            "description": "Sonuç hazır değilse beklenecek saniye (varsayılan 45)"
+          }
+        },
+        "required": [
+          "is_no"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -178,6 +178,10 @@ Google'ın [kuralları](https://antigravity.google/docs/faq/), değiştirilmemi�
 - `agy` ilk açılışta Google girişini tarayıcıda ister. Kişisel Google hesabı yeterlidir, ücretli plan daha yüksek sınır verir.
 - Aynı giriş, **Gemini'ye sor** skill'inde Gemini API anahtarı olmadan da kullanılır.
 
+### Antigravity'den NogAi Studio'yu kodla kontrol etme (MCP)
+
+NogAi Studio, **Ayarlar > Antigravity (MCP)** sayfasındaki **Antigravity'ye ekle** düğmesiyle kendini Antigravity'ye `nogai-kontrol` MCP sunucusu olarak ekler. 14 araçla sohbet, ajan, onay, Turbo, skill, model/API ayarı, proje, güncelleme ve canlı JS/VS Code API kontrolü yapılabilir. Depodaki `NogAi-Antigravity-Kur.bat` dosyası aynı eklentiyi `~/.gemini/config/plugins/nogai-kontrol` klasörüne kurar. Python'dan kullanmak için `araclar/nogai_kontrol.py` içindeki `NogAiClient` sınıfına bakın.
+
 ### Claude hesabınız varsa: Claude Desktop
 
 Claude'da yön terstir. Claude Desktop'ta yazarsınız, işi bilgisayarınızdaki NogAi Studio'nun skill'leri yapar. Claude hesabınız Claude Desktop'ta kalır, NogAi Studio girişinizi görmez.

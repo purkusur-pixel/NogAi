@@ -22,9 +22,9 @@ DEPO = "purkusur-pixel/NogAi"
 
 SURUM_NOTU = f"""### Yeni
 
-- **256-Bit Sıfır-Sızıntılı P2P Telefon Senkronizasyonu ve Karekod Eşleştirme:** **Ayarlar > Telefon (P2P)** sayfasından karekod oluşturup [nogai.com.tr](https://nogai.com.tr) PWA ekranından okutarak bilgisayarınızı telefonunuzla yönetin. 256-bit anahtar yalnızca PC kasasında ve telefonunuzda durur; P2P açıldığı saniye sunucu devreden çıkar.
-- **Üst çubukta telefon kontrolü güvenlik bildirimi:** Eşli telefon varken üst başlık çubuğunda her zaman kırmızı bildirim ("Bu NogAi telefon tarafından da kontrol ediliyor") görünür; kendi eşliğiniz değilse tek tıkla **Bağlantıyı Kopar** diyebilirsiniz.
-- **Dosya bazlı artımlı güncelleme:** NogAi Studio içinden **Güncelleme al** dediğinizde tüm proje/kurulum silinip yeniden yüklenmez; yalnızca değişen dosyalar (`NogAiStudio-Fark-{SURUM}.zip`) yerinde güncellenir.
+- **Antigravity Tam Kontrol MCP Köprüsü (`nogai-kontrol`):** **Ayarlar > Antigravity (MCP)** sayfasından tek tıkla Antigravity'ye ekleyin; NogAi Studio'nun sohbetlerini, ajanını, onaylarını, Turbo kipini, 55+ skill'ini, model/API ayarlarını, projelerini, güncellemelerini ve canlı JS/VS Code API otomasyonunu (`nogai_kod_calistir`) kodla %100 kontrol edin.
+- **Çevrimdışı MCP & Python SDK (`araclar/nogai_kontrol.py`):** NogAi Studio kapalıyken bile MCP sunucusu yanıt verir, gerektiğinde uygulamayı otomatik başlatır ve 127.0.0.1 üzerinde 256-bit Bearer korumalı köprüye bağlanır.
+- **Dosya bazlı artımlı güncelleme (`NogAiStudio-Fark-{SURUM}.zip`):** Yalnızca değişen dosyalar yerinde güncellenir; ayarlar, anahtarlar ve sohbetler korunur.
 """
 
 
@@ -157,13 +157,16 @@ def depo_paketle(fark_ozet: str, exe_ad: str = "", exe_ozet: str = "") -> tuple[
         ".gitignore",
         "GUNCELLEME-NOTLARI.md",
         "LICENSE",
+        "NogAi-Antigravity-Kur.bat",
         "README.md",
         "araclar/katalog.py",
+        "araclar/nogai_kontrol.py",
+        "araclar/nogai_mcp.js",
         "araclar/surum_paketle.py",
         "simge.png",
         "uygulama.json",
     ]
-    for klasor in ("gorseller", "paketler"):
+    for klasor in ("gorseller", "paketler", ".agents"):
         d = KOK / klasor
         if d.exists():
             for f in sorted(d.rglob("*")):

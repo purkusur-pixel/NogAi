@@ -1,0 +1,18 @@
+{
+  "name": "nogai-kontrol",
+  "displayName": "NogAi Studio Tam Kontrol",
+  "version": "1.20.2",
+  "description": "NogAi Studio'yu Antigravity içinden kodla ve MCP araçlarıyla tamamen yönetin: sohbet, ajan, onaylar, Turbo, 55+ skill, model/API, proje ve güncelleme.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "NogAi Studio",
+    "url": "https://nogai.com.tr"
+  },
+  "homepage": "https://github.com/purkusur-pixel/NogAi",
+  "repository": "https://github.com/purkusur-pixel/NogAi",
+  "suggestedPrompts": [
+    "NogAi Studio'nun anlık durumunu, açık klasörünü ve aktif sohbetini göster",
+    "NogAi Studio'yu başlat, Turbo'yu aç ve açık klasörde görev çalıştır",
+    "NogAi Studio'daki açık skill'leri listele ve yeni bir Python skill'i ekle"
+  ]
+}
