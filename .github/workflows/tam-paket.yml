@@ -59,6 +59,10 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis p7zip-full
       - name: Windows tam kurulumunu derle ve yükle
         run: |
+          if gh release view "$ETIKET" --json assets --jq '.assets[].name' | grep -qx "NogAiStudio-Kurulum-${SURUM}.exe"; then
+            echo "NogAiStudio-Kurulum-${SURUM}.exe zaten yüklü, atlanıyor."
+            exit 0
+          fi
           mkdir -p /tmp/win-taban /tmp/win-cikti
           gh release download "$TABAN" --pattern "NogAiStudio-Kurulum-${TABAN_SURUM}.exe" --dir /tmp/win-taban
           7z x -y -o/tmp/win-acilan "/tmp/win-taban/NogAiStudio-Kurulum-${TABAN_SURUM}.exe" >/dev/null
@@ -97,6 +101,10 @@ jobs:
           ref: main
       - name: Linux .deb tam kurulumunu derle ve yükle
         run: |
+          if gh release view "$ETIKET" --json assets --jq '.assets[].name' | grep -qx "NogAiStudio-${SURUM}-linux-x64.deb"; then
+            echo "NogAiStudio-${SURUM}-linux-x64.deb zaten yüklü, atlanıyor."
+            exit 0
+          fi
           mkdir -p /tmp/deb-taban /tmp/deb-cikti
           gh release download "$TABAN" --pattern "NogAiStudio-${TABAN_SURUM}-linux-x64.deb" --dir /tmp/deb-taban
           dpkg-deb -R "/tmp/deb-taban/NogAiStudio-${TABAN_SURUM}-linux-x64.deb" /tmp/deb-acilan
@@ -136,13 +144,15 @@ jobs:
           ref: main
       - name: Mac .dmg tam kurulumunu derle ve yükle
         run: |
+          rm -rf /tmp/mac-taban /tmp/mac-bag /tmp/mac-stage /tmp/mac-cikti
           mkdir -p /tmp/mac-taban /tmp/mac-bag /tmp/mac-stage /tmp/mac-cikti
           gh release download "$TABAN" --pattern "NogAiStudio-${TABAN_SURUM}-${ARCH}.dmg" --dir /tmp/mac-taban
-          hdiutil attach -nobrowse -readonly -noautoopen -mountpoint /tmp/mac-bag "/tmp/mac-taban/NogAiStudio-${TABAN_SURUM}-${ARCH}.dmg"
+          yes | hdiutil attach -nobrowse -readonly -noautoopen -mountpoint /tmp/mac-bag "/tmp/mac-taban/NogAiStudio-${TABAN_SURUM}-${ARCH}.dmg"
           ditto "/tmp/mac-bag/NogAi Studio.app" "/tmp/mac-stage/NogAi Studio.app"
           hdiutil detach /tmp/mac-bag || hdiutil detach -force /tmp/mac-bag
+          chmod -R u+w "/tmp/mac-stage/NogAi Studio.app"
           rm -rf "/tmp/mac-stage/NogAi Studio.app/Contents/Resources/app/extensions/evren-ajan"
-          cp -a kaynak/extension "/tmp/mac-stage/NogAi Studio.app/Contents/Resources/app/extensions/evren-ajan"
+          cp -R kaynak/extension "/tmp/mac-stage/NogAi Studio.app/Contents/Resources/app/extensions/evren-ajan"
           python3 - <<'PY'
           import datetime, json, os, plistlib
           from pathlib import Path
@@ -156,7 +166,8 @@ jobs:
           pl["CFBundleVersion"] = os.environ["SURUM"]
           ip.write_bytes(plistlib.dumps(pl))
           PY
-          codesign --force --deep --sign - "/tmp/mac-stage/NogAi Studio.app"
+          xattr -cr "/tmp/mac-stage/NogAi Studio.app" || true
+          codesign --force --sign - "/tmp/mac-stage/NogAi Studio.app"
           ln -s /Applications /tmp/mac-stage/Applications
           hdiutil create -volname "NogAi Studio" -srcfolder /tmp/mac-stage -ov -format UDZO "/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg"
           gh release upload "$ETIKET" "/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg" --clobber
