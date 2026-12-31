@@ -1,0 +1,207 @@
+name: Tam paketleri derle (Win / Mac / Linux)
+# v1.20.0 ve sonraki her sürümde Windows .exe, Mac .dmg (ARM64 + Intel) ve Linux .deb tam kurulumlarını
+# taban paketten (v1.19.4) yalnızca kaynak/extension güncellenerek ~4 dakikada ücretsiz derler ve Releases'a yükler.
+on:
+  workflow_dispatch:
+    inputs:
+      etiket:
+        description: "Hedef sürüm etiketi (ör. v1.20.0)"
+        required: true
+        default: "v1.20.0"
+      taban:
+        description: "Taban tam kurulum sürümü"
+        required: true
+        default: "v1.19.4"
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tam-paket-${{ github.event.inputs.etiket || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      etiket: ${{ steps.bilgi.outputs.etiket }}
+      surum: ${{ steps.bilgi.outputs.surum }}
+      taban: ${{ steps.bilgi.outputs.taban }}
+      taban_surum: ${{ steps.bilgi.outputs.taban_surum }}
+    steps:
+      - id: bilgi
+        run: |
+          ETIKET="${{ github.event.inputs.etiket || github.event.release.tag_name }}"
+          TABAN="${{ github.event.inputs.taban || 'v1.19.4' }}"
+          SURUM="${ETIKET#v}"
+          TABAN_SURUM="${TABAN#v}"
+          echo "etiket=$ETIKET" >> "$GITHUB_OUTPUT"
+          echo "surum=$SURUM" >> "$GITHUB_OUTPUT"
+          echo "taban=$TABAN" >> "$GITHUB_OUTPUT"
+          echo "taban_surum=$TABAN_SURUM" >> "$GITHUB_OUTPUT"
+
+  windows:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIKET: ${{ needs.hazirla.outputs.etiket }}
+      SURUM: ${{ needs.hazirla.outputs.surum }}
+      TABAN: ${{ needs.hazirla.outputs.taban }}
+      TABAN_SURUM: ${{ needs.hazirla.outputs.taban_surum }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: NSIS ve 7z kur
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis p7zip-full
+      - name: Windows tam kurulumunu derle ve yükle
+        run: |
+          mkdir -p /tmp/win-taban /tmp/win-cikti
+          gh release download "$TABAN" --pattern "NogAiStudio-Kurulum-${TABAN_SURUM}.exe" --dir /tmp/win-taban
+          7z x -y -o/tmp/win-acilan "/tmp/win-taban/NogAiStudio-Kurulum-${TABAN_SURUM}.exe" >/dev/null
+          rm -rf /tmp/win-acilan/'$PLUGINSDIR' /tmp/win-acilan/Kaldir.exe /tmp/win-acilan/Uninstall.exe
+          rm -rf /tmp/win-acilan/resources/app/extensions/evren-ajan
+          cp -a kaynak/extension /tmp/win-acilan/resources/app/extensions/evren-ajan
+          python3 - <<'PY'
+          import datetime, json
+          from pathlib import Path
+          p = Path("/tmp/win-acilan/resources/app/product.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          d["date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          p.write_text(json.dumps(d, ensure_ascii=False, indent="\t"), encoding="utf-8")
+          PY
+          python3 kaynak/paket/win_paket.py \
+            --kaynak /tmp/win-acilan \
+            --simge /tmp/win-acilan/resources/app/resources/win32/code.ico \
+            --cikti /tmp/win-cikti
+          gh release upload "$ETIKET" "/tmp/win-cikti/NogAiStudio-Kurulum-${SURUM}.exe" --clobber
+
+  linux:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIKET: ${{ needs.hazirla.outputs.etiket }}
+      SURUM: ${{ needs.hazirla.outputs.surum }}
+      TABAN: ${{ needs.hazirla.outputs.taban }}
+      TABAN_SURUM: ${{ needs.hazirla.outputs.taban_surum }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Linux .deb tam kurulumunu derle ve yükle
+        run: |
+          mkdir -p /tmp/deb-taban /tmp/deb-cikti
+          gh release download "$TABAN" --pattern "NogAiStudio-${TABAN_SURUM}-linux-x64.deb" --dir /tmp/deb-taban
+          dpkg-deb -R "/tmp/deb-taban/NogAiStudio-${TABAN_SURUM}-linux-x64.deb" /tmp/deb-acilan
+          rm -rf /tmp/deb-acilan/opt/nogai-studio/resources/app/extensions/evren-ajan
+          cp -a kaynak/extension /tmp/deb-acilan/opt/nogai-studio/resources/app/extensions/evren-ajan
+          python3 - <<'PY'
+          import datetime, json, os, re
+          from pathlib import Path
+          p = Path("/tmp/deb-acilan/opt/nogai-studio/resources/app/product.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          d["date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          p.write_text(json.dumps(d, ensure_ascii=False, indent="\t"), encoding="utf-8")
+          c = Path("/tmp/deb-acilan/DEBIAN/control")
+          c.write_text(re.sub(r"^Version: .*$", f"Version: {os.environ['SURUM']}", c.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+          PY
+          chmod -R go-w,a+rX /tmp/deb-acilan
+          dpkg-deb --root-owner-group -Zxz -b /tmp/deb-acilan "/tmp/deb-cikti/NogAiStudio-${SURUM}-linux-x64.deb"
+          gh release upload "$ETIKET" "/tmp/deb-cikti/NogAiStudio-${SURUM}-linux-x64.deb" --clobber
+
+  macos:
+    needs: hazirla
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [mac-arm64, mac-x64]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIKET: ${{ needs.hazirla.outputs.etiket }}
+      SURUM: ${{ needs.hazirla.outputs.surum }}
+      TABAN: ${{ needs.hazirla.outputs.taban }}
+      TABAN_SURUM: ${{ needs.hazirla.outputs.taban_surum }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Mac .dmg tam kurulumunu derle ve yükle
+        run: |
+          mkdir -p /tmp/mac-taban /tmp/mac-bag /tmp/mac-stage /tmp/mac-cikti
+          gh release download "$TABAN" --pattern "NogAiStudio-${TABAN_SURUM}-${ARCH}.dmg" --dir /tmp/mac-taban
+          hdiutil attach -nobrowse -readonly -noautoopen -mountpoint /tmp/mac-bag "/tmp/mac-taban/NogAiStudio-${TABAN_SURUM}-${ARCH}.dmg"
+          ditto "/tmp/mac-bag/NogAi Studio.app" "/tmp/mac-stage/NogAi Studio.app"
+          hdiutil detach /tmp/mac-bag || hdiutil detach -force /tmp/mac-bag
+          rm -rf "/tmp/mac-stage/NogAi Studio.app/Contents/Resources/app/extensions/evren-ajan"
+          cp -a kaynak/extension "/tmp/mac-stage/NogAi Studio.app/Contents/Resources/app/extensions/evren-ajan"
+          python3 - <<'PY'
+          import datetime, json, os, plistlib
+          from pathlib import Path
+          p = Path("/tmp/mac-stage/NogAi Studio.app/Contents/Resources/app/product.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          d["date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          p.write_text(json.dumps(d, ensure_ascii=False, indent="\t"), encoding="utf-8")
+          ip = Path("/tmp/mac-stage/NogAi Studio.app/Contents/Info.plist")
+          pl = plistlib.loads(ip.read_bytes())
+          pl["CFBundleShortVersionString"] = os.environ["SURUM"]
+          pl["CFBundleVersion"] = os.environ["SURUM"]
+          ip.write_bytes(plistlib.dumps(pl))
+          PY
+          codesign --force --deep --sign - "/tmp/mac-stage/NogAi Studio.app"
+          ln -s /Applications /tmp/mac-stage/Applications
+          hdiutil create -volname "NogAi Studio" -srcfolder /tmp/mac-stage -ov -format UDZO "/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg"
+          gh release upload "$ETIKET" "/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg" --clobber
+
+  katalog:
+    needs: [hazirla, windows, linux, macos]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIKET: ${{ needs.hazirla.outputs.etiket }}
+      SURUM: ${{ needs.hazirla.outputs.surum }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: uygulama.json ve katalog.json güncelle
+        run: |
+          mkdir -p /tmp/surum
+          gh release download "$ETIKET" --pattern "NogAiStudio-*" --dir /tmp/surum
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          surum = os.environ["SURUM"]
+          etiket = os.environ["ETIKET"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          adlar = {
+              "win32-x64": f"NogAiStudio-Kurulum-{surum}.exe",
+              "linux-x64": f"NogAiStudio-{surum}-linux-x64.deb",
+              "darwin-arm64": f"NogAiStudio-{surum}-mac-arm64.dmg",
+              "darwin-x64": f"NogAiStudio-{surum}-mac-x64.dmg",
+          }
+          dosyalar = {}
+          for platform, ad in adlar.items():
+              f = Path("/tmp/surum") / ad
+              if f.exists():
+                  with f.open("rb") as d:
+                      ozet = hashlib.file_digest(d, "sha256").hexdigest()
+                  dosyalar[platform] = {"dosya": f"https://github.com/{repo}/releases/download/{etiket}/{ad}", "sha256": ozet}
+          eski = json.loads(Path("uygulama.json").read_text(encoding="utf-8")) if Path("uygulama.json").exists() else {}
+          kayit = {"surum": surum, **dosyalar.get("win32-x64", {}), "dosyalar": dosyalar, "notlar": eski.get("notlar", "")}
+          fark_ad = f"NogAiStudio-Fark-{surum}.zip"
+          if (Path("/tmp/surum") / fark_ad).exists():
+              with (Path("/tmp/surum") / fark_ad).open("rb") as d:
+                  kayit["fark"] = {"dosya": f"https://github.com/{repo}/releases/download/{etiket}/{fark_ad}", "sha256": hashlib.file_digest(d, "sha256").hexdigest()}
+          Path("uygulama.json").write_text(json.dumps(kayit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          python3 araclar/katalog.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uygulama.json katalog.json
+          git diff --cached --quiet || { git commit -m "Tam kurulum bağlantıları (${ETIKET})"; git push; }
