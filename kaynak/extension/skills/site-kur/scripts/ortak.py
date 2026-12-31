@@ -322,11 +322,17 @@ def agac_durdur(pid: int) -> None:
 
 
 def arkada_baslat(komut, cwd: Path, env: dict, gunluk: Path, kabuk: bool = False) -> int:
-    """Uygulama kapansa da çalışan, çıktısı günlüğe giden süreç."""
+    """Çıktısı günlüğe giden, sohbet bitse de çalışan süreç. Uygulama kapanınca bekci.py durdurur."""
     ek = {"creationflags": subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP} if WIN else {"start_new_session": True}
     with open(gunluk, "wb") as g:
-        return subprocess.Popen(komut, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=g, stderr=subprocess.STDOUT,
-                                shell=kabuk, **ek).pid
+        pid = subprocess.Popen(komut, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=g, stderr=subprocess.STDOUT,
+                               shell=kabuk, **ek).pid
+    uygulama, bas = os.environ.get("VSCODE_PID", ""), surec_baslangici(pid)
+    if uygulama.isdigit() and bas:
+        subprocess.Popen([sys.executable, "-I", "-B", "-X", "utf8", str(Path(__file__).resolve().parent / "bekci.py"), uygulama, str(pid), bas,
+                          str(Path(sys.modules["evren_sdk"].__file__).resolve().parent)],
+                         cwd=tempfile.gettempdir(), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **ek)
+    return pid
 
 
 # ------------------------------------------------------------------ port

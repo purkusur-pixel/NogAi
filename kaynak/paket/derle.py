@@ -3,7 +3,7 @@
 derle.py --taban <VSCodium klasörü> --dil <vscode-language-pack-tr> --cikti <klasör>
          [--python <Python klasörü> --tekerler <whl klasörü> --rag <RAG-Anything whl klasörü> --resedit <npm klasörü, yalnızca Windows>]
 Platform tabandan anlaşılır: "VSCodium.exe" Windows, "VSCodium.app" Mac, "codium" Linux. --python verilmezse Linux'ta denenecek bir kopya çıkar.
-Paketleme: Windows kurulum.nsi, Linux deb_yap.py, Mac mac_yap.py. Linux ve Mac için Python: python-build-standalone "install_only_stripped".
+Paketleme: Windows win_paket.py (kurulum.nsi), Linux deb_yap.py, Mac mac_yap.py. Linux ve Mac için Python: python-build-standalone "install_only_stripped".
 """
 import argparse, base64, datetime, hashlib, io, json, plistlib, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
@@ -130,7 +130,7 @@ def tekerleri_ac(klasor, sp):
 
 
 def windows(k, a, gecici):
-    subprocess.run(["node", str(KOK / "paket/exe_isle.mjs"), a.resedit, str(k / "VSCodium.exe"), str(k / f"{AD}.exe"), str(gecici / "evren.ico"), SURUM], check=True)
+    subprocess.run(["node", str(KOK / "paket/exe_isle.mjs"), a.resedit, str(k / "VSCodium.exe"), str(k / f"{AD}.exe"), str(gecici / "evren.ico"), oku(k / "resources/app/package.json")["version"]], check=True)
     (k / "VSCodium.exe").unlink(); (k / "bin/codium-tunnel.exe").unlink(missing_ok=True); (k / "bin/codium").unlink()
     c = k / "bin/codium.cmd"; (k / "bin/nogai.cmd").write_text(c.read_text().replace("VSCodium.exe", f"{AD}.exe"), newline="\r\n"); c.unlink()
     m = k / "VSCodium.VisualElementsManifest.xml"; (k / f"{AD}.VisualElementsManifest.xml").write_text(m.read_text().replace("VSCodium", AD)); m.unlink()
@@ -209,7 +209,7 @@ def rag(k, a):
     assert komutlar
     for ad, hedef in komutlar.items():
         m, f = hedef.split(":"); y = io.BytesIO()
-        with zipfile.ZipFile(y, "w") as z: z.writestr("__main__.py", f"import sys\nfrom {m} import {f}\nif __name__ == '__main__':\n    sys.exit({f}())\n")
+        with zipfile.ZipFile(y, "w") as z: z.writestr(zipfile.ZipInfo("__main__.py"), f"import sys\nfrom {m} import {f}\nif __name__ == '__main__':\n    sys.exit({f}())\n")
         (h / f"{ad}.exe").write_bytes(bas + b"#!<launcher_dir>\\python.exe\r\n" + y.getvalue())
 
 

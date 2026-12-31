@@ -343,7 +343,7 @@ Sohbete yazmanız yeterlidir: "Bu tablodan mezuniyet notunu tahmin eden model ku
 
 - `extension/`: ajan, ayar ekranı, skill'ler (derleme adımı yok, düz JavaScript ve Python)
 - `paket/derle.py`: VSCodium'un `win32-x64` zip'i, Microsoft'un Türkçe dil paketi (`vscode-loc`), NuGet `python` 3.13 paketi ve `win_amd64` tekerleriyle uygulama klasörünü üretir. Seçenekleri dosyanın başında yazar.
-- `paket/kurulum.nsi`: `makensis` ile Windows kurulum dosyası. `paket/deb_yap.py`: Ubuntu/Debian paketi. `paket/mac_yap.py`: Mac paketi (`rcodesign` ile ad-hoc imza).
+- `paket/win_paket.py`: Windows kurulum dosyası (`kurulum.nsi`, `makensis`). `--kucuk <önceki derleme klasörü>` ile yalnızca değişen dosyaları taşıyan `NogAiStudio-Guncelleme-<en eski>-<yeni>.exe` de çıkar; Releases'a tam kurulumla birlikte yüklenirse 1.19.2 ve sonrası onu indirir. `paket/deb_yap.py`: Ubuntu/Debian paketi. `paket/mac_yap.py`: Mac paketi (`rcodesign` ile ad-hoc imza).
 - Linux ve Mac için `derle.py`'ye VSCodium'un `linux-x64`, `darwin-arm64` veya `darwin-x64` paketi, python-build-standalone'un `install_only_stripped` Python 3.13'ü ve o platformun tekerleri verilir.
 - `test/birim.js`: birim denemeleri. `test/depo.js`: depoya gönderme, indirme ve sürüm bulma. `test/sahte_api.py`: gerçek anahtar istemeyen deneme sunucusu.
 

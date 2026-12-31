@@ -15,6 +15,11 @@ const DOSYA = {
   'win32-x64': (s) => `NogAiStudio-Kurulum-${s}.exe`, 'linux-x64': (s) => `NogAiStudio-${s}-linux-x64.deb`, 'linux-arm64': (s) => `NogAiStudio-${s}-linux-arm64.deb`,
   'darwin-arm64': (s) => `NogAiStudio-${s}-mac-arm64.dmg`, 'darwin-x64': (s) => `NogAiStudio-${s}-mac-x64.dmg`,
 };
+/** Yalnızca değişen dosyaları taşıyan Windows paketi: NogAiStudio-Guncelleme-<en eski sürüm>-<yeni sürüm>.exe */
+const KUCUK = /^NogAiStudio-Guncelleme-(\d+\.\d+\.\d+)-(\d+\.\d+\.\d+)\.exe$/;
+const ozetOku = (f) => /^sha256:([0-9a-f]{64})$/i.exec(f?.digest || '')?.[1] || '';
+/** Küçük paket kurulu dosyalara uymazsa kurulum bu dosyayı bırakır; sonraki güncelleme tam paketle yapılır. Tam kurulum onu siler. */
+const tamGerek = () => !!process.env.LOCALAPPDATA && fs.existsSync(path.join(process.env.LOCALAPPDATA, 'EvrenStudio', 'tam-kurulum'));
 
 
 class Site {
@@ -60,8 +65,9 @@ class Site {
       if (!y.ok) return null;
       const j = await y.json(), surum = /^v?(\d+\.\d+\.\d+)$/.exec(j.tag_name || '')?.[1];
       if (!surum) return null;
-      const f = (j.assets || []).find((x) => x.name === DOSYA[this.platform]?.(surum) && x.state === 'uploaded'), sha256 = /^sha256:([0-9a-f]{64})$/i.exec(f?.digest || '')?.[1] || '';
-      return { surum, dosya: sha256 ? f.url : '', sha256, notlar: String(j.body || '') };
+      const f = (j.assets || []).find((x) => x.name === DOSYA[this.platform]?.(surum) && x.state === 'uploaded'), sha256 = ozetOku(f);
+      const kucuk = this.platform !== 'win32-x64' ? [] : (j.assets || []).map((x) => ({ x, m: KUCUK.exec(x.name) })).filter(({ x, m }) => m && m[2] === surum && x.state === 'uploaded' && ozetOku(x)).map(({ x, m }) => ({ taban: m[1], dosya: x.url, sha256: ozetOku(x) }));
+      return { surum, dosya: sha256 ? f.url : '', sha256, kucuk, notlar: String(j.body || '') };
     } catch { return null; }
   }
 
@@ -113,7 +119,10 @@ class Site {
     const [k, r] = await Promise.all([this.katalog(), this.sonSurum()]), l = [this.kataloktan(k?.uygulama), r].filter(Boolean);
     this.uygulama = null; this.baskaPlatform = '';
     const u = l.filter((x) => x.dosya).reduce((a, b) => (!a || yeniMi(b.surum, a.surum) ? b : a), null);
-    if (u && yeniMi(u.surum, this.surum)) { this.uygulama = { ...u, sha256: u.sha256.toLowerCase(), notlar: u.notlar.slice(0, 2000) }; return 'var'; }
+    if (u && yeniMi(u.surum, this.surum)) {
+      const kucuk = l.flatMap((x) => (x.surum === u.surum && x.kucuk) || []).find((x) => !yeniMi(x.taban, this.surum));
+      this.uygulama = { ...u, kucuk, sha256: u.sha256.toLowerCase(), notlar: u.notlar.slice(0, 2000) }; return 'var';
+    }
     this.baskaPlatform = l.find((x) => !x.dosya && yeniMi(x.surum, this.surum))?.surum || '';
     return this.baskaPlatform ? 'dosyayok' : u ? 'guncel' : 'yok';
   }
@@ -136,6 +145,8 @@ class Site {
     const ad = DOSYA[this.platform];
     if (!ad) throw new Error('Bu işletim sistemi için otomatik güncelleme yok.');
     if (this.platform.startsWith('darwin')) this.macUygulama();      // değiştirilemeyecekse boşuna indirilmesin
+    const k = this.uygulama.kucuk;
+    if (k && !tamGerek()) try { return await this.indir(k.dosya, k.sha256, 'NogAiStudio-Guncelleme.exe', ilerleme, sinyal); } catch (e) { if (sinyal?.aborted) throw e; /* tam paket iner */ }
     return this.indir(this.uygulama.dosya, this.uygulama.sha256, ad(this.uygulama.surum.replace(/[^\w.-]/g, '')), ilerleme, sinyal);
   }
 
@@ -157,7 +168,7 @@ class Site {
     const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(ELECTRON_|VSCODE_)/.test(k)));
     const arkada = (k, a) => new Promise((coz, at) => { const c = spawn(k, a, { detached: true, stdio: 'ignore', env, cwd: os.tmpdir() }); c.once('error', at); c.once('spawn', () => { c.unref(); coz(); }); });
     const bekle = 'i=0; while [ "$1" -gt 0 ] && kill -0 "$1" 2>/dev/null && [ $i -lt 120 ]; do sleep 0.5; i=$((i+1)); done; ';
-    if (this.platform.startsWith('win32')) return arkada(f, []);
+    if (this.platform.startsWith('win32')) return arkada(f, ['/GUNCELLE']);      // karşılama sayfaları atlanır, uygulamanın kapanması beklenir, bitince yeniden açılır
     if (this.platform.startsWith('linux')) {
       // Paketi _apt kullanıcısı da okuyabilmeli.
       fs.chmodSync(path.dirname(f), 0o755); fs.chmodSync(f, 0o644);

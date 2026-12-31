@@ -1,4 +1,5 @@
 // Windows exe'sinin simgesini ve sürüm bilgisini değiştirir: exe_isle.mjs <resedit klasörü> <girdi.exe> <çıktı.exe> <simge.ico> <sürüm>
+// Sürüm, uygulamanınki değil tabanınkidir: exe yalnızca taban değişince değişir ve her güncellemede yeniden inmez.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';

@@ -2,6 +2,19 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.19.2 (31 Aralık 2026)
+
+### Düzeltilen
+
+- **Windows'ta güncelleme "Dosya yazmak için açılırken hata meydana geldi … python.exe" diyerek duruyordu.** Arkada açık kalan bir NogAi süreci dosyayı kilitliyordu. Kurulum artık kendi klasöründen çalışan bu süreçleri kendisi kapatır; bilgisayarınızdaki başka programlara ve Python'lara dokunmaz.
+- **Site kur'un açtığı deneme sitesi program kapandıktan sonra da çalışıyordu.** Artık programla birlikte kapanır. Siteyi yeniden açmak için ajana "siteyi çalıştır" deyin.
+- Yarıda kalan güncelleme kurulu sürümü bozmaz. Yeni sürüm yanda hazırlanıp denetlenir, ancak ondan sonra eskisinin yerine geçer.
+
+### Değişen
+
+- **Windows'ta güncelleme her şeyi silip yeniden kurmuyor.** Değişmeyen dosyalar yerinde kalır, yalnızca değişenler yazılır.
+- Program içinden güncellerken karşılama sayfaları çıkmaz, kurulum bitince program kendiliğinden açılır. Bu ve küçük güncelleme paketi, 1.19.2 kurulduktan sonraki güncellemelerde geçerlidir: o sürümlerde tam paket yerine yalnızca değişen dosyalar iner.
+
 ## 1.19.1 (31 Aralık 2026)
 
 ### Düzeltilen

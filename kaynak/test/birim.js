@@ -113,6 +113,12 @@ console.log('tamam');
   kat = { uygulama: { surum: '1.2.0', dosya: 'k.exe', sha256: ozet } };
   assert.equal(await site.denetle(), 'var');
   assert.equal(fs.readFileSync(await site.guncellemeIndir(), 'utf8'), 'MZ deneme');
+  // Küçük paket: yalnızca kurulu sürüm yeterince yeniyse; bozuksa tam pakete dönülür.
+  const kucuk = (taban, oz = ozet) => ({ surum: '1.2.0', dosya: 'x', sha256: '1'.repeat(64), notlar: '', kucuk: [{ taban, dosya: 'k.exe', sha256: oz }] });
+  site.sonSurum = async () => kucuk('1.1.0'); await site.denetle(); assert.match(await site.guncellemeIndir(), /Guncelleme\.exe$/);
+  site.sonSurum = async () => kucuk('1.1.0', '2'.repeat(64)); await site.denetle(); assert.match(await site.guncellemeIndir(), /Kurulum-1\.2\.0\.exe$/);
+  site.sonSurum = async () => kucuk('1.1.5'); await site.denetle(); assert.equal(site.uygulama.kucuk, undefined); assert.match(await site.guncellemeIndir(), /Kurulum-1\.2\.0\.exe$/);
+  delete site.sonSurum;
   site.uygulama.sha256 = '0'.repeat(64);
   await assert.rejects(site.guncellemeIndir(), /özetle uyuşmuyor/);
   site.uygulama.dosya = 'https://baska.example/k.exe';
