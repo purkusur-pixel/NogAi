@@ -2,6 +2,14 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.20.0 (31 Aralık 2026)
+
+### Yeni
+
+- **256-Bit Sıfır-Sızıntılı P2P Telefon Senkronizasyonu ve Karekod Eşleştirme.** **Ayarlar > Telefon (P2P)** sayfasından karekod oluşturup `nogai.com.tr` PWA sayfasından okutarak telefonunuzu bilgisayarınıza bağlayabilirsiniz. 256-bit anahtar yalnızca PC işletim sistemi kasasında ve telefonunuzda durur; sunucuya asla gönderilmez. P2P açıldığı saniye sunucu devreden çıkar; katı Simetrik CGNAT ağları için isteğe bağlı 256-bit şifreli köprü yedeği bulunur.
+- **Üst çubukta telefon kontrolü güvenlik bildirimi.** Bilgisayarınızda eşli bir telefon varsa üst başlık çubuğunda her zaman kırmızı güvenlik bildirimi ("Bu NogAi telefon tarafından da kontrol ediliyor") görünür. Kendi eşleşmeniz değilse tek tıkla **Bağlantıyı Kopar** diyerek anahtarı silebilir ve erişimi anında kesebilirsiniz.
+- **Dosya bazlı artımlı güncelleme.** NogAi Studio içinden **Güncelleme al** dediğinizde artık tüm proje/kurulum silinip yeniden yüklenmez; yalnızca SHA-256 özeti değişen veya yeni eklenen dosyalar yerinde güncellenir ve pencere saniyeler içinde yenilenir.
+
 ## 1.19.4 (31 Aralık 2026)
 
 ### Düzeltilen

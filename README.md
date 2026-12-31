@@ -2,15 +2,15 @@
 
 <p align="center"><b>Türkçe yazarak iş yaptırdığınız, bilgisayarınıza kurulan bir yapay zekâ programı.</b></p>
 
-<p align="center"><a href="../../releases/download/v1.19.4/NogAiStudio-Kurulum-1.19.4.exe"><img src="gorseller/indir.png" width="480" alt="Windows için hemen indir"></a></p>
+<p align="center"><a href="../../releases/download/v1.20.0/NogAiStudio-Kurulum-1.20.0.exe"><img src="gorseller/indir.png" width="480" alt="Windows için hemen indir"></a></p>
 
-<p align="center">Sürüm 1.19.4 · <a href="GUNCELLEME-NOTLARI.md">Yenilikler</a></p>
+<p align="center">Sürüm 1.20.0 · <a href="GUNCELLEME-NOTLARI.md">Yenilikler</a> · <a href="https://nogai.com.tr">nogai.com.tr</a></p>
 
 <p align="center">
-<a href="../../releases/download/v1.19.4/NogAiStudio-Kurulum-1.19.4.exe"><img src="gorseller/indir-windows.png" width="162" alt="Windows 10 ve 11 için indir"></a>
-<a href="../../releases/download/v1.19.4/NogAiStudio-1.19.4-mac-arm64.dmg"><img src="gorseller/indir-mac.png" width="162" alt="Mac, M1 ve sonrası için indir"></a>
-<a href="../../releases/download/v1.19.4/NogAiStudio-1.19.4-mac-x64.dmg"><img src="gorseller/indir-mac-intel.png" width="162" alt="Mac, Intel işlemci için indir"></a>
-<a href="../../releases/download/v1.19.4/NogAiStudio-1.19.4-linux-x64.deb"><img src="gorseller/indir-linux.png" width="162" alt="Ubuntu ve Debian için indir"></a>
+<a href="../../releases/download/v1.20.0/NogAiStudio-Kurulum-1.20.0.exe"><img src="gorseller/indir-windows.png" width="162" alt="Windows 10 ve 11 için indir"></a>
+<a href="../../releases/download/v1.20.0/NogAiStudio-1.20.0-mac-arm64.dmg"><img src="gorseller/indir-mac.png" width="162" alt="Mac, M1 ve sonrası için indir"></a>
+<a href="../../releases/download/v1.20.0/NogAiStudio-1.20.0-mac-x64.dmg"><img src="gorseller/indir-mac-intel.png" width="162" alt="Mac, Intel işlemci için indir"></a>
+<a href="../../releases/download/v1.20.0/NogAiStudio-1.20.0-linux-x64.deb"><img src="gorseller/indir-linux.png" width="162" alt="Ubuntu ve Debian için indir"></a>
 </p>
 
 <p align="center">Düğmeye basınca dosya iner. İndirdikten sonra: <a href="#kurulum">nasıl kurulur?</a></p>

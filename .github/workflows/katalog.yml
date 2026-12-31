@@ -38,10 +38,19 @@ jobs:
                   with f.open("rb") as d:
                       ozet = hashlib.file_digest(d, "sha256").hexdigest()
                   dosyalar[platform] = {"dosya": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{os.environ['ETIKET']}/{ad}", "sha256": ozet}
-          if not dosyalar:
-              raise SystemExit("Sürümde tanınan kurulum dosyası yok: " + ", ".join(adlar.values()))
+          fark_ad = f"NogAiStudio-Fark-{surum}.zip"
+          fark_yol = Path("/tmp/surum") / fark_ad
+          fark = None
+          if fark_yol.exists():
+              with fark_yol.open("rb") as d:
+                  fark = {"dosya": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{os.environ['ETIKET']}/{fark_ad}", "sha256": hashlib.file_digest(d, "sha256").hexdigest()}
+          if not dosyalar and not fark:
+              raise SystemExit("Sürümde tanınan kurulum veya fark dosyası yok: " + ", ".join(adlar.values()))
           # dosya ve sha256 alanları 1.14 ve öncesi Windows sürümleri içindir.
-          Path("uygulama.json").write_text(json.dumps({"surum": surum, **dosyalar.get("win32-x64", {}), "dosyalar": dosyalar, "notlar": os.environ["NOTLAR"][:2000]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          kayit = {"surum": surum, **dosyalar.get("win32-x64", {}), "dosyalar": dosyalar, "notlar": os.environ["NOTLAR"][:2000]}
+          if fark:
+              kayit["fark"] = fark
+          Path("uygulama.json").write_text(json.dumps(kayit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
       - run: python3 araclar/katalog.py
       - name: Kaydet
