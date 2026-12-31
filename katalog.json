@@ -1,4 +1,28 @@
 {
+  "uygulama": {
+    "surum": "1.19.0",
+    "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-Kurulum-1.19.0.exe",
+    "sha256": "3bf5df4092fd79d73e5a117def0eb3fbf0d218914de986063e3ce091bc42858c",
+    "dosyalar": {
+      "win32-x64": {
+        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-Kurulum-1.19.0.exe",
+        "sha256": "3bf5df4092fd79d73e5a117def0eb3fbf0d218914de986063e3ce091bc42858c"
+      },
+      "linux-x64": {
+        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-1.19.0-linux-x64.deb",
+        "sha256": "3bfb7d56c4bfc9c57ea10c561007465b8377d609c349628250132758c27e5346"
+      },
+      "darwin-arm64": {
+        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-1.19.0-mac-arm64.dmg",
+        "sha256": "ce6814bb13f095634826a9b090f0137f85daedaa403c249b19d51088b7d60b96"
+      },
+      "darwin-x64": {
+        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-1.19.0-mac-x64.dmg",
+        "sha256": "8eef77cfb272f5cd89d8e67e138a8b7e3870a6cb19b393d467ee29d0c9eefe72"
+      }
+    },
+    "notlar": "NogAi Studio'nun GitHub'dan yayımlanan ilk sürümü. Program daha önce Evren Studio adını taşıyordu.\n\nNogAi Studio, Türkçe yazarak iş yaptırdığınız bir yapay zekâ programıdır. Seçtiğiniz klasörde çalışır; belge, sunu, tablo, görsel, video ve web sitesi hazırlar.\n\n**Kullanmak için Evren API anahtarı gerekir.** Anahtarı [evren.ssyz.org.tr](https://evren.ssyz.org.tr) adresinden alıp programa bir kez girersiniz. Anahtarınız yoksa onun yerine kendi ChatGPT, Gemini veya Copilot hesabınızı [bağlayabilirsiniz](https://github.com/purkusur-pixel/NogAi#evren-api-yerine-kendi-hesab%C4%B1n%C4%B1z).\n\n## Hangi dosyayı indirmeliyim?\n\n| Bilgisayarınız | Dosya |\n|---|---|\n| Windows 10 veya 11 | `NogAiStudio-Kurulum-1.19.0.exe` |\n| Mac, M1 ve sonrası | `NogAiStudio-1.19.0-mac-arm64.dmg` |\n| Mac, Intel | `NogAiStudio-1.19.0-mac-x64.dmg` |\n| Ubuntu 22.04+, Debian 12+ | `NogAiStudio-1.19.0-linux-x64.deb` |\n\nGitHub'ın kendiliğinden eklediği \"Source code\" dosyaları program değildir, indirmeniz gerekmez. Kurulum adımları [ana sayfada](https://github.com/purkusur-pixel/NogAi#kurulum) yazıyor.\n\n## Yenilikler\n\n- NogAi'nin skill'leri Claude Desktop'ta kullanılabilir: **Ayarlar > Claude Desktop > Claude Desktop'a ekle**.\n- **Anlamsal arama** (isteğe bağlı): dosyalarınızda sözcüğe değil anlama göre arar. **Ayarlar > Skill'ler** sayfasında işaretlerseniz yaklaşık 270 MB iner.\n- **Kod haritası:** yazılım projelerinde bir işlevi değiştirmeden önce nerelerin etkileneceğini kendiliğinden denetler. İlk kullanımda onayınızla yaklaşık 30 MB iner.\n- **11 yeni skill:** tarayıcı ajanı, HTML'den video, uygulama inceleme, uzun görev planı, GitHub okuma, sürüm notu, toplantı analizi, dosya düzenleme, özgeçmiş uyarlama, çekiliş, kurum içi yazı. İlk üçü isteğe bağlıdır, işaretlemeden bir şey inmez.\n- Programın adı **NogAi Studio** oldu, simgesi yenilendi.\n- Program açılırken yeni ve güncellenmiş skill'lere bakar, istediğinizi kurarsınız.\n- Yeni sürümler bu sayfadan bulunur ve programın içinden kurulur.\n- Mac için "
+  },
   "paketler": [
     {
       "id": "akademik-arama",
