@@ -340,9 +340,9 @@
       "aciklama": "Kullanıcı bir web sitesi, web uygulaması, panel, API veya proje tarif edip 'kur, yap, çalıştır, ayağa kaldır' dediğinde aç. Tarifi çalışan projeye çevirir: arayüz, arka yüz, veritabanı ve yönetim panelini kurar, port seçip açar, dener. Blazor, Razor, Django, FastAPI, Flask, Express, statik; ayrıca Laravel, Next.js, Vue, Go gibi diğerleri. Var olan projeyi çalıştırma, sunucu veya masaüstü paketi yapma, pip, npm ve NuGet güvenlik açıklarını bulup güncelleme de buradadır.",
       "yazar": "NogAi",
       "simge": "globe",
-      "surum": "1.1.1",
-      "dosya": "paketler/site-kur-1.1.1.evrenskill",
-      "sha256": "fbe0c693c41594d98009c711bf5ea1cae81fb36edd800be49e514ae63cbd6f75"
+      "surum": "1.1.2",
+      "dosya": "paketler/site-kur-1.1.2.evrenskill",
+      "sha256": "59442a5efd881105f7bca66a59b715ca4c9c2e05988212decbbbb9b93572f79a"
     },
     {
       "id": "slayt-olustur",
