@@ -1,10 +1,21 @@
-<img src="simge.png" width="96" alt="NogAi Studio simgesi">
+<h1 align="center"><img src="simge.png" width="96" alt=""><br>NogAi Studio</h1>
 
-# NogAi Studio
+<p align="center"><b>Türkçe yazarak iş yaptırdığınız, bilgisayarınıza kurulan bir yapay zekâ programı.</b></p>
 
-**Türkçe yazarak iş yaptırdığınız, bilgisayarınıza kurulan bir yapay zekâ programı.**
+<p align="center"><a href="../../releases/download/v1.19.1/NogAiStudio-Kurulum-1.19.1.exe"><img src="gorseller/indir.png" width="480" alt="Windows için hemen indir"></a></p>
 
-[Programı indir](../../releases/latest) · [Kurulum](#kurulum) · [Skill'ler](#skilller) · [Görsel modelleri](#görsel-ve-video-modelleri) · [Sık sorulanlar](#sık-sorulanlar) · [Yenilikler](GUNCELLEME-NOTLARI.md)
+<p align="center">Sürüm 1.19.1 · <a href="GUNCELLEME-NOTLARI.md">Yenilikler</a></p>
+
+<p align="center">
+<a href="../../releases/download/v1.19.1/NogAiStudio-Kurulum-1.19.1.exe"><img src="gorseller/indir-windows.png" width="162" alt="Windows 10 ve 11 için indir"></a>
+<a href="../../releases/download/v1.19.1/NogAiStudio-1.19.1-mac-arm64.dmg"><img src="gorseller/indir-mac.png" width="162" alt="Mac, M1 ve sonrası için indir"></a>
+<a href="../../releases/download/v1.19.1/NogAiStudio-1.19.1-mac-x64.dmg"><img src="gorseller/indir-mac-intel.png" width="162" alt="Mac, Intel işlemci için indir"></a>
+<a href="../../releases/download/v1.19.1/NogAiStudio-1.19.1-linux-x64.deb"><img src="gorseller/indir-linux.png" width="162" alt="Ubuntu ve Debian için indir"></a>
+</p>
+
+<p align="center">Düğmeye basınca dosya iner. İndirdikten sonra: <a href="#kurulum">nasıl kurulur?</a></p>
+
+<p align="center"><a href="#skilller">Skill'ler</a> · <a href="#görsel-ve-video-modelleri">Görsel modelleri</a> · <a href="#sık-sorulanlar">Sık sorulanlar</a></p>
 
 > [!IMPORTANT]
 > **NogAi Studio, Evren API anahtarı alındığında kullanılabilir.** Programda ve bu depoda hazır anahtar yoktur. Herkes kendi anahtarını alır ve programa bir kez girer. Nasıl alınacağı [aşağıda](#evren-api-anahtarı) yazıyor.
@@ -73,14 +84,14 @@ Aşağıdaki görsellerin hepsi programın skill'leriyle üretildi.
 
 ## Programı indir
 
-Bütün kurulum dosyaları **[Releases](../../releases/latest)** sayfasındadır. Yalnızca kendi bilgisayarınıza uygun olanı indirin.
+Kendi bilgisayarınıza uygun dosyanın adına basın, inmeye başlar. Bütün sürümler [Releases](../../releases) sayfasındadır.
 
 | Bilgisayarınız | İndirilecek dosya |
 |---|---|
-| Windows 10 veya 11 (64 bit) | `NogAiStudio-Kurulum-1.19.0.exe` |
-| Mac, Apple M serisi işlemci (M1 ve sonrası) | `NogAiStudio-1.19.0-mac-arm64.dmg` |
-| Mac, Intel işlemci | `NogAiStudio-1.19.0-mac-x64.dmg` |
-| Ubuntu 22.04 ve üstü, Debian 12 ve üstü (64 bit) | `NogAiStudio-1.19.0-linux-x64.deb` |
+| Windows 10 veya 11 (64 bit) | [NogAiStudio-Kurulum-1.19.1.exe](../../releases/download/v1.19.1/NogAiStudio-Kurulum-1.19.1.exe) |
+| Mac, Apple M serisi işlemci (M1 ve sonrası) | [NogAiStudio-1.19.1-mac-arm64.dmg](../../releases/download/v1.19.1/NogAiStudio-1.19.1-mac-arm64.dmg) |
+| Mac, Intel işlemci | [NogAiStudio-1.19.1-mac-x64.dmg](../../releases/download/v1.19.1/NogAiStudio-1.19.1-mac-x64.dmg) |
+| Ubuntu 22.04 ve üstü, Debian 12 ve üstü (64 bit) | [NogAiStudio-1.19.1-linux-x64.deb](../../releases/download/v1.19.1/NogAiStudio-1.19.1-linux-x64.deb) |
 
 Mac'te macOS 14 veya üstü gerekir. İşlemcinizi Apple menüsü > **Bu Mac Hakkında** bölümünde görürsünüz.
 
@@ -109,7 +120,7 @@ Mac'te macOS 14 veya üstü gerekir. İşlemcinizi Apple menüsü > **Bu Mac Hak
 Dosyayı indirdiğiniz klasörde terminal açıp şunu yazın:
 
 ```
-sudo apt install ./NogAiStudio-1.19.0-linux-x64.deb
+sudo apt install ./NogAiStudio-1.19.1-linux-x64.deb
 ```
 
 Program, uygulama menüsünde **NogAi Studio** adıyla görünür.
@@ -261,7 +272,7 @@ Bazıları ek bir şey ister: Blender modeli için Blender, teknik çizim için 
 | **Teknik çizim**<br>`teknik-cizim` | Tarif edilen parçayı FreeCAD'de 3B model ve ölçülü teknik resim olarak çizer. | 1.0.0 |
 | **Afiş ve kapak tasarla (canvas-design)**<br>`canvas-design` | Afiş, kapak, davetiye ve sosyal medya görselini PDF ve PNG olarak tasarlar. | 1.0.0 |
 | **Kodla desen üret (algorithmic-art)**<br>`algorithmic-art` | Akış alanı, Voronoi, dalga ve karo gibi soyut desenleri kodla çizer. | 1.0.0 |
-| **Görsel motoru teşhisi**<br>`motor-teshis` | Yerel görsel modeli açılmadığında veya yavaş kaldığında nedenini bulur. | 1.0.0 |
+| **Görsel motoru teşhisi**<br>`motor-teshis` | Yerel görsel modeli açılmadığında veya yavaş kaldığında nedenini bulur. | 1.0.1 |
 
 ### Eğitim
 
@@ -287,7 +298,7 @@ Bazıları ek bir şey ister: Blender modeli için Blender, teknik çizim için 
 | Skill | Ne yapar | Sürüm |
 |---|---|---|
 | **Kod haritası**<br>`kod-haritasi` | Bir yazılım projesinde işlevlerin nerede tanımlı olduğunu, kimin çağırdığını ve değişirse nerelerin etkileneceğini gösterir. Harita bilgisayarınızda çıkarılır, API anahtarı istemez. İlk kullanımda onayınızla yaklaşık 30 MB iner. | 1.0.0 |
-| **Site kur ve paket güvenliği**<br>`site-kur` | Tarif ettiğiniz siteyi arayüz, veritabanı ve yönetim paneliyle kurar, açar ve dener; paketlerdeki güvenlik açıklarını bulur. | 1.1.0 |
+| **Site kur ve paket güvenliği**<br>`site-kur` | Tarif ettiğiniz siteyi arayüz, veritabanı ve yönetim paneliyle kurar, açar ve dener; paketlerdeki güvenlik açıklarını bulur. | 1.1.1 |
 | **Python araçları**<br>`python-araclari` | 556 hazır Python aracı: podcast, anlatım videosu, sesli okuma, resim, veri, web, eğitim ve ofis işleri. | 1.0.0 |
 | **Site deneme (webapp-testing)**<br>`webapp-testing` | Yazılan siteyi gerçek tarayıcıda dener: düğmeler, formlar, hatalar, telefon görünümü. | 1.0.0 |
 | **Arayüz denetimi (web-design-guidelines)**<br>`web-design-guidelines` | Arayüzü erişilebilirlik, form, telefon görünümü ve hız kurallarına göre denetler. | 1.0.0 |
