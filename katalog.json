@@ -7,18 +7,6 @@
       "win32-x64": {
         "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-Guncelleme-1.19.0-1.20.2.exe",
         "sha256": "3d6a223d6cf191311bd68822775f66dc641d920016909e2d5616562d7fba433a"
-      },
-      "linux-x64": {
-        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-linux-x64.deb",
-        "sha256": "ed84a5c653743372236a162bfedc2ab1706e938318e39a947986a62a70565609"
-      },
-      "darwin-arm64": {
-        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-mac-arm64.dmg",
-        "sha256": "2aa180d9cb5134bf832f0b24379e9bce0a348494642a2480b215072becc5e21a"
-      },
-      "darwin-x64": {
-        "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-mac-x64.dmg",
-        "sha256": "801e2a093166bb87e192a1ef5261ecb2342139742496d7336127bc120db3eae7"
       }
     },
     "notlar": "### Yeni\n\n- **Antigravity Tam Kontrol MCP Köprüsü (`nogai-kontrol`):** **Ayarlar > Antigravity (MCP)** sayfasından tek tıkla Antigravity'ye ekleyin; NogAi Studio'nun sohbetlerini, ajanını, onaylarını, Turbo kipini, 55+ skill'ini, model/API ayarlarını, projelerini, güncellemelerini ve canlı JS/VS Code API otomasyonunu (`nogai_kod_calistir`) kodla %100 kontrol edin.\n- **Çevrimdışı MCP & Python SDK (`araclar/nogai_kontrol.py`):** NogAi Studio kapalıyken bile MCP sunucusu yanıt verir, gerektiğinde uygulamayı otomatik başlatır ve 127.0.0.1 üzerinde 256-bit Bearer korumalı köprüye bağlanır.\n- **Dosya bazlı artımlı güncelleme (`NogAiStudio-Fark-1.20.2.zip`):** Yalnızca değişen dosyalar yerinde güncellenir; ayarlar, anahtarlar ve sohbetler korunur.\n",
