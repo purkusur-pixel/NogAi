@@ -153,6 +153,7 @@ def depo_paketle(fark_ozet: str, exe_ad: str = "", exe_ozet: str = "") -> tuple[
         ".github/workflows/denetle.yml",
         ".github/workflows/katalog.yml",
         ".github/workflows/kaynak.yml",
+        ".github/workflows/tam-paket.yml",
         ".gitignore",
         "GUNCELLEME-NOTLARI.md",
         "LICENSE",
