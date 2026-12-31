@@ -1,24 +1,24 @@
 {
-  "surum": "1.19.0",
-  "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-Kurulum-1.19.0.exe",
-  "sha256": "3bf5df4092fd79d73e5a117def0eb3fbf0d218914de986063e3ce091bc42858c",
+  "surum": "1.19.1",
+  "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.1/NogAiStudio-Kurulum-1.19.1.exe",
+  "sha256": "9253103882071b118515568190dd1b689773b1a55eec2ea742d19e5bcc5caad1",
   "dosyalar": {
     "win32-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-Kurulum-1.19.0.exe",
-      "sha256": "3bf5df4092fd79d73e5a117def0eb3fbf0d218914de986063e3ce091bc42858c"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.1/NogAiStudio-Kurulum-1.19.1.exe",
+      "sha256": "9253103882071b118515568190dd1b689773b1a55eec2ea742d19e5bcc5caad1"
     },
     "linux-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-1.19.0-linux-x64.deb",
-      "sha256": "3bfb7d56c4bfc9c57ea10c561007465b8377d609c349628250132758c27e5346"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.1/NogAiStudio-1.19.1-linux-x64.deb",
+      "sha256": "e3df6146f0fcadeaaf470fef224bf0134db974a30c32e436a4e036cb1f109271"
     },
     "darwin-arm64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-1.19.0-mac-arm64.dmg",
-      "sha256": "ce6814bb13f095634826a9b090f0137f85daedaa403c249b19d51088b7d60b96"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.1/NogAiStudio-1.19.1-mac-arm64.dmg",
+      "sha256": "95a6085fe083c6fe41c5737d1514cc1fa759b2a734a996b9823687670454dc91"
     },
     "darwin-x64": {
-      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.0/NogAiStudio-1.19.0-mac-x64.dmg",
-      "sha256": "8eef77cfb272f5cd89d8e67e138a8b7e3870a6cb19b393d467ee29d0c9eefe72"
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.1/NogAiStudio-1.19.1-mac-x64.dmg",
+      "sha256": "3509728c7b87869644d0328d3cd91fb278416a70d63539f6cce85c0b0d4d8e85"
     }
   },
-  "notlar": "NogAi Studio'nun GitHub'dan yayımlanan ilk sürümü. Program daha önce Evren Studio adını taşıyordu.\n\nNogAi Studio, Türkçe yazarak iş yaptırdığınız bir yapay zekâ programıdır. Seçtiğiniz klasörde çalışır; belge, sunu, tablo, görsel, video ve web sitesi hazırlar.\n\n**Kullanmak için Evren API anahtarı gerekir.** Anahtarı [evren.ssyz.org.tr](https://evren.ssyz.org.tr) adresinden alıp programa bir kez girersiniz. Anahtarınız yoksa onun yerine kendi ChatGPT, Gemini veya Copilot hesabınızı [bağlayabilirsiniz](https://github.com/purkusur-pixel/NogAi#evren-api-yerine-kendi-hesab%C4%B1n%C4%B1z).\n\n## Hangi dosyayı indirmeliyim?\n\n| Bilgisayarınız | Dosya |\n|---|---|\n| Windows 10 veya 11 | `NogAiStudio-Kurulum-1.19.0.exe` |\n| Mac, M1 ve sonrası | `NogAiStudio-1.19.0-mac-arm64.dmg` |\n| Mac, Intel | `NogAiStudio-1.19.0-mac-x64.dmg` |\n| Ubuntu 22.04+, Debian 12+ | `NogAiStudio-1.19.0-linux-x64.deb` |\n\nGitHub'ın kendiliğinden eklediği \"Source code\" dosyaları program değildir, indirmeniz gerekmez. Kurulum adımları [ana sayfada](https://github.com/purkusur-pixel/NogAi#kurulum) yazıyor.\n\n## Yenilikler\n\n- NogAi'nin skill'leri Claude Desktop'ta kullanılabilir: **Ayarlar > Claude Desktop > Claude Desktop'a ekle**.\n- **Anlamsal arama** (isteğe bağlı): dosyalarınızda sözcüğe değil anlama göre arar. **Ayarlar > Skill'ler** sayfasında işaretlerseniz yaklaşık 270 MB iner.\n- **Kod haritası:** yazılım projelerinde bir işlevi değiştirmeden önce nerelerin etkileneceğini kendiliğinden denetler. İlk kullanımda onayınızla yaklaşık 30 MB iner.\n- **11 yeni skill:** tarayıcı ajanı, HTML'den video, uygulama inceleme, uzun görev planı, GitHub okuma, sürüm notu, toplantı analizi, dosya düzenleme, özgeçmiş uyarlama, çekiliş, kurum içi yazı. İlk üçü isteğe bağlıdır, işaretlemeden bir şey inmez.\n- Programın adı **NogAi Studio** oldu, simgesi yenilendi.\n- Program açılırken yeni ve güncellenmiş skill'lere bakar, istediğinizi kurarsınız.\n- Yeni sürümler bu sayfadan bulunur ve programın içinden kurulur.\n- Mac için "
+  "notlar": "### Düzeltilen\n\n- **Görsel motoru açılmıyordu (kod 103).** Görsel modelini program henüz Evren Studio adını taşırken (1.15.0 ve öncesi) kuranlarda motor, artık bulunmayan eski program klasöründeki Python'u arıyor ve \"did not find executable\" hatası veriyordu. Yeni sürüm bunu kendiliğinden onarır; modeller ve bileşenler yeniden inmez, bir şey yapmanız gerekmez.\n- Aynı onarım sonradan güncellenen RAG-Anything ile Site kur'un Python projelerinde de yapılır. Program ileride başka klasöre kurulursa da geçerlidir.\n- Python ortamı onarılamayacak durumdaysa görsel modeli \"kurulu\" görünmez; **Kur** düğmesi ortamı (ComfyUI ve PyTorch, birkaç GB) yeniden kurar, inmiş modeller kalır.\n- **Motor teşhis** skill'i bu hatayı tanır ve ne yapılacağını yazar.\n\n---\n\nNogAi Studio, Türkçe yazarak iş yaptırdığınız bir yapay zekâ programıdır. Seçtiğiniz klasörde çalışır; belge, sunu, tablo, görsel, video ve web sitesi hazırlar.\n\n**Kullanmak için Evren API anahtarı gerekir.** Anahtarı [evren.ssyz.org.tr](https://evren.ssyz.org.tr) adresinden alıp programa bir kez girersiniz. Anahtarınız yoksa onun yerine kendi ChatGPT, Gemini veya Copilot hesabınızı [bağlayabilirsiniz](https://github.com/purkusur-pixel/NogAi#evren-api-yerine-kendi-hesab%C4%B1n%C4%B1z).\n\n## Hangi dosyayı indirmeliyim?\n\n| Bilgisayarınız | Dosya |\n|---|---|\n| Windows 10 veya 11 | `NogAiStudio-Kurulum-1.19.1.exe` |\n| Mac, M1 ve sonrası | `NogAiStudio-1.19.1-mac-arm64.dmg` |\n| Mac, Intel | `NogAiStudio-1.19.1-mac-x64.dmg` |\n| Ubuntu 22.04+, Debian 12+ | `NogAiStudio-1.19.1-linux-x64.deb` |\n\nGitHub'ın kendiliğinden eklediği \"Source code\" dosyaları program değildir, indirmeniz gerekmez. Kurulum adımları [ana sayfada](https://github.com/purkusur-pixel/NogAi#kurulum) yazıyor.\n\n## Bilmeniz gerekenler\n\n- Kurulum dosyaları ücretli geliştirici imzası taşımaz, Windows ve Mac ilk açılışta uyarı verir. Ne yapacağınız [kurulum bölümünde](https://github.com/purkusur-pixel/NogAi#kurulum) yazıyor.\n- Program geliştirilirken Linux'ta denenir. Win"
 }
