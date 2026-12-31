@@ -62,20 +62,23 @@ jobs:
           mkdir -p /tmp/win-taban /tmp/win-cikti
           gh release download "$TABAN" --pattern "NogAiStudio-Kurulum-${TABAN_SURUM}.exe" --dir /tmp/win-taban
           7z x -y -o/tmp/win-acilan "/tmp/win-taban/NogAiStudio-Kurulum-${TABAN_SURUM}.exe" >/dev/null
-          rm -rf /tmp/win-acilan/'$PLUGINSDIR' /tmp/win-acilan/Kaldir.exe /tmp/win-acilan/Uninstall.exe
-          rm -rf /tmp/win-acilan/resources/app/extensions/evren-ajan
-          cp -a kaynak/extension /tmp/win-acilan/resources/app/extensions/evren-ajan
-          python3 - <<'PY'
-          import datetime, json
+          PROD="$(find /tmp/win-acilan -path '*/resources/app/product.json' | head -n1)"
+          test -n "$PROD"
+          WIN_KOK="$(dirname "$(dirname "$(dirname "$PROD")")")"
+          echo "Bulunan Windows kökü: $WIN_KOK"
+          rm -rf "$WIN_KOK/resources/app/extensions/evren-ajan"
+          cp -a kaynak/extension "$WIN_KOK/resources/app/extensions/evren-ajan"
+          WIN_KOK="$WIN_KOK" python3 - <<'PY'
+          import datetime, json, os
           from pathlib import Path
-          p = Path("/tmp/win-acilan/resources/app/product.json")
+          p = Path(os.environ["WIN_KOK"]) / "resources/app/product.json"
           d = json.loads(p.read_text(encoding="utf-8"))
           d["date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           p.write_text(json.dumps(d, ensure_ascii=False, indent="\t"), encoding="utf-8")
           PY
           python3 kaynak/paket/win_paket.py \
-            --kaynak /tmp/win-acilan \
-            --simge /tmp/win-acilan/resources/app/resources/win32/code.ico \
+            --kaynak "$WIN_KOK" \
+            --simge "$WIN_KOK/resources/app/resources/win32/code.ico" \
             --cikti /tmp/win-cikti
           gh release upload "$ETIKET" "/tmp/win-cikti/NogAiStudio-Kurulum-${SURUM}.exe" --clobber
 
@@ -115,7 +118,7 @@ jobs:
 
   macos:
     needs: hazirla
-    runs-on: macos-14
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -160,6 +163,7 @@ jobs:
 
   katalog:
     needs: [hazirla, windows, linux, macos]
+    if: always() && (needs.windows.result == 'success' || needs.linux.result == 'success' || needs.macos.result == 'success')
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
