@@ -2,6 +2,13 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.19.3 (31 Aralık 2026)
+
+### Düzeltilen
+
+- **Açık klasördeki grafik ve dosyaların önizlemesi "Bu dosya açık klasörün dışında." diyerek açılmıyordu.** Windows'ta sürücü harfinin büyük veya küçük yazılması (`C:` ile `c:`) aynı dosyayı farklı gösteriyordu. Skill'lerin ürettiği dosyalar, veri analizi grafikleri ve "Yanda aç ve düzenle" düğmesi artık çalışır.
+- Aynı düzeltme eşlenmiş ağ sürücüsünden veya klasör bağlantısından açılan klasörlerde de geçerlidir. Açık klasörün dışındaki dosyalar yine açılmaz.
+
 ## 1.19.2 (31 Aralık 2026)
 
 ### Düzeltilen

@@ -4,6 +4,7 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 const { projeIncele, eklentiAra } = require('./proje');
+const { icindeki } = require('./yol');
 
 const RESIM = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const METIN = new Set(['.md', '.txt', '.csv', '.tsv', '.bib', '.ris', '.json', '.log', '.yaml', '.yml', '.xml', '.py', '.r', '.js', '.ts', '.tex', '.sql', '.html', '.css']);
@@ -94,8 +95,8 @@ function metinOku(f) {
 }
 
 function icerde(o, yol) {
-  const t = path.resolve(o.kok(), String(yol || '.')), kok = [o.kok(), o.ciktiKlasoru()];
-  if (!kok.some((k) => t === k || t.startsWith(k + path.sep))) throw new Error('Bu dosya açık klasörün dışında.');
+  const t = icindeki([o.kok(), o.ciktiKlasoru()], path.resolve(o.kok(), String(yol || '.')));
+  if (!t) throw new Error('Bu dosya açık klasörün dışında.');
   return t;
 }
 

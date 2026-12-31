@@ -494,6 +494,25 @@ const yineleme = (async () => {
   function uyu2(ms) { return new Promise((c) => { setTimeout(c, ms); }); }
 })().catch((e) => { console.error(e); process.exit(1); });
 
+// ---------------------------------------------------------------- önizleme: açık klasördeki dosya farklı yazılsa da açılır, dışarıdaki açılmaz
+{
+  const { icindeki } = require('../extension/lib/yol'), W = path.win32, K = 'c:\\Users\\PC\\nogai';
+  // Diskteki asıl yol: sürücü harfi büyür, Z: ağ yoluna, C:\kisayol nogai klasörüne çözülür; Q: yoktur.
+  const asil = (y) => { if (/^q:/i.test(y)) throw new Error('ENOENT'); return y.replace(/^c:/, 'C:').replace(/^z:\\?/i, '\\\\sunucu\\ortak\\').replace(/^C:\\kisayol/i, 'C:\\Users\\Ali\\nogai'); };
+  const w = (k, y) => icindeki([k], y, W, asil);
+  assert(w(K, 'C:\\Users\\Ali\\nogai\\ciktilar\\egriler-kesisim.png')); assert(w(K, 'C:/users/pc/NOGAI/ciktilar/a.png')); assert(w(K, K));
+  assert.equal(w('Z:\\is', '\\\\sunucu\\ortak\\is\\a.png'), 'Z:\\is\\a.png'); assert.equal(w('C:\\kisayol', K + '\\a.png'), 'C:\\kisayol\\a.png'); assert(w('D:\\', 'd:\\a.png'));
+  for (const y of ['C:\\Users\\Ali\\nogai2\\a.png', 'C:\\Users\\Ali\\a.png', K + '\\..\\a.png', 'D:\\Users\\PC\\nogai\\a.png', 'Q:\\a.png', 'C:\\gizli\\a.png']) assert.equal(w(K, y), null, y);
+  const Module = require('module'), yukle = Module._load; Module._load = function (r, ...x) { return r === 'vscode' ? {} : yukle.call(this, r, ...x); };
+  const { YONTEM } = require('../extension/lib/ekran'); Module._load = yukle;
+  const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'evren-oniz-'))), kok = path.join(d, 'nogai'), bag = path.join(d, 'bag'), cikti = path.join(kok, 'ciktilar');
+  fs.mkdirSync(cikti, { recursive: true }); fs.symlinkSync(kok, bag); fs.writeFileSync(path.join(cikti, 'a.png'), 'x'); fs.writeFileSync(path.join(d, 'gizli.txt'), 'x');
+  const o = { kok: () => bag, ciktiKlasoru: () => path.join(bag, 'ciktilar') }, c = (yol) => YONTEM.onizle.call(o, { yol });
+  assert.equal(c(path.join(cikti, 'a.png')).tur, 'gorsel');                       // Python bağlantının asıl yerini verir
+  for (const y of [path.join(d, 'gizli.txt'), '../gizli.txt']) assert.throws(() => c(y), /klasörün dışında/);
+  assert.throws(() => c('ciktilar/yok.png'), /artık burada değil/); fs.rmSync(d, { recursive: true }); console.log('önizleme yolu tamam');
+}
+
 // ---------------------------------------------------------------- veritabanı sunucusu bağlantıları: parola ekrana çıkmaz
 (async () => {
   const Module = require('module'), yukle = Module._load; Module._load = function (r, ...x) { return r === 'vscode' ? {} : yukle.call(this, r, ...x); };

@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 const { MODELLER } = require('./gorselmodel');
 const api = require('./gorselapi');
+const { icindeki } = require('./yol');
 
 const gb = (b) => `${(b / 1e9).toFixed(1).replace('.', ',')} GB`;
 const RESIM = { Görsel: ['png', 'jpg', 'jpeg', 'webp', 'bmp'] };
@@ -21,8 +22,8 @@ const anahtarYaz = async (panel, servis, deger) => {
 };
 /** Sayfa yalnızca çıktı klasöründeki görselleri açtırabilir. */
 const uretilen = (panel, yol) => {
-  const f = path.resolve(String(yol)), k = path.resolve(panel.o.gorsel.cikti());
-  if ((!f.startsWith(k + path.sep) && !panel.o.gorsel.gecmis().some((x) => path.resolve(x.yol) === f)) || !/\.(png|jpe?g|webp)$/i.test(f)) throw new Error('Bu dosya açılamaz.');
+  const f = path.resolve(String(yol));
+  if ((!icindeki([panel.o.gorsel.cikti()], f) && !panel.o.gorsel.gecmis().some((x) => path.resolve(x.yol) === f)) || !/\.(png|jpe?g|webp)$/i.test(f)) throw new Error('Bu dosya açılamaz.');
   if (!fs.existsSync(f)) throw new Error('Görsel dosyası taşınmış veya silinmiş.');
   return f;
 };
