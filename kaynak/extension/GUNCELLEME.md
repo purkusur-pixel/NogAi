@@ -2,6 +2,15 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.19.1 (31 Aralık 2026)
+
+### Düzeltilen
+
+- **Görsel motoru açılmıyordu (kod 103).** Görsel modelini program henüz Evren Studio adını taşırken (1.15.0 ve öncesi) kuranlarda motor, artık bulunmayan eski program klasöründeki Python'u arıyor ve "did not find executable" hatası veriyordu. Yeni sürüm bunu kendiliğinden onarır; modeller ve bileşenler yeniden inmez, bir şey yapmanız gerekmez.
+- Aynı onarım sonradan güncellenen RAG-Anything ile Site kur'un Python projelerinde de yapılır. Program ileride başka klasöre kurulursa da geçerlidir.
+- Python ortamı onarılamayacak durumdaysa görsel modeli "kurulu" görünmez; **Kur** düğmesi ortamı (ComfyUI ve PyTorch, birkaç GB) yeniden kurar, inmiş modeller kalır.
+- **Motor teşhis** skill'i bu hatayı tanır ve ne yapılacağını yazar.
+
 ## 1.19.0 (31 Aralık 2026)
 
 Yedi açık kaynak projeden seçilen yetenekler eklendi, Turbo daha az soruyor.

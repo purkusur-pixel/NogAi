@@ -615,6 +615,24 @@ const yineleme = (async () => {
   const ust = spawn('sh', ['-c', `python3 "${path.join(__dirname, '../extension/python/evren_gorsel.py')}" sunucu $$ "${path.join(mk, 'comfy/main.py')}" & echo $!; sleep 1`]); const pid = await new Promise((r) => ust.stdout.once('data', (x) => r(Number(x))));
   await new Promise((r) => setTimeout(r, 3500)); assert.throws(() => process.kill(pid, 0)); fs.rmSync(mk, { recursive: true }); console.log('görsel motoru açılışı tamam');
 
+  // Uygulama başka klasöre kurulunca (Evren Studio > NogAi Studio) eski Python'u arayan ortam onarılır, içindeki paketler kalır
+  { const { spawnSync } = require('child_process'), { Rag } = require('../extension/lib/rag'), { ortamOnar } = require('../extension/lib/python'), ok = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'evren-tasi-'))), ortam = path.join(ok, 'ortam'), cfg = path.join(ortam, 'pyvenv.cfg'), eski = '/yok/Evren Studio/python/bin';
+    const boz = (o, surum) => { for (const x of ['python', 'python3', ...fs.readdirSync(path.join(o, 'bin')).filter((y) => /^python3\.\d+$/.test(y))]) { fs.rmSync(path.join(o, 'bin', x)); fs.symlinkSync(path.join(eski, 'python3'), path.join(o, 'bin', x)); }
+      const f = path.join(o, 'pyvenv.cfg'); let t = fs.readFileSync(f, 'utf8').replace(/^home = .*$/m, `home = ${eski}`); if (surum) t = t.replace(/^version = .*$/m, `version = ${surum}`); fs.writeFileSync(f, t); };
+    const kur = (o) => { assert.equal(spawnSync('python3', ['-m', 'venv', '--without-pip', o]).status, 0); const l = fs.readdirSync(path.join(o, 'lib'))[0]; fs.writeFileSync(path.join(o, 'lib', l, 'site-packages/paketim.py'), 'x = 7'); return path.join(o, 'lib', l, 'site-packages'); };
+    kur(ortam); const saglam = fs.readFileSync(cfg, 'utf8'); assert(ortamOnar(ortam, 'python3')); assert.equal(fs.readFileSync(cfg, 'utf8'), saglam);            // sağlam ortama dokunulmaz
+    fs.mkdirSync(path.join(ok, 'comfy')); fs.writeFileSync(path.join(ok, 'kurulum.json'), '{"kur":"cpu"}');
+    fs.writeFileSync(path.join(ok, 'comfy/main.py'), `import sys, http.server, paketim\nclass Y(http.server.BaseHTTPRequestHandler):\n    def do_GET(s): s.send_response(200); s.end_headers(); s.wfile.write(b"{}")\nhttp.server.HTTPServer(("127.0.0.1", int(sys.argv[sys.argv.index("--port") + 1])), Y).serve_forever()\n`);
+    boz(ortam); assert(!fs.existsSync(path.join(ortam, 'bin/python'))); const tm = new GorselModel({ ayarlar: a, python, llm: {}, klasor: ok, cikti }); await tm.baslat(); await tm.kapat(); assert(!fs.readFileSync(cfg, 'utf8').includes('Evren Studio'));
+    boz(ortam, '3.1.4'); assert(!tm.kurulu()); assert(fs.readFileSync(cfg, 'utf8').includes('Evren Studio'));                                                  // başka Python sürümünün paketleri kullanılmaz, Kur gerekir
+    const ro = path.join(ok, 'rag'), sp = kur(ro); fs.mkdirSync(path.join(sp, 'raganything-1.2.3.dist-info')); boz(ro); assert.equal(new Rag({ ayarlar: a, python, klasor: path.join(ok, 'b'), ortam: ro }).surum(), '1.2.3');
+    // Windows: başlatıcı python.exe yerinde durur, yalnızca pyvenv.cfg eski klasörü gösterir
+    const w = path.join(ok, 'w ğş'); fs.mkdirSync(path.join(w, 'Scripts'), { recursive: true }); fs.writeFileSync(path.join(w, 'Scripts/python.exe'), ''); const v = /version = (\S+)/.exec(saglam)[1];
+    fs.writeFileSync(path.join(w, 'pyvenv.cfg'), `home = c:\\Programs\\Evren Studio\\python\r\ninclude-system-site-packages = false\r\nversion = ${v}\r\nexecutable = c:\\Programs\\Evren Studio\\python\\python.exe\r\n`);
+    const wr = spawnSync(process.execPath, ['-e', `Object.defineProperty(process, 'platform', { value: 'win32' }); console.log(require(${JSON.stringify(path.join(__dirname, '../extension/lib/python'))}).ortamOnar(${JSON.stringify(w)}, 'python3'))`], { encoding: 'utf8' });
+    assert.equal(wr.stdout.trim(), 'true', wr.stderr); const wc = fs.readFileSync(path.join(w, 'pyvenv.cfg'), 'utf8'); assert(!wc.includes('Evren Studio')); assert.match(wc, /^home = \/.*\r?\ninclude-system-site-packages = false\r\nversion = /);
+    fs.rmSync(ok, { recursive: true }); console.log('taşınan Python ortamı tamam'); }
+
   // Üretim seçenekleri: elle ölçü, çeşit, bölünmüş şablon, birden çok referans. Motor yerine sahte akış çalışır.
   const { uretimAkisi, numarali } = require('../extension/lib/gorselmodel'), gk = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'evren-uret-'))), akislar = [], betikler = []; let sorulan;
   const gm = new GorselModel({ ayarlar: { v: { gorsel: {} }, gorevBaglanti: async () => ({ base_url: 'http://localhost:1' }) }, klasor: gk, cikti: () => path.join(gk, 'cikti'),

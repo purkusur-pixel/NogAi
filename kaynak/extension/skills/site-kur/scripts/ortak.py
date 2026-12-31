@@ -179,12 +179,34 @@ def tarayici() -> str | None:
     return y or next((shutil.which(a) for a in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge") if shutil.which(a)), None)
 
 
+def ortam_python(v: Path) -> Path | None:
+    """Sanal ortamın Python'u; kullanılamıyorsa None. Ortam, kurulduğu Python'un tam yolunu saklar: uygulama başka klasöre
+    kurulduysa şimdiki Python'a bağlanır, içindeki paketler kalır. Uygulamanın kurmadığı ortamlara dokunulmaz."""
+    y, c = v / ("Scripts/python.exe" if WIN else "bin/python"), v / "pyvenv.cfg"
+    try:
+        t = c.read_text("utf-8")
+    except (OSError, ValueError):
+        return y if y.is_file() else None
+    al = lambda ad: (re.search(rf"(?mi)^{ad}[ \t]*=[ \t]*(.*?)[ \t]*$", t) or ("", ""))[1]
+    if not re.search(r"(Evren|NogAi) ?Studio", al("home"), re.I) or ((Path(al("home")) / "python.exe").is_file() if WIN else y.is_file()):
+        return y if y.is_file() else None
+    yeni, s = Path(getattr(sys, "_base_executable", "") or sys.executable), "%d.%d" % sys.version_info[:2]
+    if not f"{al('version')}.".startswith(s + ".") or (WIN and not y.is_file()):
+        return None
+    if not WIN:
+        for ad in ("python", "python3", f"python{s}"):
+            b = v / "bin" / ad
+            if b.is_symlink() and not b.exists():
+                b.unlink()
+                b.symlink_to(yeni)
+    for ad, d in (("home", yeni.parent), ("executable", yeni)):
+        t = re.sub(rf"(?mi)^{ad}[ \t]*=.*$", lambda _: f"{ad} = {d}", t)
+    c.write_text(t, "utf-8")
+    return y if y.is_file() else None
+
+
 def venv_python(p: Path) -> Path | None:
-    for v in (".venv", "venv", "env"):
-        y = p / v / ("Scripts/python.exe" if WIN else "bin/python")
-        if y.is_file():
-            return y
-    return None
+    return next((y for v in (".venv", "venv", "env") if (y := ortam_python(p / v))), None)
 
 
 def ortam(ek: dict | None = None) -> dict:

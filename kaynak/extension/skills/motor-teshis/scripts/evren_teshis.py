@@ -276,7 +276,8 @@ def main(argv=None):
         yaz(cikti[-1500:] or "(çıktı yok)")
         yaz(f"Süre: {sn:.0f} sn, " + ("tamam" if kod == 0 else "süre doldu" if kod is None else f"hata kodu {kod}"))
         if kod != 0:
-            sonuc.append("PyTorch açılmıyor. Neden, yukarıdaki PyTorch bölümünde yazıyor.")
+            sonuc.append("Motorun Python ortamı, artık olmayan bir program klasörünü arıyor. NogAi Studio 1.19.1 veya sonrasını kurup Ayarlar > Görsel modeli sayfasını açın; ortam kendiliğinden onarılır, modeller yeniden inmez."
+                         if "did not find executable" in cikti else "PyTorch açılmıyor. Neden, yukarıdaki PyTorch bölümünde yazıyor.")
         else:
             if isaret.get("kur", "").startswith("cu") and "hesap" not in cikti:
                 sonuc.append("PyTorch ekran kartını kullanamıyor. NVIDIA sürücüsünü güncelleyin.")

@@ -13,7 +13,7 @@ from evren_sdk import cikti_yolu
 
 import kitaplik as kt
 import varlik
-from ortak import (ATLA, KUNYE, NETLI, PYTHONLU, SKILL, WIN, Hata, bilgi, calis, gerekli, kunye_oku, ozel_klasor, proje_yolu, venv_python)
+from ortak import (ATLA, KUNYE, NETLI, PYTHONLU, SKILL, WIN, Hata, bilgi, calis, gerekli, kunye_oku, ortam_python, ozel_klasor, proje_yolu, venv_python)
 
 SABLON = SKILL / "yayin"
 HEDEFLER = ("linux", "windows", "docker", "masaustu")
@@ -195,9 +195,9 @@ def _masaustu(p: Path, k: dict, c: Path, g: Path) -> tuple[Path, str]:
         shutil.copyfile(SABLON / "masaustu/masaustu.py", kay / "masaustu.py")
         (kay / "masaustu_bilgi.json").write_text(json.dumps({"ad": ad, "teknoloji": t}), encoding="utf-8")
         dv = ozel_klasor(p) / "derleme"            # PyInstaller projenin kendi ortamına karışmasın
+        if not ortam_python(dv):
+            calis([sys.executable, "-I", "-m", "venv", "--clear", dv], p)
         py = dv / ("Scripts/python.exe" if WIN else "bin/python")
-        if not py.is_file():
-            calis([sys.executable, "-I", "-m", "venv", dv], p)
         ku = [py, "-I", "-m", "pip", "--disable-pip-version-check", "--no-input", "install", "pyinstaller"]
         if t != "statik":
             ku += ["-r", p / "requirements.txt"] + (["-c", p / kt.KILIT] if (p / kt.KILIT).is_file() else [])

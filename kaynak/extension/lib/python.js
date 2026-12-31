@@ -1,6 +1,6 @@
 'use strict';
 // Python bulma, yardımcı betikleri çalıştırma ve süreç ağacını durdurma.
-const { spawn } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -51,6 +51,36 @@ function yollariEkle(env = process.env, ev = require('os').homedir()) {
   env.PATH = [...var_, ...ek.filter((k) => !var_.includes(k) && fs.existsSync(k))].join(':');
 }
 
+const onarilamaz = new Set();
+/**
+ * Sanal ortam (venv), kurulduğu Python'un tam yolunu saklar; uygulama başka klasöre kurulunca açılmaz. Ortamı şimdiki Python'a bağlar,
+ * içindeki paketler yerinde kalır. Kullanılabilir bir ortam varsa true döner; false ise ortam yeniden kurulmalıdır.
+ */
+function ortamOnar(ortam, python) {
+  const py = path.join(ortam, WIN ? 'Scripts/python.exe' : 'bin/python'), cfg = path.join(ortam, 'pyvenv.cfg');
+  let metin;
+  // Mac ve Linux'ta python bir bağdır; hedefi yoksa existsSync false döner.
+  try { metin = fs.readFileSync(cfg, 'utf8'); } catch { return fs.existsSync(py); }
+  const al = (ad) => (new RegExp(`^${ad}[ \\t]*=[ \\t]*(.*?)[ \\t\\r]*$`, 'mi').exec(metin) || [])[1] || '';
+  if (WIN ? !fs.existsSync(py) : !fs.lstatSync(py, { throwIfNoEntry: false })) return false;
+  if (WIN ? fs.existsSync(path.join(al('home'), 'python.exe')) : fs.existsSync(py)) return true;
+  if (onarilamaz.has(ortam + python)) return false;
+  try {
+    const r = spawnSync(python, ['-I', '-c', "import sys;print(getattr(sys,'_base_executable','') or sys.executable);print('%d.%d'%sys.version_info[:2])"], { encoding: 'utf8', timeout: 20000, windowsHide: true, env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined, PYTHONUTF8: '1' } });
+    const [yeni, surum] = r.status === 0 ? r.stdout.trim().split(/\r?\n/) : [];
+    // Paketler Python sürümüne özeldir; sürüm değiştiyse yol düzeltmek yetmez.
+    if (!surum || !`${al('version') || al('version_info')}.`.startsWith(`${surum}.`)) throw new Error('sürüm farklı');
+    const yaz = (ad, d) => { metin = metin.replace(new RegExp(`^${ad}[ \\t]*=.*$`, 'mi'), () => `${ad} = ${d}`); };
+    yaz('home', path.dirname(yeni)); yaz('executable', yeni);
+    if (!WIN) for (const ad of ['python', 'python3', `python${surum}`]) {
+      const b = path.join(ortam, 'bin', ad);
+      if (fs.lstatSync(b, { throwIfNoEntry: false })?.isSymbolicLink() && !fs.existsSync(b)) { fs.unlinkSync(b); fs.symlinkSync(yeni, b); }
+    }
+    fs.writeFileSync(cfg + '.yeni', metin); fs.renameSync(cfg + '.yeni', cfg);
+    return true;
+  } catch { onarilamaz.add(ortam + python); return false; }
+}
+
 class Python {
   constructor(ayarlar, uygulamaKoku) { this.ayarlar = ayarlar; this.kok = uygulamaKoku; }
 
@@ -78,4 +108,4 @@ class Python {
   }
 }
 
-module.exports = { Python, calistir, durdur, yollariEkle, WIN };
+module.exports = { Python, calistir, durdur, ortamOnar, yollariEkle, WIN };

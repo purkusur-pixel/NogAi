@@ -2,7 +2,7 @@
 // Belge koleksiyonları (RAG). Motor ayarlardan seçilir: kapali | basit | raganything.
 const fs = require('fs');
 const path = require('path');
-const { calistir, WIN } = require('./python');
+const { calistir, ortamOnar, WIN } = require('./python');
 const { yeniMi } = require('./site');
 
 const PAKETLER = ['raganything', 'six']; // six: MinerU kullanıyor ama bağımlılık olarak yazmıyor
@@ -22,7 +22,7 @@ class Rag {
     const bak = (python, kitaplik) => { try { return { python: fs.existsSync(python) ? python : '', surum: /^raganything-(.+)\.dist-info$/.exec(fs.readdirSync(kitaplik).find((x) => /^raganything-.+\.dist-info$/.test(x)))[1] }; } catch { return { python: '', surum: '' }; } };
     const lib = path.join(this.ortam, 'lib'), py = !WIN && fs.existsSync(lib) ? fs.readdirSync(lib).find((x) => /^python3/.test(x)) || '' : '';
     const g = this.gomulu ? (WIN ? bak(path.join(this.gomulu, 'python.exe'), path.join(this.gomulu, 'Lib/site-packages')) : bak(path.join(this.gomulu, 'bin/python3'), path.join(this.gomulu, 'lib/python3.13/site-packages'))) : { python: '', surum: '' };
-    const o = bak(this.ortamPython(), WIN ? path.join(this.ortam, 'Lib/site-packages') : path.join(lib, py, 'site-packages'));
+    const o = bak(fs.existsSync(this.ortam) && ortamOnar(this.ortam, this.python.yol()) ? this.ortamPython() : '', WIN ? path.join(this.ortam, 'Lib/site-packages') : path.join(lib, py, 'site-packages'));
     return o.python && (!g.python || yeniMi(o.surum, g.surum)) ? o : g.python ? { ...g, gomulu: true } : { python: '', surum: '' };
   }
 
@@ -54,8 +54,8 @@ class Rag {
   }
 
   async kur({ cikti, sinyal }) {
-    if (!fs.existsSync(this.ortamPython())) {
-      const r = await calistir(this.python.yol(), ['-I', '-m', 'venv', this.ortam], { cikti, sinyal, sure: 300000 });
+    if (!ortamOnar(this.ortam, this.python.yol())) {
+      const r = await calistir(this.python.yol(), ['-I', '-m', 'venv', '--clear', this.ortam], { cikti, sinyal, sure: 300000 });
       if (r.kod !== 0) throw new Error('Sanal ortam oluşturulamadı: ' + (r.err || r.out).trim().slice(-300));
     }
     const r = await calistir(this.ortamPython(), ['-I', '-m', 'pip', 'install', '--disable-pip-version-check', '--no-input', '--upgrade', ...PAKETLER],

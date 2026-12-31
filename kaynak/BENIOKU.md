@@ -5,8 +5,8 @@ VS Code'un açık kaynak kodundan (VSCodium 1.143, MIT) hazırlanmış, ajan oda
 ## Kurulum ve ilk açılış
 
 1. Bilgisayarınıza uygun dosyayı kurun. Yeni sürüm eskisinin üzerine kurulur; ayarlar, anahtarlar, sohbetler ve skill'ler korunur.
-   - **Windows:** `NogAiStudio-Kurulum-1.19.0.exe` dosyasını çalıştırın. Yönetici yetkisi istemez. Eski sürümün üzerine kurulur; ayarlar, anahtarlar, sohbetler ve skill'ler korunur. Dosya imzalı olmadığı için Windows SmartScreen uyarabilir: **Ek bilgi > Yine de çalıştır**.
-   - **Ubuntu 22.04+ / Debian 12+ (64 bit Intel/AMD):** dosyanın olduğu klasörde `sudo apt install ./NogAiStudio-1.19.0-linux-x64.deb` yazın. Uygulama menüde **NogAi Studio**, terminalde `nogai-studio` adıyla açılır. Kaldırmak için `sudo apt remove nogai-studio`.
+   - **Windows:** `NogAiStudio-Kurulum-1.19.1.exe` dosyasını çalıştırın. Yönetici yetkisi istemez. Eski sürümün üzerine kurulur; ayarlar, anahtarlar, sohbetler ve skill'ler korunur. Dosya imzalı olmadığı için Windows SmartScreen uyarabilir: **Ek bilgi > Yine de çalıştır**.
+   - **Ubuntu 22.04+ / Debian 12+ (64 bit Intel/AMD):** dosyanın olduğu klasörde `sudo apt install ./NogAiStudio-1.19.1-linux-x64.deb` yazın. Uygulama menüde **NogAi Studio**, terminalde `nogai-studio` adıyla açılır. Kaldırmak için `sudo apt remove nogai-studio`.
    - **Mac (macOS 14+):** M serisi işlemcide `mac-arm64`, Intel'de `mac-x64` `.dmg` dosyasını açıp **NogAi Studio**'yu yanındaki Applications kısayoluna sürükleyin. Uygulama Apple'a onaylatılmadığı için ilk açılıştan önce Terminal'de bir kez şunu çalıştırın: `xattr -dr com.apple.quarantine "/Applications/NogAi Studio.app"`. Komut yalnızca bu uygulamanın "internetten indi" işaretini kaldırır.
 2. Ajan ekranında iki yoldan birini seçin: **API anahtarı gir** (model internette çalışır) veya **Bu bilgisayarda çalıştır** (ücretsiz, model bilgisayarınıza iner). İkisi de hazırsa mesaj kutusundaki **API / Yerel** seçimiyle geçiş yaparsınız (bkz. [Ana model](#ana-model)).
 3. Sol alttaki klasör adına basıp çalışacağınız klasörü açın. İlk seferde **Bu klasöre güven** demeniz istenir.
@@ -250,14 +250,14 @@ Uygulama ve skill'ler [github.com/purkusur-pixel/NogAi](https://github.com/purku
 
 Başka bir kaynak kullanmak için **Ayarlar > Ajan ve görünüm > Güncelleme kaynağı** alanına `kullanici/depo` yazın. Hazır skill'ler yalnızca uygulamanın kendi deposundan güncellenir.
 
-Sürüm yayımlamak için `v1.19.0` biçiminde etiketli bir sürüm açıp şu dosyaları ekleyin; adları değiştirmeyin:
+Sürüm yayımlamak için `v1.19.1` biçiminde etiketli bir sürüm açıp şu dosyaları ekleyin; adları değiştirmeyin:
 
 | Sistem | Dosya | Güncelleme nasıl kurulur |
 |---|---|---|
-| Windows | `NogAiStudio-Kurulum-1.19.0.exe` | Kurulum açılır |
-| Ubuntu, Debian | `NogAiStudio-1.19.0-linux-x64.deb` | Yönetici parolası sorulur, uygulama yeniden açılır |
-| Mac (Apple silikon) | `NogAiStudio-1.19.0-mac-arm64.dmg` | Uygulama değiştirilir ve yeniden açılır |
-| Mac (Intel) | `NogAiStudio-1.19.0-mac-x64.dmg` | Aynı |
+| Windows | `NogAiStudio-Kurulum-1.19.1.exe` | Kurulum açılır |
+| Ubuntu, Debian | `NogAiStudio-1.19.1-linux-x64.deb` | Yönetici parolası sorulur, uygulama yeniden açılır |
+| Mac (Apple silikon) | `NogAiStudio-1.19.1-mac-arm64.dmg` | Uygulama değiştirilir ve yeniden açılır |
+| Mac (Intel) | `NogAiStudio-1.19.1-mac-x64.dmg` | Aynı |
 
 Depo özel ise yalnızca o depoya erişimi olan GitHub hesabını bağlamış kişiler güncelleme alır. 1.14.1 ve öncesi yalnızca depodaki `katalog.json` dosyasına bakar; `depo-sablonu/` içindeki iş bu dosyayı sürüm yayımlanınca kendiliğinden yazar. Varsayılan kaynak `extension/lib/site.js` içindeki `VARSAYILAN_KAYNAK` değeridir.
 

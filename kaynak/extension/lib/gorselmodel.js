@@ -8,7 +8,7 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
-const { calistir, durdur, WIN } = require('./python');
+const { calistir, durdur, ortamOnar, WIN } = require('./python');
 
 const COMFY = { surum: '0.49.3', commit: 'a75193d3fb7218b5bc53d8be6f2542a6cbcc5def' };
 const TORCH = '2.14.1';
@@ -224,7 +224,9 @@ class GorselModel {
   veri(...p) { return path.join(this.klasor, 'veri', ...p); }
   ortamPython() { return path.join(this.klasor, 'ortam', WIN ? 'Scripts/python.exe' : 'bin/python'); }
   isaret() { try { return JSON.parse(fs.readFileSync(path.join(this.klasor, 'kurulum.json'), 'utf8')); } catch { return null; } }
-  kurulu() { const i = this.isaret(); return !!i && fs.existsSync(this.ortamPython()) && fs.existsSync(this.comfy('main.py')); }
+  /** Uygulama başka klasöre taşındıysa ortam burada kendiliğinden onarılır; onarılamıyorsa kurulu sayılmaz, Kur ile yenilenir. */
+  ortamHazir() { return ortamOnar(path.join(this.klasor, 'ortam'), this.python?.yol()); }
+  kurulu() { const i = this.isaret(); return !!i && fs.existsSync(this.comfy('main.py')) && this.ortamHazir(); }
   /** Dosya tam boyutunda duruyorsa hazır sayılır; özet indirme sırasında denetlenir. */
   dosyaVar(d) { try { return fs.statSync(path.join(this.modelKlasoru(), d.tur, d.ad)).size === d.boyut; } catch { return false; } }
   modelVar(id) { return MODELLER[id].dosyalar.every((d) => this.dosyaVar(d)); }
@@ -281,7 +283,7 @@ class GorselModel {
     await indir({ adres: `https://codeload.github.com/Comfy-Org/ComfyUI/zip/${COMFY.commit}` }, zip, { sinyal });
     await this.python.betik('evren_gorsel.py', { eylem: 'ac', zip, hedef: this.comfy() }, { sinyal });
     fs.rmSync(zip, { force: true });
-    if (!fs.existsSync(this.ortamPython())) await kos(this.python.yol(), ['-I', '-m', 'venv', path.join(this.klasor, 'ortam')], 'Python ortamı hazırlanıyor', 600000);
+    if (!this.ortamHazir()) await kos(this.python.yol(), ['-I', '-m', 'venv', '--clear', path.join(this.klasor, 'ortam')], 'Python ortamı hazırlanıyor', 600000);
     const pip = ['-I', '-m', 'pip', 'install', '--disable-pip-version-check', '--no-input', '--progress-bar', 'off'];
     await kos(this.ortamPython(), [...pip, ...TORCH_KOMUT[kartB.kur]], 'PyTorch indiriliyor (birkaç GB)');
     // Örnek şablon görselleri ve gömülü belgeler (yaklaşık 750 MB) arka planda kullanılmadığından indirilmez.

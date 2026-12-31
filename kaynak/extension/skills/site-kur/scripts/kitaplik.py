@@ -431,7 +431,7 @@ def ilk_yayin(eko: str, ad: str) -> str:
 
 # ------------------------------------------------------------------ venv
 def venv_kur(p: Path) -> None:
-    calis([sys.executable, "-I", "-m", "venv", p / ".venv"], p)
+    calis([sys.executable, "-I", "-m", "venv", *(["--clear"] if (p / ".venv").exists() else []), p / ".venv"], p)
 
 
 def pip(p: Path, *a, **k) -> tuple[int, str]:
