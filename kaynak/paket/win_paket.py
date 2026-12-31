@@ -21,6 +21,8 @@ def damga(ozet):
     return 1577836800 + int(ozet[:12], 16) % 78840000 * 2
 
 
+# Program açılınca kendisi yeniden yazar; içeriği ve zamanı kurulu sürümle hiçbir zaman tutmaz.
+ONBELLEK = "resources/app/node-compile-cache/"
 pencere = lambda t: str(t * 10_000_000 + 116444736000000000)     # Unix zamanı -> Windows FILETIME
 
 
@@ -47,14 +49,14 @@ if __name__ == "__main__":
             onc.append(pencere(z) if o == oz else " " * 18)
             # Boyutu ve zamanı aynı, içeriği farklı eski dosya "değişmemiş" sanılırdı.
             assert o == oz or not (b == boy and z in {t, *(x[ad][1] for x in eski if ad in x and x[ad][2] == oz)}), ad
-        satir.append(f"F{boy:<10}{pencere(t)}{''.join(onc):<36}" + ad.replace("/", "\\"))
+        satir.append(f"{'S' if ad.startswith(ONBELLEK) else 'F'}{boy:<10}{pencere(t)}{''.join(onc):<36}" + ad.replace("/", "\\"))
     with tempfile.TemporaryDirectory(dir=a.cikti) as g:
         liste = Path(g) / "liste.txt"; liste.write_bytes(b"\xff\xfe" + "".join(s + "\r\n" for s in satir).encode("utf-16-le"))
         lisans = k / "resources/app/LICENSE.txt"
-        derle(k, liste, lisans, a.simge, a.cikti / f"NogAiStudio-Kurulum-{SURUM}.exe")
         if a.kucuk:
             tabanlar = [tara(x) for x in a.kucuk]; fark = Path(g) / "fark"
-            degisen = [ad for ad, x in yeni.items() if any(t.get(ad, ("",) * 3)[2] != x[2] for t in tabanlar)]
+            degisen = [ad for ad, x in yeni.items() if not ad.startswith(ONBELLEK) and any(t.get(ad, ("",) * 3)[2] != x[2] for t in tabanlar)]
             for ad in degisen: (fark / ad).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(k / ad, fark / ad)
             print(len(degisen), "değişen dosya"); en = min((surum(x) for x in a.kucuk), key=lambda s: [*map(int, s.split("."))])
-            derle(fark, liste, lisans, a.simge, a.cikti / f"NogAiStudio-Guncelleme-{en}-{SURUM}.exe", "-DKUCUK")
+            derle(fark, liste, lisans, a.simge, a.cikti / f"NogAiStudio-Guncelleme-{en}-{SURUM}.exe", "-DKUCUK", f"-DADET={len(degisen)}")
+        derle(k, liste, lisans, a.simge, a.cikti / f"NogAiStudio-Kurulum-{SURUM}.exe")

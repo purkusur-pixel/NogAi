@@ -118,6 +118,10 @@ console.log('tamam');
   site.sonSurum = async () => kucuk('1.1.0'); await site.denetle(); assert.match(await site.guncellemeIndir(), /Guncelleme\.exe$/);
   site.sonSurum = async () => kucuk('1.1.0', '2'.repeat(64)); await site.denetle(); assert.match(await site.guncellemeIndir(), /Kurulum-1\.2\.0\.exe$/);
   site.sonSurum = async () => kucuk('1.1.5'); await site.denetle(); assert.equal(site.uygulama.kucuk, undefined); assert.match(await site.guncellemeIndir(), /Kurulum-1\.2\.0\.exe$/);
+  { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'evren-isaret-')), eski = process.env.LOCALAPPDATA; process.env.LOCALAPPDATA = d; fs.mkdirSync(path.join(d, 'EvrenStudio'));
+    const isaret = (s) => fs.writeFileSync(path.join(d, 'EvrenStudio', 'tam-kurulum'), '\uFEFF' + s, 'utf16le'); site.sonSurum = async () => kucuk('1.1.0'); await site.denetle();
+    isaret('1.2.0\r\npython\\a.py\r\n'); assert.match(await site.guncellemeIndir(), /Kurulum-1\.2\.0/); isaret('1.1.9\r\nx\r\n'); assert.match(await site.guncellemeIndir(), /Guncelleme\.exe$/);
+    fs.writeFileSync(path.join(d, 'EvrenStudio', 'tam-kurulum'), ''); assert.match(await site.guncellemeIndir(), /Guncelleme\.exe$/); if (eski === undefined) delete process.env.LOCALAPPDATA; else process.env.LOCALAPPDATA = eski; fs.rmSync(d, { recursive: true }); site.sonSurum = async () => kucuk('1.1.5'); await site.denetle(); }
   delete site.sonSurum;
   site.uygulama.sha256 = '0'.repeat(64);
   await assert.rejects(site.guncellemeIndir(), /özetle uyuşmuyor/);

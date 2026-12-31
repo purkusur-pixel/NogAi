@@ -2,6 +2,17 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.19.4 (31 Aralık 2026)
+
+### Düzeltilen
+
+- **Program içinden küçük güncelleme "Kurulu dosyalar bu küçük güncellemeye uymuyor" diyerek duruyordu.** Program ilk açılışta kendi önbellek dosyalarını yeniden yazıyor, güncelleme de bunları bozulmuş dosya sanıyordu. Artık önbellek denetlenmez; güncelleme 1 MB kadar iner ve yalnızca değişen dosyaları yazar.
+- Küçük güncelleme bir kez uymazsa yalnızca o sürüm tam paketle kurulur, sonraki sürümde yine küçük güncelleme denenir.
+
+### Değişen
+
+- Güncelleme ekranı dosyaları tek tek sıralamak yerine ne yaptığını yazar: karşılaştırma, değişen dosyaları yazma, denetleme, yerine koyma. Sorun çıkarsa hangi dosyadan kaynaklandığını gösterir.
+
 ## 1.19.3 (31 Aralık 2026)
 
 ### Düzeltilen

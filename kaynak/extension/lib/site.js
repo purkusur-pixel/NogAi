@@ -18,8 +18,8 @@ const DOSYA = {
 /** Yalnızca değişen dosyaları taşıyan Windows paketi: NogAiStudio-Guncelleme-<en eski sürüm>-<yeni sürüm>.exe */
 const KUCUK = /^NogAiStudio-Guncelleme-(\d+\.\d+\.\d+)-(\d+\.\d+\.\d+)\.exe$/;
 const ozetOku = (f) => /^sha256:([0-9a-f]{64})$/i.exec(f?.digest || '')?.[1] || '';
-/** Küçük paket kurulu dosyalara uymazsa kurulum bu dosyayı bırakır; sonraki güncelleme tam paketle yapılır. Tam kurulum onu siler. */
-const tamGerek = () => !!process.env.LOCALAPPDATA && fs.existsSync(path.join(process.env.LOCALAPPDATA, 'EvrenStudio', 'tam-kurulum'));
+/** Küçük paket kurulu dosyalara uymazsa kurulum bu dosyaya sürümünü yazar; o sürüm tam paketle kurulur. Sonraki sürümde yine küçük paket denenir. */
+const tamGerek = (surum) => { try { return fs.readFileSync(path.join(process.env.LOCALAPPDATA || '-', 'EvrenStudio', 'tam-kurulum'), 'utf16le').replace('\uFEFF', '').split(/\r?\n/)[0] === surum; } catch { return false; } };
 
 
 class Site {
@@ -146,7 +146,7 @@ class Site {
     if (!ad) throw new Error('Bu işletim sistemi için otomatik güncelleme yok.');
     if (this.platform.startsWith('darwin')) this.macUygulama();      // değiştirilemeyecekse boşuna indirilmesin
     const k = this.uygulama.kucuk;
-    if (k && !tamGerek()) try { return await this.indir(k.dosya, k.sha256, 'NogAiStudio-Guncelleme.exe', ilerleme, sinyal); } catch (e) { if (sinyal?.aborted) throw e; /* tam paket iner */ }
+    if (k && !tamGerek(this.uygulama.surum)) try { return await this.indir(k.dosya, k.sha256, 'NogAiStudio-Guncelleme.exe', ilerleme, sinyal); } catch (e) { if (sinyal?.aborted) throw e; /* tam paket iner */ }
     return this.indir(this.uygulama.dosya, this.uygulama.sha256, ad(this.uygulama.surum.replace(/[^\w.-]/g, '')), ilerleme, sinyal);
   }
 

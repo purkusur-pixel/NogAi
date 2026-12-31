@@ -57,7 +57,7 @@ async function activate(context) {
   o.guncelle = async () => {
     const u = site.uygulama;
     if (!u) throw new Error('Yeni sürüm yok.');
-    if (await vscode.window.showInformationMessage(`NogAi Studio ${u.surum} kurulsun mu?`, { modal: true, detail: `${u.notlar ? u.notlar + '\n\n' : ''}İndirilen dosya doğrulanır, uygulama kapanır ve yeni sürüm kurulur. Ayarlarınız, anahtarlarınız, sohbetleriniz ve skill'leriniz korunur.` }, 'Güncelleme al') !== 'Güncelleme al') return;
+    if (await vscode.window.showInformationMessage(`NogAi Studio ${u.surum} kurulsun mu?`, { modal: true, detail: `${u.notlar ? u.notlar + '\n\n' : ''}${u.kucuk ? 'Yalnızca değişen dosyalar iner. ' : ''}İndirilen dosya doğrulanır, uygulama kapanır ve yeni sürüm kurulur. Ayarlarınız, anahtarlarınız, sohbetleriniz ve skill'leriniz korunur.` }, 'Güncelleme al') !== 'Güncelleme al') return;
     await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, cancellable: true, title: `NogAi Studio ${u.surum} indiriliyor` }, async (pr, iptal) => {
       const k = new AbortController(); iptal.onCancellationRequested(() => k.abort());
       let son = 0;

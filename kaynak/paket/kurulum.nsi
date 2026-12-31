@@ -32,6 +32,7 @@ VIAddVersionKey /LANG=1055 "LegalCopyright" "MIT"
 !insertmacro MUI_PAGE_WELCOME
 !define MUI_PAGE_CUSTOMFUNCTION_PRE Atla
 !insertmacro MUI_PAGE_LICENSE "${LISANS}"
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW Baslik
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_PAGE_CUSTOMFUNCTION_PRE Atla
 !insertmacro MUI_PAGE_FINISH
@@ -65,6 +66,16 @@ Function Atla
   ${EndIf}
 FunctionEnd
 
+Function Baslik
+!ifdef KUCUK
+  !insertmacro MUI_HEADER_TEXT "Güncelleniyor" "Yalnızca değişen dosyalar yazılıyor. Ayarlarınız ve sohbetleriniz yerinde kalır."
+!else
+  ${If} ${FileExists} "$INSTDIR\NogAi Studio.exe"
+    !insertmacro MUI_HEADER_TEXT "Güncelleniyor" "Değişmeyen dosyalar yerinde bırakılır. Ayarlarınız ve sohbetleriniz korunur."
+  ${EndIf}
+!endif
+FunctionEnd
+
 Function .onInstSuccess
   ${If} $Guncelle = 1
     Exec '"$INSTDIR\NogAi Studio.exe"'
@@ -75,6 +86,13 @@ Function .onInstFailed
   SetOutPath "$TEMP"
   RMDir /r "${YENI}"
 FunctionEnd
+
+; Ekranda her klasör ve dosya ayrı ayrı yazılmaz; yalnızca yapılan iş görünür.
+!macro YAZ metin
+  SetDetailsPrint both
+  DetailPrint "${metin}"
+  SetDetailsPrint none
+!macroend
 
 !macro SURECLER un
 ; $R9: 1 ise süreç yolu ($R8) programın kurulum klasöründe. Kullanıcının başka Python'larına dokunulmaz.
@@ -152,7 +170,7 @@ Function ${un}Arkadakiler
       ${EndIf}
       ${If} $R9 = 1
       ${AndIf} $1 = 1
-        DetailPrint "Kapatılıyor: $R8"
+        !insertmacro YAZ "Kapatılıyor: $R8"
         System::Call 'kernel32::OpenProcess(i 0x100001, i 0, i R6) p .R5'
         ${If} $R5 P<> 0
           System::Call 'kernel32::TerminateProcess(p R5, i 0)'
@@ -225,6 +243,7 @@ FunctionEnd
   ${EndIf}
 !macroend
 
+; S satırı F ile aynıdır, ama programın çalışırken kendisinin değiştirdiği önbellek dosyasıdır: denetlenmez, küçük pakette olduğu gibi alınır.
 ; Liste satırı: D<göreli klasör> veya F<boyut:10><zaman:18><önceki sürümdeki zaman:18><ondan önceki:18><göreli dosya>
 Function DegismeyenleriBagla
   InitPluginsDir
@@ -250,6 +269,15 @@ Function DegismeyenleriBagla
       StrCpy $1 "$INSTDIR\$7"
       !insertmacro DOSYA_BAK
       StrCpy $5 $8 10 1
+!ifdef KUCUK
+      StrCpy $6 $8 1
+      ${If} $6 == "S"
+      ${AndIf} $2 != ""
+        StrCpy $4 "${YENI}\$7"
+        System::Call 'kernel32::CreateHardLinkW(w r4, w r1, p 0) i .r5'
+        ${Continue}
+      ${EndIf}
+!endif
       ${If} $2 == $5
         StrCpy $6 $8 18 11
         StrCpy $5 $8 18 29
@@ -259,6 +287,9 @@ Function DegismeyenleriBagla
         ${OrIf} $3 == $4
           StrCpy $4 "${YENI}\$7"
           System::Call 'kernel32::CreateHardLinkW(w r4, w r1, p 0) i .r5'
+          ${If} $5 = 0       ; NTFS dışındaki diskte bağlantı kurulamaz, dosya kopyalanır
+            System::Call 'kernel32::CopyFileW(w r1, w r4, i 0) i .r5'
+          ${EndIf}
           ${If} $5 <> 0
             IntOp $R1 $R1 + 1
             ${If} $3 != $6
@@ -273,7 +304,7 @@ Function DegismeyenleriBagla
     ${EndIf}
   ${Loop}
   FileClose $9
-  DetailPrint "Değişmediği için yerinde bırakılan dosya: $R1"
+  !insertmacro YAZ "Değişmediği için yeniden yazılmayan dosya: $R1"
 FunctionEnd
 
 ; Hazırlanan klasör listeyle birebir aynı mı? İlk eksik dosya $7'de kalır; hepsi tamamsa $7 boştur.
@@ -346,6 +377,7 @@ Function YerineKoy
 FunctionEnd
 
 Section
+  SetDetailsPrint none
   ; Önceki kurulum tam klasör değiştirirken kesildiyse eski sürüm geri gelir.
   ${IfNot} ${FileExists} "$INSTDIR\NogAi Studio.exe"
   ${AndIf} ${FileExists} "${ESKI}\NogAi Studio.exe"
@@ -355,30 +387,39 @@ Section
   Call KapaliOlsun
   RMDir /r "${YENI}"
   CreateDirectory "${YENI}"
-  DetailPrint "Kurulu dosyalar karşılaştırılıyor"
+  !insertmacro YAZ "Kurulu dosyalar karşılaştırılıyor (bir iki dakika sürebilir)"
   Call DegismeyenleriBagla
+!ifdef KUCUK
+  !insertmacro YAZ "Değişen ${ADET} dosya yazılıyor"
+!else
+  !insertmacro YAZ "Değişen dosyalar yazılıyor"
+!endif
   SetOutPath "${YENI}"
   SetOverwrite ifdiff
   File /r "${KAYNAK}/*"
   SetOverwrite on
   SetOutPath "$TEMP"
+  !insertmacro YAZ "Yeni sürüm denetleniyor"
   Call Denetle
   ${If} $7 != ""
-    DetailPrint "Eksik: $7"
+    !insertmacro YAZ "Beklendiği gibi olmayan dosya: $7"
 !ifdef KUCUK
     CreateDirectory "$LOCALAPPDATA\EvrenStudio"
     FileOpen $9 "${ISARET}" w
+    FileWriteUTF16LE /BOM $9 "${SURUM}$\r$\n$7$\r$\n"
     FileClose $9
     RMDir /r "${YENI}"
-    MessageBox MB_OK|MB_ICONINFORMATION "Kurulu dosyalar bu küçük güncellemeye uymuyor. Kurulu sürüm değiştirilmedi.$\r$\n$\r$\nNogAi Studio'yu açıp yeniden güncelleyin, bu kez tam paket iner." /SD IDOK
+    MessageBox MB_OK|MB_ICONINFORMATION "Kurulu dosyalar bu küçük güncellemeye uymuyor. Kurulu sürüm değiştirilmedi, kullanmayı sürdürebilirsiniz.$\r$\n$\r$\nUymayan dosya: $7$\r$\n$\r$\nNogAi Studio'yu açıp yeniden güncelleyin, bu kez tam paket iner." /SD IDOK
     Abort
 !else
     MessageBox MB_YESNO|MB_ICONEXCLAMATION "Şu dosya yazılamadı, virüs programı engellemiş olabilir:$\r$\n$7$\r$\n$\r$\nYine de kurulsun mu? Hayır derseniz eski sürüm olduğu gibi kalır." /SD IDNO IDYES +2
     Abort
 !endif
   ${EndIf}
+  !insertmacro YAZ "Yeni sürüm yerine konuyor"
   WriteUninstaller "${YENI}\Kaldir.exe"
   Call YerineKoy
+  !insertmacro YAZ "NogAi Studio ${SURUM} hazır"
   Delete "${ISARET}"
   ; Eski adla kurulu sürüm kaldırılır; ayarlar, sohbetler ve skill'ler %APPDATA% altında kalır ve kullanılmaya devam eder.
   RMDir /r "$LOCALAPPDATA\Programs\Evren Studio"
