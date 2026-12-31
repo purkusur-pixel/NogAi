@@ -1,0 +1,22 @@
+# NogAi Studio istem şablonu: aynı konunun çeşitleri
+#
+# Nasıl çalışır?
+#   1. "#" ile başlayan satırlar açıklamadır, modele gitmez.
+#   2. {konu} yerine, Üret sayfasındaki "Ne çizilsin?" kutusuna yazdığınız metin gelir.
+#   3. {renk} ve {duruş} yerine aşağıdaki listelerden birer parça gelir. Parçalar | ile ayrılır.
+#   4. Her birleşim ayrı bir görsel olur. Bu dosyada 3 renk x 2 duruş = 6 görsel çıkar.
+#
+# Kendi listenizi ekleyebilirsiniz. Örnek: "şapka: hasır | yün" yazıp istemde {şapka} kullanın.
+# Uzun bir satırın devamını boşlukla başlatın.
+
+istem: {konu}, {renk} renkli, {duruş}, bütün gövde görünüyor, düz beyaz arka plan,
+  yumuşak ışık, temiz çizgili çizgi film tarzı
+
+# Görselin dosya adında ve altında görünen kısa ad
+ad: {renk}, {duruş}
+
+renk: sarı | siyah | benekli siyah
+duruş: oturuyor | koşuyor
+
+# hepsi: her renk her duruşla çizilir.  sırayla: 1. renk 1. duruşla, 2. renk 2. duruşla eşleşir.
+birleştir: hepsi

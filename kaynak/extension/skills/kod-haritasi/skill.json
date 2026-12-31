@@ -1,0 +1,115 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Kod haritası",
+  "yazar": "NogAi",
+  "simge": "type-hierarchy",
+  "gereksinimler": [
+    "graphifyy==0.9.139"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "ornekler": [
+    {
+      "kategori": "Kod",
+      "baslik": "Projeyi tanı",
+      "istek": "[klasör yolu] klasöründeki projenin kod haritasını çıkar. Nasıl kurulduğunu, ana parçalarını ve birbirine nasıl bağlandıklarını anlat."
+    },
+    {
+      "kategori": "Kod",
+      "baslik": "Bunu değiştirirsem ne bozulur?",
+      "istek": "[işlev veya sınıf adı] değişirse nereler etkilenir? Dosya adı ve satır numarasıyla yaz, hangi testleri çalıştırmam gerektiğini söyle."
+    },
+    {
+      "kategori": "Kod",
+      "baslik": "Bu işlev nerede kullanılıyor?",
+      "istek": "[işlev adı] nerede tanımlı ve nerelerden çağrılıyor?"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "kod_haritasi",
+      "aciklama": "Projenin kod haritasını çıkarır: diller, en çok kullanılan işlevler, dosya ve klasör bağları, tarayıcıda açılan harita.",
+      "dosya": "scripts/harita.py",
+      "fonksiyon": "kod_haritasi",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "klasor": {
+            "type": "string",
+            "description": "Projenin klasörü; boşsa çalışma klasörü"
+          },
+          "sayfa": {
+            "type": "boolean",
+            "description": "Tarayıcı haritası da üretilsin mi, varsayılan evet"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "kod_sor",
+      "aciklama": "Kod haritasından bir işlev, sınıf veya dosyayı sorar: nerede tanımlı, kim çağırıyor, değişirse neresi etkilenir.",
+      "dosya": "scripts/harita.py",
+      "fonksiyon": "kod_sor",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "islem": {
+            "type": "string",
+            "enum": [
+              "tanim",
+              "cagiranlar",
+              "cagirdiklari",
+              "etkilenenler",
+              "ice_aktaranlar",
+              "testler",
+              "dosya_ozeti",
+              "baglantilar",
+              "yol"
+            ],
+            "description": "Sorulan şey"
+          },
+          "ad": {
+            "type": "string",
+            "description": "İşlev veya sınıfın kodda yazdığı ad; ice_aktaranlar ve dosya_ozeti için dosya yolu"
+          },
+          "hedef": {
+            "type": "string",
+            "description": "Yalnızca yol için: ikinci ad"
+          },
+          "derinlik": {
+            "type": "integer",
+            "description": "Yalnızca etkilenenler için: kaç adım öteye bakılacağı, 1-5, varsayılan 2"
+          },
+          "klasor": {
+            "type": "string",
+            "description": "Projenin klasörü; boşsa çalışma klasörü"
+          }
+        },
+        "required": [
+          "islem",
+          "ad"
+        ]
+      }
+    },
+    {
+      "ad": "kod_haritasi_sil",
+      "aciklama": "Saklanan haritayı siler. Klasör verilmezse bütün projelerinkini siler. Projenin dosyalarına dokunmaz.",
+      "dosya": "scripts/harita.py",
+      "fonksiyon": "kod_haritasi_sil",
+      "sure": 120,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "klasor": {
+            "type": "string",
+            "description": "Projenin klasörü; boşsa hepsi"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

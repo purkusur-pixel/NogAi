@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@(ViewData["Baslik"] ?? Ayar["baslik"])</title>
+  <meta name="description" content="@Ayar["aciklama"]">
+  <link rel="stylesheet" href="~/stil.css" asp-append-version="true">
+</head>
+<body>
+  <header class="ust">
+    <div class="sar">
+      <a class="marka" href="/">@Ayar["baslik"]</a>
+      <nav aria-label="Ana menü">
+        <a href="/">Ana sayfa</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="sar">
+      @RenderBody()
+    </div>
+  </main>
+  <footer class="alt">
+    <div class="sar">@Ayar["baslik"]</div>
+  </footer>
+  @await RenderSectionAsync("Betikler", required: false)
+</body>
+</html>

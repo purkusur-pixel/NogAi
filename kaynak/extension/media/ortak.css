@@ -1,0 +1,30 @@
+:root {
+  --yuzey: var(--vscode-editorWidget-background); --cizgi: var(--vscode-widget-border, var(--vscode-panel-border));
+  --soluk: var(--vscode-descriptionForeground); --vurgu: var(--vscode-textLink-foreground);
+  --ustune: var(--vscode-list-hoverBackground); --kod: var(--vscode-textCodeBlock-background); --yari: 8px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; font: 13px/1.55 var(--vscode-font-family); color: var(--vscode-foreground); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
+.dugme { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: 0; border-radius: 6px; padding: 5px 12px; white-space: nowrap; }
+.dugme:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.dugme.ana { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.dugme.ana:hover { background: var(--vscode-button-hoverBackground); }
+.dugme:disabled { opacity: .5; cursor: default; }
+.simge { background: none; border: 0; border-radius: 5px; padding: 4px; line-height: 0; color: var(--vscode-icon-foreground); }
+.simge:hover { background: var(--vscode-toolbar-hoverBackground); }
+.md > :first-child { margin-top: 0; } .md > :last-child { margin-bottom: 0; }
+.md p, .md ul, .md ol { margin: 0 0 8px; } .md ul, .md ol { padding-left: 20px; } .md li { margin: 2px 0; }
+.md h1, .md h2, .md h3 { font-size: 14px; font-weight: 600; margin: 14px 0 6px; } .md h1 { font-size: 16px; }
+.md code { font: 12px var(--vscode-editor-font-family); background: var(--kod); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.md a { color: var(--vurgu); cursor: pointer; text-decoration: none; } .md a:hover { text-decoration: underline; }
+.md blockquote { margin: 0 0 8px; padding-left: 12px; color: var(--soluk); border-left: 1px solid var(--cizgi); }
+.md table { border-collapse: collapse; margin: 0 0 10px; display: block; overflow-x: auto; } .md th, .md td { border-bottom: 1px solid var(--cizgi); padding: 4px 10px 4px 0; text-align: left; }
+.kodblok { margin: 0 0 10px; border: 1px solid var(--cizgi); border-radius: var(--yari); overflow: hidden; background: var(--kod); }
+.kodblok > div { display: flex; align-items: center; gap: 2px; padding: 2px 4px 2px 10px; color: var(--soluk); font-size: 11px; } .kodblok > div span { flex: 1; }
+.kodblok pre, pre.cikti { margin: 0; padding: 8px 10px; overflow: auto; font: 12px/1.5 var(--vscode-editor-font-family); } .kodblok code { background: none; padding: 0; overflow-wrap: normal; }
+@keyframes don { to { transform: rotate(360deg); } } .donen { animation: don 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .donen { animation-duration: 4s; } }
+.dugme > i { vertical-align: -3px; margin-right: 5px; }

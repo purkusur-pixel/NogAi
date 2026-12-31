@@ -1,0 +1,103 @@
+{
+  "surum": "1.1.0",
+  "baslik": "Tarayıcıda akademik tarama",
+  "yazar": "NogAi",
+  "simge": "browser",
+  "gereksinimler": [
+    "playwright"
+  ],
+  "izinler": [
+    "ag"
+  ],
+  "ayarlar": [
+    {
+      "ad": "TARAYICI",
+      "etiket": "Tarayıcı",
+      "gizli": false,
+      "varsayilan": "edge",
+      "yardim": "edge veya chrome. NogAi'ye ait ayrı bir profille açılır, kendi profilinize dokunulmaz."
+    },
+    {
+      "ad": "KUTUPHANE_VEKIL",
+      "etiket": "Kütüphane vekil adresi",
+      "gizli": false,
+      "yardim": "İsteğe bağlı, kampüs dışı içindir. ör. https://vekil.ornek.edu.tr/login?url="
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "tarayicida_ara",
+      "aciklama": "Kullanıcının izniyle onun tarayıcısında akademik sitelerde arar. İzin açılan pencerede site site sorulur.",
+      "dosya": "scripts/tarama.py",
+      "fonksiyon": "tarayicida_ara",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sorgu": {
+            "type": "string",
+            "description": "Arama sözcükleri"
+          },
+          "siteler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "1-5 site: dergipark, yoktez, trdizin, scholar, sciencedirect, scopus, wos, ieee, springer, wiley, tandf, sage, jstor ya da {sorgu} içeren https adresi"
+          }
+        },
+        "required": [
+          "sorgu",
+          "siteler"
+        ]
+      }
+    },
+    {
+      "ad": "tarayicida_oku",
+      "aciklama": "Bir yayının sayfasını kullanıcının tarayıcısında, kurum erişimiyle açar ve yazısını okur.",
+      "dosya": "scripts/tarama.py",
+      "fonksiyon": "tarayicida_oku",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "adres": {
+            "type": "string",
+            "description": "DOI veya https adresi"
+          }
+        },
+        "required": [
+          "adres"
+        ]
+      }
+    },
+    {
+      "ad": "tarayici_izinleri",
+      "aciklama": "Tarayıcı için verilmiş site izinlerini listeler veya geri alır.",
+      "dosya": "scripts/tarama.py",
+      "fonksiyon": "tarayici_izinleri",
+      "sure": 60,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "islem": {
+            "type": "string",
+            "description": "Yapılacak iş",
+            "enum": [
+              "listele",
+              "kaldir",
+              "hepsini_kaldir"
+            ]
+          },
+          "site": {
+            "type": "string",
+            "description": "Kaldırılacak site, ör. dergipark.org.tr"
+          }
+        },
+        "required": [
+          "islem"
+        ]
+      }
+    }
+  ]
+}

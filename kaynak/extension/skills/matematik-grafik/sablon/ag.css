@@ -1,0 +1,6 @@
+#kok{max-width:none;height:100vh;display:flex;flex-direction:column}
+.alan{flex:1;min-height:300px;background:#fff;border:1px solid var(--cizgi);border-radius:8px;overflow:hidden}
+.alan svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.alan .node{cursor:pointer}
+.alan .sonuk{opacity:.15}
+.ust input{font:inherit;padding:5px 9px;border-radius:6px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin)}

@@ -1,0 +1,130 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Anlamsal arama",
+  "yazar": "NogAi",
+  "simge": "search-sparkle",
+  "gereksinimler": [
+    "onnxruntime>=1.23",
+    "tokenizers>=0.21,<1",
+    "numpy>=2",
+    "pypdf>=5",
+    "python-docx",
+    "python-pptx",
+    "openpyxl"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "istegeBagli": true,
+  "kurulum": {
+    "dosya": "scripts/arama.py",
+    "hazirla": "hazirla",
+    "kaldir": "kaldir",
+    "sure": 7200,
+    "ne": "Dosyalarınızda sözcüğe değil anlama göre arar. \"Araç kiralama gideri\" diye sorduğunuzda \"oto kirası\" yazan sayfayı da bulur ve sayfa numarasını gösterir.",
+    "nasil": "PDF, Word, PowerPoint, Excel ve metin dosyalarıyla çalışır. Sohbete dosya ekleyip sorun ya da bir klasörü gösterin.",
+    "boyut": "İşaretlerseniz yaklaşık 270 MB iner (bir kez). İşaretlemezseniz hiçbir şey inmez.",
+    "gizlilik": "Vektörler bu bilgisayarda, yalnızca sizin dosyalarınızdan hesaplanır. Dosyaların tamamı bir yere gönderilmez; bulunan bölümler yanıt için sohbet modelinize gider."
+  },
+  "ornekler": [
+    {
+      "kategori": "Dosyalarımda ara",
+      "baslik": "Klasörümde konuyu bul",
+      "istek": "[klasör yolu] klasöründeki belgelerde [konu] ile ilgili bölümleri bul. Dosya adı ve sayfa numarasıyla yaz."
+    },
+    {
+      "kategori": "Dosyalarımda ara",
+      "baslik": "Belgelerime soru sor",
+      "istek": "Yüklediğim dosyalara göre yanıtla: [soru]. Yanıtı hangi dosyanın hangi sayfasından aldığını yaz, dosyalarda yoksa söyle."
+    },
+    {
+      "kategori": "Dosyalarımda ara",
+      "baslik": "Hangi dosyada geçiyordu?",
+      "istek": "[hatırladığınız kadarıyla anlatın] diye bir şey okumuştum. Bu klasördeki hangi dosyada geçiyor?"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "anlamsal_ara",
+      "aciklama": "Kullanıcının dosyalarında soruya anlamca en yakın bölümleri dosya adı ve sayfasıyla bulur. Yeni veya değişen dosyaların vektörlerini önce kendisi hesaplar.",
+      "dosya": "scripts/arama.py",
+      "fonksiyon": "anlamsal_ara",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "soru": {
+            "type": "string",
+            "description": "Aranan şey, tam cümle olarak"
+          },
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dosya veya klasör yolları ya da belge koleksiyonu adları. Boşsa bu projede eklenenler ve bütün koleksiyonlar; '.' çalışma klasörü"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Dönecek bölüm sayısı, varsayılan 6, en çok 20"
+          }
+        },
+        "required": [
+          "soru"
+        ]
+      }
+    },
+    {
+      "ad": "anlamsal_ekle",
+      "aciklama": "Dosya veya klasörleri aramaya hazırlar (vektörlerini hesaplar), arama yapmaz.",
+      "dosya": "scripts/arama.py",
+      "fonksiyon": "anlamsal_ekle",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dosya veya klasör yolları"
+          }
+        },
+        "required": [
+          "kaynaklar"
+        ]
+      }
+    },
+    {
+      "ad": "anlamsal_durum",
+      "aciklama": "Bu projede aramaya eklenen dosya ve klasörleri, model durumunu gösterir.",
+      "dosya": "scripts/arama.py",
+      "fonksiyon": "anlamsal_durum",
+      "sure": 120,
+      "parametreler": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "ad": "anlamsal_cikar",
+      "aciklama": "Bir dosya veya klasörü aramadan çıkarır, vektörlerini siler. Asıl dosyalara dokunmaz.",
+      "dosya": "scripts/arama.py",
+      "fonksiyon": "anlamsal_cikar",
+      "sure": 600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kaynak": {
+            "type": "string",
+            "description": "Eklenen dosya veya klasörün yolu ya da adı"
+          }
+        },
+        "required": [
+          "kaynak"
+        ]
+      }
+    }
+  ]
+}

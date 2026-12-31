@@ -1,0 +1,13 @@
+@page "/hata"
+<PageTitle>@Baslik</PageTitle>
+
+<h1>@Baslik</h1>
+<p class="giris">
+  @(Kod == 404 ? "Aradığınız sayfa taşınmış veya silinmiş olabilir." : "İsteğiniz tamamlanamadı. Biraz sonra yeniden deneyin.")
+  <a href="/">Ana sayfaya dönün</a>.
+</p>
+
+@code {
+    [SupplyParameterFromQuery] public int? Kod { get; set; }
+    string Baslik => Kod == 404 ? "Sayfa bulunamadı" : "Bir sorun oluştu";
+}

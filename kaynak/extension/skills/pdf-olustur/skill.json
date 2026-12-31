@@ -1,0 +1,78 @@
+{
+  "surum": "1.0.0",
+  "baslik": "PDF oluştur",
+  "yazar": "NogAi",
+  "simge": "file-pdf",
+  "gereksinimler": [
+    "reportlab",
+    "pypdf",
+    "Pillow",
+    "resvg_py"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "pdf_olustur",
+      "aciklama": "Markdown içerikten başlıklı, sayfa numaralı PDF oluşturur. Tablo, liste, kod, alıntı ve SVG/PNG görsel destekler.",
+      "dosya": "scripts/pdf.py",
+      "fonksiyon": "pdf_olustur",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "baslik": {
+            "type": "string",
+            "description": "Belge başlığı"
+          },
+          "icerik": {
+            "type": "string",
+            "description": "Markdown gövde. Görsel: ![açıklama](dosya.svg). Yeni sayfa: ---"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız dosya adı"
+          },
+          "alt_baslik": {
+            "type": "string"
+          },
+          "yazar": {
+            "type": "string"
+          },
+          "renk": {
+            "type": "string",
+            "description": "Vurgu rengi, ör. #1a56c4"
+          }
+        },
+        "required": [
+          "baslik",
+          "icerik"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_metin_oku",
+      "aciklama": "PDF dosyasının metnini sayfa sayfa okur.",
+      "dosya": "scripts/pdf.py",
+      "fonksiyon": "pdf_metin_oku",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "ilk_sayfa": {
+            "type": "integer"
+          },
+          "son_sayfa": {
+            "type": "integer",
+            "description": "0: sona kadar"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    }
+  ]
+}

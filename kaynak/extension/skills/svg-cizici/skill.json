@@ -1,0 +1,399 @@
+{
+  "surum": "1.1.0",
+  "baslik": "Şema ve çizim",
+  "yazar": "NogAi",
+  "simge": "symbol-color",
+  "gereksinimler": [
+    "resvg_py",
+    "Pillow",
+    "reportlab"
+  ],
+  "izinler": [
+    "llm"
+  ],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "sema_ciz",
+      "aciklama": "Kısa bir metin tanımından Python ile düzenli şema çizer ve PNG verir; yerleşimi araç yapar. Kutuya kod parçası da konabilir. Türler: akis (akış şeması (Mermaid flowchart)), model (araştırma modeli, aracılık ve moderasyon), prisma (PRISMA 2020 akış şeması), agac (hiyerarşi veya organizasyon ağacı), zihin (zihin haritası), zaman (zaman çizelgesi), gantt (iş-zaman çizelgesi), dongu (döngü), venn (2 veya 3 kümeli Venn), matris (SWOT gibi 2 sütunlu matris), katman (katmanlı yapı), piramit (piramit), sira (sıra diyagramı (Mermaid sequenceDiagram)). Tanım biçimi skill yönergesinde.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "sema_ciz",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "tur": {
+            "type": "string",
+            "description": "Şema türü",
+            "enum": [
+              "akis",
+              "model",
+              "prisma",
+              "agac",
+              "zihin",
+              "zaman",
+              "gantt",
+              "dongu",
+              "venn",
+              "matris",
+              "katman",
+              "piramit",
+              "sira"
+            ]
+          },
+          "tanim": {
+            "type": "string",
+            "description": "Şema tanımı, satır satır"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız dosya adı"
+          },
+          "stil": {
+            "type": "string",
+            "description": "akademik: gri tonlu baskı",
+            "enum": [
+              "akademik",
+              "renkli",
+              "koyu"
+            ]
+          },
+          "yon": {
+            "type": "string",
+            "description": "Akış yönü",
+            "enum": [
+              "TD",
+              "LR",
+              "BT",
+              "RL"
+            ]
+          },
+          "baslik": {
+            "type": "string",
+            "description": "Şeklin üstüne yazılacak başlık; kaldırmak için 'yok'"
+          },
+          "yazi": {
+            "type": "string",
+            "description": "Yazı tipi",
+            "enum": [
+              "sans",
+              "serif"
+            ]
+          },
+          "yazi_boyu": {
+            "type": "integer",
+            "description": "Varsayılan 14"
+          },
+          "guncelle": {
+            "type": "string",
+            "description": "Var olan şemanın .svg yolu; yalnızca verilen alanlar değişir"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "kod_semasi",
+      "aciklama": "Bir Python fonksiyonunu veya dosyasını açıklamalı akış şemasına çevirir (PNG). Kodu çalıştırmaz, yalnızca okur; # yorumları kutuların açıklaması olur.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "kod_semasi",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": ".py veya .ipynb dosyasının yolu"
+          },
+          "kod": {
+            "type": "string",
+            "description": "Dosya yoksa Python kodu"
+          },
+          "fonksiyon": {
+            "type": "string",
+            "description": "Çizilecek fonksiyon, ör. odeme_al veya Sinif.metot. Boşsa programın ana akışı"
+          },
+          "kod_goster": {
+            "type": "boolean",
+            "description": "false: yorumu olan kutularda yalnızca açıklama yazılır"
+          },
+          "stil": {
+            "type": "string",
+            "description": "Varsayılan renkli",
+            "enum": [
+              "akademik",
+              "renkli",
+              "koyu"
+            ]
+          },
+          "baslik": {
+            "type": "string",
+            "description": "Şeklin üstüne yazılacak başlık"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız dosya adı"
+          }
+        }
+      }
+    },
+    {
+      "ad": "cizim_olustur",
+      "aciklama": "Yalnızca kullanıcı SVG istediğinde veya şema türlerine uymayan simge, logo, illüstrasyon için: çizimi modele SVG kodu olarak yazdırır (yavaş ve pahalı), denetler ve düzelttirir.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_olustur",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "istek": {
+            "type": "string",
+            "description": "Ayrıntılı tarif"
+          },
+          "boyut": {
+            "type": "string",
+            "description": "ör. 1200x800, simge için 512x512"
+          },
+          "tarz": {
+            "type": "string",
+            "description": "",
+            "enum": [
+              "genel",
+              "akademik",
+              "simge",
+              "afis",
+              "cizgi"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız dosya adı"
+          },
+          "tur": {
+            "type": "integer",
+            "description": "En çok kaç kez düzelttirileceği, 1-4"
+          }
+        },
+        "required": [
+          "istek"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_kaydet",
+      "aciklama": "Hazır SVG kodunu veya dışarıdan gelen .svg dosyasını zararlı içerikten temizleyip kaydeder.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_kaydet",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "svg": {
+            "type": "string",
+            "description": "SVG kodu veya .svg yolu"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız dosya adı"
+          }
+        },
+        "required": [
+          "svg"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_incele",
+      "aciklama": "Çizimdeki öğelerin kimliğini, yazısını, rengini, yerini ve şema tanımını kısa liste olarak verir. Düzeltmeden önce çağır.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_incele",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Çizimin .svg yolu"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_duzelt",
+      "aciklama": "Çizimdeki öğeleri kimlikleriyle düzeltir: metin, renk, tasi, olcekle, sil, one, arkaya, nitelik, ekle, resim (fotoğraf gömme).",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_duzelt",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Çizimin .svg yolu"
+          },
+          "islemler": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "islem": {
+                  "type": "string",
+                  "description": "",
+                  "enum": [
+                    "metin",
+                    "renk",
+                    "tasi",
+                    "olcekle",
+                    "sil",
+                    "one",
+                    "arkaya",
+                    "nitelik",
+                    "ekle",
+                    "resim"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Öğe kimliği"
+                },
+                "metin": {
+                  "type": "string",
+                  "description": ""
+                },
+                "dolgu": {
+                  "type": "string",
+                  "description": "Renk adı, #rrggbb veya yok"
+                },
+                "cizgi": {
+                  "type": "string",
+                  "description": ""
+                },
+                "yazi": {
+                  "type": "string",
+                  "description": ""
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "oran": {
+                  "type": "number"
+                },
+                "ad": {
+                  "type": "string",
+                  "description": "nitelik adı"
+                },
+                "deger": {
+                  "type": "string",
+                  "description": "nitelik değeri"
+                },
+                "svg": {
+                  "type": "string",
+                  "description": "eklenecek öğe kodu"
+                },
+                "icine": {
+                  "type": "string",
+                  "description": "grup kimliği"
+                },
+                "dosya": {
+                  "type": "string",
+                  "description": "resim için dosya yolu"
+                },
+                "genislik": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "islem"
+              ]
+            }
+          }
+        },
+        "required": [
+          "dosya",
+          "islemler"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_geri_al",
+      "aciklama": "Çizimin son değişiklikten önceki haline döner.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_geri_al",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Çizimin .svg yolu"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_aktar",
+      "aciklama": "Çizimi PNG, JPG, WebP, TIFF, PDF veya SVG kopyası olarak kaydeder.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_aktar",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Çizimin .svg yolu"
+          },
+          "bicimler": {
+            "type": "string",
+            "description": "Virgülle: png,pdf,tiff,jpg,webp,svg"
+          },
+          "dpi": {
+            "type": "integer",
+            "description": "Varsayılan 300"
+          },
+          "genislik_mm": {
+            "type": "number",
+            "description": "Basılı genişlik; 0: kendi boyutu"
+          },
+          "arka_plan": {
+            "type": "string",
+            "description": "Saydam alanın rengi, ör. #ffffff"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız dosya adı"
+          }
+        },
+        "required": [
+          "dosya",
+          "bicimler"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_duzenleyici",
+      "aciklama": "Çizimi kullanıcının elle düzeltebileceği ekranda açar.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_duzenleyici",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Çizimin .svg yolu"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    }
+  ]
+}

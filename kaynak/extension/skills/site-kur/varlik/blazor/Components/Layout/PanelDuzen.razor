@@ -1,0 +1,14 @@
+@inherits LayoutComponentBase
+@layout AnaDuzen
+@using Site.Tablolar
+
+<HeadContent><link rel="stylesheet" href="@Assets["panel.css"]"></HeadContent>
+<nav class="panel-menu" aria-label="Yönetim menüsü">
+  <a href="/panel">Yönetim</a>
+  @foreach (var t in Tablo.Hepsi)
+  {
+    <a href="/panel/@t.Bilgi.Yol">@t.Bilgi.Cogul</a>
+  }
+  <form method="post" action="/cikis"><AntiforgeryToken /><button class="dugme ikincil">Çıkış</button></form>
+</nav>
+@Body

@@ -1,0 +1,9486 @@
+[
+{
+"ad": "video_kes",
+"baslik": "Videodan parça keser",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_kes.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "bas",
+"varsayilan": "1"
+},
+{
+"ad": "son",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_birlestir",
+"baslik": "İki videoyu uç uca ekler",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_birlestir.py",
+"parametre": [
+{
+"ad": "bir",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "iki",
+"varsayilan": "ornek/video2.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_hizlandir",
+"baslik": "Videoyu sesiyle hızlandırır (0.5-2 kat)",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_hizlandir.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "kat",
+"varsayilan": "1.5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_agir_cekim",
+"baslik": "Seçilen anı ağır çekimle tekrar gösterir (replay)",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_agir_cekim.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "bas",
+"varsayilan": "1"
+},
+{
+"ad": "son",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_ters",
+"baslik": "Videoyu geriye oynatır",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_ters.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_altyazi_gom",
+"baslik": "SRT altyazıyı görüntüye gömer",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_altyazi_gom.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "srt",
+"varsayilan": "ornek/altyazi.srt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_logo",
+"baslik": "Köşeye logo koyar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_logo.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "logo",
+"varsayilan": "ornek/logo.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_sesi_ayir",
+"baslik": "Videodan sesi MP3 olarak çıkarır",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_sesi_ayir.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_arka_plan_muzigi",
+"baslik": "Videoya kısık arka plan müziği ekler, konuşunca müziği kısar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_arka_plan_muzigi.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "muzik",
+"varsayilan": "ornek/muzik.wav"
+},
+{
+"ad": "seviye",
+"varsayilan": "0.25"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_dikey",
+"baslik": "Yatay videoyu bulanık arka planla dikeye çevirir",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_dikey.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_gif",
+"baslik": "Videodan kaliteli GIF yapar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_gif.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "sure",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_sessizleri_kes",
+"baslik": "Konuşmadaki sessiz yerleri videodan atar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_sessizleri_kes.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "esik",
+"varsayilan": "-30"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_sahne_bul",
+"baslik": "Sahne değişen anları bulur",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_sahne_bul.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "video_titreme_gider",
+"baslik": "Titreyen görüntüyü dengeler",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_titreme_gider.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_yesil_perde",
+"baslik": "Yeşil perdeyi silip arkaya resim koyar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_yesil_perde.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/yesil.mp4"
+},
+{
+"ad": "arka",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_slayt_gosterisi",
+"baslik": "Klasördeki fotoğraflardan geçişli video yapar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_slayt_gosterisi.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+},
+{
+"ad": "sure",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_kapak",
+"baslik": "En net kareyi kapak resmi olarak kaydeder",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_kapak.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "video_sikistir",
+"baslik": "Videoyu hedef boyuta (MB) sığdırır",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_sikistir.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "mb",
+"varsayilan": "1"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_gecis",
+"baslik": "İki video arasına kayma geçişi koyar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_gecis.py",
+"parametre": [
+{
+"ad": "bir",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "iki",
+"varsayilan": "ornek/video2.mp4"
+},
+{
+"ad": "tur",
+"varsayilan": "slideleft"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_pencere",
+"baslik": "Köşede küçük ikinci video gösterir",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_pencere.py",
+"parametre": [
+{
+"ad": "ana",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "kucuk",
+"varsayilan": "ornek/video2.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_yazi",
+"baslik": "Videoya alt başlık şeridi ekler",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_yazi.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "yazi",
+"varsayilan": "Ayşe Yılmaz - Sunucu"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib",
+"ffmpeg": true
+},
+{
+"ad": "video_yan_yana",
+"baslik": "İki videoyu yan yana karşılaştırır",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_yan_yana.py",
+"parametre": [
+{
+"ad": "sol",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "sag",
+"varsayilan": "ornek/video2.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_kare_cikar",
+"baslik": "Her N saniyede bir kare kaydeder",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_kare_cikar.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "saniyede_bir",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_yakinlastir",
+"baslik": "Seçilen noktaya yavaşça yakınlaşır",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_yakinlastir.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "x",
+"varsayilan": "0.3"
+},
+{
+"ad": "y",
+"varsayilan": "0.5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "video_bilgi",
+"baslik": "Süre, çözünürlük ve codec bilgisini yazar",
+"kategori": "Video",
+"dosya": "kodlar/01-video/video_bilgi.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ekran_goruntusu",
+"baslik": "Tüm ekranın görüntüsünü alır",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_goruntusu.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "cikti/ekran.png"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "mss",
+"onay": "ekranın görüntüsünü alır"
+},
+{
+"ad": "ekran_bolge",
+"baslik": "Seçilen dikdörtgeni yakalar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_bolge.py",
+"parametre": [
+{
+"ad": "x",
+"varsayilan": "0"
+},
+{
+"ad": "y",
+"varsayilan": "0"
+},
+{
+"ad": "genislik",
+"varsayilan": "400"
+},
+{
+"ad": "yukseklik",
+"varsayilan": "300"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "mss",
+"onay": "ekranın görüntüsünü alır"
+},
+{
+"ad": "ekran_aralikli",
+"baslik": "Belli aralıklarla ekran görüntüsü alır",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_aralikli.py",
+"parametre": [
+{
+"ad": "adet",
+"varsayilan": "3"
+},
+{
+"ad": "saniye",
+"varsayilan": "1"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "mss",
+"onay": "ekranın görüntüsünü alır"
+},
+{
+"ad": "ekran_videosu",
+"baslik": "Ekranı videoya çeker",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_videosu.py",
+"parametre": [
+{
+"ad": "sure",
+"varsayilan": "5"
+},
+{
+"ad": "fps",
+"varsayilan": "10"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "mss opencv-python numpy",
+"onay": "ekranın görüntüsünü alır"
+},
+{
+"ad": "ekran_yazi_oku",
+"baslik": "Ekrandaki yazıyı metne çevirir",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_yazi_oku.py",
+"parametre": [
+{
+"ad": "dil",
+"varsayilan": "tur"
+}
+],
+"gerekir": "ekran, Tesseract",
+"durum": "calisti",
+"paket": "mss pytesseract pillow",
+"onay": "ekranın görüntüsünü alır"
+},
+{
+"ad": "ekran_isaretle",
+"baslik": "Ekran görüntüsüne ok, kutu, numara, yazı ve bulanıklık ekler",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_isaretle.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/ekran.png"
+},
+{
+"ad": "ek",
+"varsayilan": "",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "ekran_spot",
+"baslik": "Seçilen alanı aydınlık bırakıp gerisini karartır",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_spot.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/ekran.png"
+},
+{
+"ad": "kutu_x1y1x2y2",
+"varsayilan": "30,190,270,265"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "ekran_cerceve",
+"baslik": "Görüntüye renkli arka plan, yuvarlak köşe ve gölge ekler",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_cerceve.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/ekran.png"
+},
+{
+"ad": "renk",
+"varsayilan": "#4f7cff"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "ekran_once_sonra",
+"baslik": "Önce ve sonra görüntülerini etiketleyip birleştirir",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_once_sonra.py",
+"parametre": [
+{
+"ad": "once",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "sonra",
+"varsayilan": "ornek/ekran.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "ekran_uzun_birlestir",
+"baslik": "Üst üste binen kaydırma görüntülerini tek uzun resim yapar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/ekran_uzun_birlestir.py",
+"parametre": [
+{
+"ad": "ek",
+"varsayilan": "ornek/",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "fare_tiklat",
+"baslik": "Belirtilen noktaya gidip tıklar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/fare_tiklat.py",
+"parametre": [
+{
+"ad": "x",
+"varsayilan": "200"
+},
+{
+"ad": "y",
+"varsayilan": "200"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "pyautogui",
+"onay": "bilgisayara tıklar"
+},
+{
+"ad": "klavye_yaz",
+"baslik": "Seçili pencereye metin yazar (Türkçe için panodan yapıştırır)",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/klavye_yaz.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Merhaba dünya"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "pyautogui pyperclip",
+"onay": "klavyeye yazar"
+},
+{
+"ad": "kisayol_ata",
+"baslik": "Kısayol tuşuna program bağlar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/kisayol_ata.py",
+"parametre": [
+{
+"ad": "kisayol",
+"varsayilan": "<ctrl>+<alt>+h"
+},
+{
+"ad": "komut",
+"varsayilan": "notepad"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "pynput",
+"onay": "verilen komutu çalıştırır"
+},
+{
+"ad": "pencere_diz",
+"baslik": "Açık pencereleri yan yana dizer",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/pencere_diz.py",
+"parametre": [
+{
+"ad": "adet",
+"varsayilan": "2"
+}
+],
+"gerekir": "Windows ekranı",
+"durum": "denenmedi",
+"paket": "pygetwindow pyautogui",
+"onay": "pencereleri taşır"
+},
+{
+"ad": "pano_gecmisi",
+"baslik": "Kopyalanan metinleri dosyada saklar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/pano_gecmisi.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "pyperclip",
+"onay": "panoyu sürekli okur"
+},
+{
+"ad": "resim_ara",
+"baslik": "Büyük resimde küçük resmin yerini bulur",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/resim_ara.py",
+"parametre": [
+{
+"ad": "ekran_resmi",
+"varsayilan": "ornek/ekran.png"
+},
+{
+"ad": "aranan_resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "bildirim",
+"baslik": "Masaüstü bildirimi gösterir",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/bildirim.py",
+"parametre": [
+{
+"ad": "baslik",
+"varsayilan": "Hatırlatma"
+},
+{
+"ad": "metin",
+"varsayilan": "Mola zamanı"
+}
+],
+"gerekir": "ekran",
+"durum": "kismen",
+"paket": "plyer"
+},
+{
+"ad": "renk_sec",
+"baslik": "Fare altındaki pikselin rengini yazar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/renk_sec.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "pyautogui",
+"onay": "ekranın görüntüsünü alır"
+},
+{
+"ad": "tepsi_simgesi",
+"baslik": "Sistem tepsisine menülü simge koyar",
+"kategori": "Ekran ve otomasyon",
+"dosya": "kodlar/02-ekran/tepsi_simgesi.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "denenmedi",
+"paket": "pystray pillow",
+"onay": "sistem tepsisine simge koyar"
+},
+{
+"ad": "kilavuz_kaydet",
+"baslik": "Tıkladıkça ekran görüntüsü alıp adım adım kılavuz verisi toplar (ESC bitirir)",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_kaydet.py",
+"parametre": [
+{
+"ad": "baslik",
+"varsayilan": "Kılavuz"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "pynput mss",
+"onay": "her tıklamada ekranın resmini alır",
+"sure": 3600
+},
+{
+"ad": "kilavuz_resimle",
+"baslik": "Adımların ekran görüntülerine numara ve ok çizer",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_resimle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "kilavuz_word",
+"baslik": "Adımlardan resimli Word kılavuzu yazar",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_word.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-docx"
+},
+{
+"ad": "kilavuz_pdf",
+"baslik": "Adımlardan PDF kullanım kılavuzu üretir",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_pdf.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "reportlab matplotlib pillow"
+},
+{
+"ad": "kilavuz_html",
+"baslik": "Adımlardan tek dosyalık web kılavuzu yapar",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_html.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "kilavuz_video",
+"baslik": "Adımları seslendirip yakınlaşmalı, müzikli kılavuz videosu çeker",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_video.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+},
+{
+"ad": "muzik",
+"varsayilan": "ornek/muzik.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib",
+"ffmpeg": true,
+"ses": true
+},
+{
+"ad": "kilavuz_aciklama_yaz",
+"baslik": "Adım açıklamalarını yapay zekâya düzelttirir",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_aciklama_yaz.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "kilavuz_komut",
+"baslik": "Bir komut satırı programının yardımından kılavuz çıkarır",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_komut.py",
+"parametre": [
+{
+"ad": "komut",
+"varsayilan": "python3 -m zipfile"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "verilen komutu çalıştırır"
+},
+{
+"ad": "kilavuz_api",
+"baslik": "Python dosyasındaki fonksiyonlardan başvuru belgesi yazar",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_api.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "kilavuz_kontrol",
+"baslik": "Kılavuzdaki eksik resim ve boş açıklamaları bulur",
+"kategori": "Kılavuz hazırlama",
+"dosya": "kodlar/03-kilavuz/kilavuz_kontrol.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/adimlar.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ses_kaydet",
+"baslik": "Mikrofondan ses kaydeder",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_kaydet.py",
+"parametre": [
+{
+"ad": "saniye",
+"varsayilan": "5"
+}
+],
+"gerekir": "mikrofon",
+"durum": "kismen",
+"paket": "sounddevice soundfile",
+"onay": "mikrofonu açar"
+},
+{
+"ad": "ses_yaziya",
+"baslik": "Konuşmayı yazıya döker, SRT de üretir",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_yaziya.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+},
+{
+"ad": "model",
+"varsayilan": "small"
+}
+],
+"gerekir": "ilk çalıştırmada model indirme",
+"durum": "denenmedi",
+"paket": "faster-whisper",
+"es": "transkript deşifre konuşma metne"
+},
+{
+"ad": "ses_oku",
+"baslik": "Metni sesli okur ve dosyaya kaydeder",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_oku.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Merhaba, ben Python ile konuşuyorum."
+},
+{
+"ad": "ses_kadin_erkek",
+"varsayilan": "kadin"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true,
+"ses": true,
+"es": "seslendir sesli oku tts"
+},
+{
+"ad": "ses_gurultu_temizle",
+"baslik": "Arka plan gürültüsünü azaltır",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_gurultu_temizle.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/gurultulu.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "noisereduce soundfile"
+},
+{
+"ad": "ses_cevir",
+"baslik": "Ses biçimini çevirir",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_cevir.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/muzik.wav"
+},
+{
+"ad": "uzanti",
+"varsayilan": "mp3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ses_esitle",
+"baslik": "Ses seviyesini yayın standardına getirir",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_esitle.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ses_tempo",
+"baslik": "Şarkının temposunu bulur",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_tempo.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/muzik.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa"
+},
+{
+"ad": "ses_vokal_azalt",
+"baslik": "Ortadaki vokali kısıp karaoke altyapısı çıkarır (stereo kayıtlarda)",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_vokal_azalt.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ses_dalga_ciz",
+"baslik": "Ses dalgasını resme çizer",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_dalga_ciz.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ses_perde",
+"baslik": "Süreyi bozmadan sesi inceltir veya kalınlaştırır",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_perde.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+},
+{
+"ad": "yarim",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa soundfile"
+},
+{
+"ad": "ses_nota",
+"baslik": "Melodideki notaları yazar",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_nota.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/muzik.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa"
+},
+{
+"ad": "ses_yanki",
+"baslik": "Sese yankı ekler",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_yanki.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ses_melodi_uret",
+"baslik": "Rastgele pentatonik melodi besteler",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_melodi_uret.py",
+"parametre": [
+{
+"ad": "saniye",
+"varsayilan": "8"
+},
+{
+"ad": "tohum",
+"varsayilan": "7"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy soundfile"
+},
+{
+"ad": "ses_fourier",
+"baslik": "Fourier dönüşümüyle baskın frekansları bulur ve çizer",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_fourier.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/gurultulu.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy soundfile matplotlib"
+},
+{
+"ad": "ses_ters_fourier",
+"baslik": "Frekansları eleyip ters Fourier ile sesi yeniden kurar",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_ters_fourier.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/gurultulu.wav"
+},
+{
+"ad": "oran",
+"varsayilan": "0.1"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy soundfile"
+},
+{
+"ad": "ses_filtre",
+"baslik": "Alçak, yüksek veya bant geçiren filtre uygular",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_filtre.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/gurultulu.wav"
+},
+{
+"ad": "tur_alcak_yuksek_bant",
+"varsayilan": "bant"
+},
+{
+"ad": "alt_hz",
+"varsayilan": "300"
+},
+{
+"ad": "ust_hz",
+"varsayilan": "600"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy soundfile"
+},
+{
+"ad": "ses_ugultu_sil",
+"baslik": "50 Hz şebeke uğultusunu ve katlarını siler",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_ugultu_sil.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/gurultulu.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy soundfile"
+},
+{
+"ad": "ses_spektrogram",
+"baslik": "Zamana göre frekans haritası çizer",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_spektrogram.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa matplotlib"
+},
+{
+"ad": "ses_canli_frekans",
+"baslik": "Mikrofondaki sesin frekansını canlı gösterir (akort)",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_canli_frekans.py",
+"parametre": [],
+"gerekir": "mikrofon",
+"durum": "kismen",
+"paket": "sounddevice numpy",
+"engel": "Klavyeden karşılıklı giriş ister. Kodunu arac_bilgi ile okuyup kullanıcının terminalde çalıştıracağı bir dosyaya yazabilirsin."
+},
+{
+"ad": "ses_tus_coz",
+"baslik": "Telefon tuş seslerinden (DTMF) numarayı bulur",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_tus_coz.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/tus.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy soundfile"
+},
+{
+"ad": "ses_mors",
+"baslik": "Metni mors koduna ve sesine çevirir",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_mors.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "SOS yardim"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy soundfile"
+},
+{
+"ad": "ses_ekolayzer",
+"baslik": "Bas ve tizi ayarlar",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_ekolayzer.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/muzik.wav"
+},
+{
+"ad": "bas",
+"varsayilan": "6"
+},
+{
+"ad": "tiz",
+"varsayilan": "-3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "ses_alkis",
+"baslik": "Ani yüksek sesleri (alkış, vuruş) bulur",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_alkis.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/muzik.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa"
+},
+{
+"ad": "ses_konusma_bul",
+"baslik": "Konuşma olan aralıkları listeler",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_konusma_bul.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa"
+},
+{
+"ad": "ses_parmak_izi",
+"baslik": "Kısa kaydın hangi şarkıya ait olduğunu bulur",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_parmak_izi.py",
+"parametre": [
+{
+"ad": "aranan_kisa_kayit",
+"varsayilan": ""
+},
+{
+"ad": "ek",
+"varsayilan": "ornek/",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy scipy soundfile"
+},
+{
+"ad": "ses_kitap",
+"baslik": "Uzun metni bölümlere ayırıp sesli kitap yapar",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/ses_kitap.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true,
+"ses": true,
+"es": "seslendir sesli oku audiobook"
+},
+{
+"ad": "podcast_metni_yaz",
+"baslik": "Belgeden iki kişilik podcast diyaloğu yazdırır (NotebookLM benzeri)",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/podcast_metni_yaz.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "dakika",
+"varsayilan": "3"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai",
+"es": "notebooklm iki kişi diyalog"
+},
+{
+"ad": "podcast_yap",
+"baslik": "Diyaloğu iki ayrı sesle okuyup müzikli podcast yapar",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/podcast_yap.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/diyalog.txt"
+},
+{
+"ad": "muzik",
+"varsayilan": "ornek/muzik.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true,
+"ses": true,
+"es": "notebooklm iki kişi sohbet seslendir"
+},
+{
+"ad": "podcast_video",
+"baslik": "Podcast sesine dalga animasyonu ve başlık ekleyip video yapar",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/podcast_video.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+},
+{
+"ad": "baslik",
+"varsayilan": "Yapay Zekâ Sohbetleri"
+},
+{
+"ad": "srt",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib",
+"ffmpeg": true
+},
+{
+"ad": "podcast_bolumle",
+"baslik": "Podcast dosyasına bölüm işaretleri ekler",
+"kategori": "Ses ve podcast",
+"dosya": "kodlar/04-ses/podcast_bolumle.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/konusma.wav"
+},
+{
+"ad": "bolumler_sn_ad",
+"varsayilan": "0=Giriş;3=Konu"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "resim_boyutlandir",
+"baslik": "Klasördeki resimleri küçültür",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_boyutlandir.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+},
+{
+"ad": "genislik",
+"varsayilan": "300"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_arka_plan_sil",
+"baslik": "Ortadaki nesnenin arka planını siler (GrabCut)",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_arka_plan_sil.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy",
+"es": "dekupe fon kaldır"
+},
+{
+"ad": "resim_filigran",
+"baslik": "Resme yarı saydam filigran döşer",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_filigran.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "yazi",
+"varsayilan": "ÖRNEK"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "resim_karakalem",
+"baslik": "Fotoğrafı karakaleme çevirir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_karakalem.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_renklendir",
+"baslik": "Siyah beyaz fotoğrafa sıcak ton verir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_renklendir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "resim_buyut",
+"baslik": "Resmi büyütüp keskinleştirir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_buyut.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "kat",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_renk_paleti",
+"baslik": "Resmin baskın renklerini bulur",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_renk_paleti.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "renk_sayisi",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow scikit-learn numpy"
+},
+{
+"ad": "resim_kolaj",
+"baslik": "Fotoğraflardan kolaj yapar",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_kolaj.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_panorama",
+"baslik": "Üst üste binen fotoğrafları panorama yapar",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_panorama.py",
+"parametre": [
+{
+"ad": "ek",
+"varsayilan": "ornek/",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_kenar",
+"baslik": "Kenarları çizer (Canny)",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_kenar.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_nesne_say",
+"baslik": "Ayrı duran nesneleri sayar",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_nesne_say.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/nesne.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python scipy numpy"
+},
+{
+"ad": "resim_fark",
+"baslik": "İki resmin farkını kırmızı gösterir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_fark.py",
+"parametre": [
+{
+"ad": "resim1",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "resim2",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_kopya_bul",
+"baslik": "Boyutu değişse bile aynı fotoğrafları bulur",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_kopya_bul.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "imagehash pillow"
+},
+{
+"ad": "resim_exif_oku",
+"baslik": "Çekim tarihi ve makine bilgisini okur",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_exif_oku.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/exif.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_exif_sil",
+"baslik": "Konum dahil tüm gizli bilgileri siler",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_exif_sil.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/exif.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_heic_jpg",
+"baslik": "iPhone HEIC fotoğraflarını JPG yapar",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_heic_jpg.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow-heif pillow"
+},
+{
+"ad": "resim_ascii",
+"baslik": "Resmi harflerle çizer",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_ascii.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "genislik",
+"varsayilan": "80"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_simge",
+"baslik": "Resimden ICO simgesi üretir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_simge.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_esikle",
+"baslik": "Belgeyi temiz siyah beyaza çevirir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_esikle.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_golge_sil",
+"baslik": "Belge fotoğrafındaki gölgeyi temizler",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_golge_sil.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "resim_kontrast",
+"baslik": "Kontrastı bölgesel olarak düzeltir (CLAHE)",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_kontrast.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_bulanik_ayikla",
+"baslik": "Bulanık fotoğrafları listeler",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_bulanik_ayikla.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+},
+{
+"ad": "esik",
+"varsayilan": "100"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_sis_gider",
+"baslik": "Sisli görüntüyü açar",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_sis_gider.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "resim_onar",
+"baslik": "Fotoğraftaki beyaz çizikleri onarır",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_onar.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_daire_bul",
+"baslik": "Daireleri bulup işaretler",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_daire_bul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/nesne.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_cizgi_bul",
+"baslik": "Düz çizgileri bulur",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_cizgi_bul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "resim_sekil_tani",
+"baslik": "Üçgen, dörtgen ve daireyi adlandırır",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_sekil_tani.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/sekiller.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_olc",
+"baslik": "Boyu bilinen nesneye göre diğerlerini ölçer",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_olc.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/sekiller.png"
+},
+{
+"ad": "bilinen_boy_mm",
+"varsayilan": "50"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_hdr",
+"baslik": "Farklı pozlamaları tek karede birleştirir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_hdr.py",
+"parametre": [
+{
+"ad": "ek",
+"varsayilan": "ornek/",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "resim_cizgi_film",
+"baslik": "Fotoğrafa çizgi film efekti verir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_cizgi_film.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "resim_mozaik",
+"baslik": "Resmi noktalı baskı (pop art) tarzına çevirir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_mozaik.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "nokta_boyu",
+"varsayilan": "10"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_svg",
+"baslik": "Resimdeki şekilleri SVG çizimine dönüştürür",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_svg.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/sekiller.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "resim_gizli_mesaj",
+"baslik": "Resmin piksellerine mesaj gizler ve geri okur",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_gizli_mesaj.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "mesaj",
+"varsayilan": "Gizli not"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow numpy"
+},
+{
+"ad": "resim_sayfa_kes",
+"baslik": "Belgenin kenar boşluklarını kırpar",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_sayfa_kes.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "resim_perspektif",
+"baslik": "Dört köşesi verilen belgeyi düz sayfaya çevirir",
+"kategori": "Resim işleme",
+"dosya": "kodlar/05-resim/resim_perspektif.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+},
+{
+"ad": "dort_kose",
+"varsayilan": "40,60,860,20,880,1080,20,1050"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yuz_bul",
+"baslik": "Resimdeki yüzleri bulup işaretler",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_bul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yuz_bulaniklastir",
+"baslik": "Resimdeki yüzleri bulanıklaştırır",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_bulaniklastir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yuz_takip",
+"baslik": "Videoda yüzü bulup kesintisiz takip eder",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_takip.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-contrib-python"
+},
+{
+"ad": "yuz_kamera",
+"baslik": "Kamerada yüzleri canlı takip eder (q ile çıkış)",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_kamera.py",
+"parametre": [
+{
+"ad": "kamera_no",
+"varsayilan": "0"
+}
+],
+"gerekir": "kamera",
+"durum": "calisti",
+"paket": "opencv-python",
+"onay": "kamerayı açar"
+},
+{
+"ad": "yuz_goz_bul",
+"baslik": "Gözlerin yerini bulur",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_goz_bul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yuz_gulumseme",
+"baslik": "Gülümsemeyi algılar",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_gulumseme.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yuz_gozluk_tak",
+"baslik": "Yüze çizim gözlük takar",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_gozluk_tak.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yuz_vesikalik",
+"baslik": "Yüzü ortalayıp vesikalık oranında kırpar",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_vesikalik.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yuz_nokta",
+"baslik": "Yüzde 478 nokta bulur",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_nokta.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "model",
+"varsayilan": "face_landmarker.task"
+}
+],
+"gerekir": "model dosyası (face_landmarker.task)",
+"durum": "calisti",
+"paket": "mediapipe opencv-python"
+},
+{
+"ad": "yuz_uyku_uyarisi",
+"baslik": "Gözler uzun süre kapalıysa uyarır",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_uyku_uyarisi.py",
+"parametre": [
+{
+"ad": "model_dosyasi",
+"varsayilan": "face_landmarker.task"
+}
+],
+"gerekir": "kamera, model dosyası (face_landmarker.task)",
+"durum": "kismen",
+"paket": "mediapipe opencv-python",
+"onay": "kamerayı açar"
+},
+{
+"ad": "yuz_ifade",
+"baslik": "Yüz ifadesi değerlerini (gülme, şaşırma) yazar",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/yuz_ifade.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "model_dosyasi",
+"varsayilan": "face_landmarker.task"
+}
+],
+"gerekir": "model dosyası (face_landmarker.task)",
+"durum": "calisti",
+"paket": "mediapipe"
+},
+{
+"ad": "vucut_durus",
+"baslik": "Vücut eklemlerini bulup çizer",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/vucut_durus.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "model_dosyasi",
+"varsayilan": "pose_landmarker.task"
+}
+],
+"gerekir": "model dosyası (pose_landmarker.task)",
+"durum": "calisti",
+"paket": "mediapipe opencv-python"
+},
+{
+"ad": "vucut_squat_say",
+"baslik": "Videodaki squat tekrarlarını sayar",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/vucut_squat_say.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "spor.mp4"
+},
+{
+"ad": "model_dosyasi",
+"varsayilan": "pose_landmarker.task"
+}
+],
+"gerekir": "model dosyası (pose_landmarker.task)",
+"durum": "kismen",
+"paket": "mediapipe opencv-python numpy"
+},
+{
+"ad": "el_parmak_say",
+"baslik": "Kameraya gösterilen parmakları sayar",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/el_parmak_say.py",
+"parametre": [
+{
+"ad": "model_dosyasi",
+"varsayilan": "hand_landmarker.task"
+}
+],
+"gerekir": "kamera, model dosyası (hand_landmarker.task)",
+"durum": "calisti",
+"paket": "mediapipe opencv-python"
+},
+{
+"ad": "el_hava_cizim",
+"baslik": "Havada parmakla çizim yaptırır (kara tahta)",
+"kategori": "Yüz ve vücut",
+"dosya": "kodlar/06-yuz-vucut/el_hava_cizim.py",
+"parametre": [
+{
+"ad": "model_dosyasi",
+"varsayilan": "hand_landmarker.task"
+}
+],
+"gerekir": "kamera, model dosyası (hand_landmarker.task)",
+"durum": "kismen",
+"paket": "mediapipe opencv-python numpy",
+"onay": "kamerayı açar"
+},
+{
+"ad": "takip_renk",
+"baslik": "Renge göre nesneyi takip edip izini çizer",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_renk.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "hsv_alt",
+"varsayilan": "0,180,180"
+},
+{
+"ad": "hsv_ust",
+"varsayilan": "8,255,255"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "takip_hareket",
+"baslik": "Videoda hareket olan anları bulur",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_hareket.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "takip_hareketli_kayit",
+"baslik": "Yalnızca hareket olunca kamerayı kaydeder",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_hareketli_kayit.py",
+"parametre": [
+{
+"ad": "kaynak",
+"varsayilan": "0"
+}
+],
+"gerekir": "kamera",
+"durum": "calisti",
+"paket": "opencv-python",
+"onay": "kamerayı açar"
+},
+{
+"ad": "takip_cizgi_say",
+"baslik": "Sanal çizgiden geçen nesneleri sayar",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_cizgi_say.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "cizgi",
+"varsayilan": "0.65"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "takip_hiz",
+"baslik": "Renkli nesnenin hızını tahmin eder",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_hiz.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "piksel_metre",
+"varsayilan": "100"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "takip_isi_haritasi",
+"baslik": "Hareketin yoğun olduğu yerleri renklendirir",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_isi_haritasi.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "takip_optik_akis",
+"baslik": "Hareket yönlerini oklarla gösterir",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_optik_akis.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "takip_serit",
+"baslik": "Yol şeritlerini bulur",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_serit.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "takip_park",
+"baslik": "Belirtilen park yerlerinin boş mu dolu mu olduğunu söyler",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_park.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "yer",
+"varsayilan": "20,20,100,80;250,150,120,100"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "takip_aruco",
+"baslik": "ArUco işareti üretir ve resimde bulur",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_aruco.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-contrib-python"
+},
+{
+"ad": "takip_kalabalik",
+"baslik": "Bölgedeki insanları sayar (HOG)",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_kalabalik.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "takip_nesne_tani",
+"baslik": "80 tür nesneyi tanır (YOLO)",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_nesne_tani.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "model",
+"varsayilan": "yolo11n.pt"
+}
+],
+"gerekir": "model indirme (internet)",
+"durum": "calisti",
+"paket": "ultralytics",
+"es": "yolo"
+},
+{
+"ad": "takip_nesne_takip",
+"baslik": "Videodaki nesnelere kimlik verip takip eder (YOLO)",
+"kategori": "Nesne ve hareket takibi",
+"dosya": "kodlar/07-takip/takip_nesne_takip.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+}
+],
+"gerekir": "model indirme (internet)",
+"durum": "calisti",
+"paket": "ultralytics"
+},
+{
+"ad": "yazi_yeri_bul",
+"baslik": "Resimde yazıların yerini kutular",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_yeri_bul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract pillow"
+},
+{
+"ad": "yazi_oku",
+"baslik": "Resimdeki yazıyı metne çevirir (OCR)",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_oku.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+},
+{
+"ad": "dil",
+"varsayilan": "tur"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract pillow",
+"es": "ocr"
+},
+{
+"ad": "yazi_sekil_ayir",
+"baslik": "Yazı ile şekilleri iki ayrı resme ayırır",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_sekil_ayir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yazi_bolge_ayir",
+"baslik": "Sayfayı yazı, tablo ve şekil bölgelerine ayırır",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_bolge_ayir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yazi_tablo_oku",
+"baslik": "Resimdeki tabloyu hücre hücre okuyup CSV yapar",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_tablo_oku.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "opencv-python pytesseract numpy"
+},
+{
+"ad": "yazi_satir_bol",
+"baslik": "Sayfayı satır satır resimlere böler",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_satir_bol.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yazi_harf_kes",
+"baslik": "Harfleri tek tek kesip kaydeder",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_harf_kes.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "yazi_egrilik_duzelt",
+"baslik": "Eğri taranmış sayfayı düzeltir",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_egrilik_duzelt.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/egik.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yazi_sutun_sirala",
+"baslik": "Çok sütunlu sayfayı doğru sırayla okur",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_sutun_sirala.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract pillow"
+},
+{
+"ad": "yazi_sil",
+"baslik": "Resimdeki yazıyı silip arka planı doldurur",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_sil.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/ekran.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract opencv-python numpy"
+},
+{
+"ad": "yazi_yerinde_cevir",
+"baslik": "Resimdeki yazıyı çevirip aynı yere yazar",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_yerinde_cevir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+},
+{
+"ad": "dil",
+"varsayilan": "İngilizce"
+}
+],
+"gerekir": "Tesseract, LLM_KEY",
+"durum": "sahte-model",
+"paket": "pytesseract pillow openai matplotlib"
+},
+{
+"ad": "yazi_imza_kase_bul",
+"baslik": "Belgede mavi imza ve kaşeyi bulur",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_imza_kase_bul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yazi_optik_form",
+"baslik": "Optik formda işaretli şıkları okur",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_optik_form.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+},
+{
+"ad": "soru_sayisi",
+"varsayilan": "5"
+},
+{
+"ad": "sik_sayisi",
+"varsayilan": "4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "yazi_fis_oku",
+"baslik": "Fiş yazısından toplam, tarih ve KDV'yi bulur",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_fis_oku.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract pillow"
+},
+{
+"ad": "yazi_kartvizit",
+"baslik": "Kartvizitten telefon, e-posta ve site çıkarır",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_kartvizit.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/ekran.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract pillow"
+},
+{
+"ad": "yazi_sema_tani",
+"baslik": "Şemadaki kutu ve daireleri listeler, içindeki yazıyı okur",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_sema_tani.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "opencv-python pytesseract"
+},
+{
+"ad": "yazi_pdf_sekil_ayir",
+"baslik": "PDF'te metin ile resimleri ayrı ayrı çıkarır",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_pdf_sekil_ayir.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pdfplumber"
+},
+{
+"ad": "yazi_rakam_tani",
+"baslik": "El yazısı rakamı tanır",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_rakam_tani.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/rakam.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn pillow numpy"
+},
+{
+"ad": "yazi_formul",
+"baslik": "Formül resmini LaTeX'e çevirir",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/yazi_formul.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/belge.png"
+}
+],
+"gerekir": "LLM_KEY, görsel okuyabilen model",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "kara_tahta",
+"baslik": "Kara tahta fotoğrafındaki soruyu okuyup adım adım çözer",
+"kategori": "Yazı ve şekil ayırma",
+"dosya": "kodlar/08-yazi-ayirma/kara_tahta.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/rakam.png"
+}
+],
+"gerekir": "LLM_KEY, görsel okuyabilen model",
+"durum": "sahte-model",
+"paket": "openai opencv-python"
+},
+{
+"ad": "grafik_cizgi",
+"baslik": "Zamana göre çizgi grafik",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_cizgi.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib"
+},
+{
+"ad": "grafik_cubuk",
+"baslik": "Sıralı, değer etiketli çubuk grafik",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_cubuk.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "grup",
+"varsayilan": "urun"
+},
+{
+"ad": "deger",
+"varsayilan": "tutar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib",
+"es": "sütun bar"
+},
+{
+"ad": "grafik_pasta",
+"baslik": "Yüzdeli halka grafik",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_pasta.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib"
+},
+{
+"ad": "grafik_dagilim",
+"baslik": "İki sayının ilişkisi ve eğilim çizgisi",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_dagilim.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/ev.csv"
+},
+{
+"ad": "x",
+"varsayilan": "m2"
+},
+{
+"ad": "y",
+"varsayilan": "fiyat"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib numpy",
+"es": "saçılım scatter"
+},
+{
+"ad": "grafik_histogram",
+"baslik": "Sayıların dağılımı ve ortalama çizgisi",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_histogram.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "sutun",
+"varsayilan": "tutar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib"
+},
+{
+"ad": "grafik_isi",
+"baslik": "Çapraz tablo ısı haritası",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_isi.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib seaborn",
+"es": "heatmap"
+},
+{
+"ad": "grafik_kutu",
+"baslik": "Gruplara göre kutu grafiği",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_kutu.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib seaborn"
+},
+{
+"ad": "grafik_radar",
+"baslik": "Yetenek karşılaştırma radar grafiği",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_radar.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib numpy"
+},
+{
+"ad": "grafik_mum",
+"baslik": "Fiyat verisinden mum grafiği",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_mum.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "plotly pandas numpy"
+},
+{
+"ad": "grafik_3b_yuzey",
+"baslik": "Formülden döndürülebilir 3B yüzey",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_3b_yuzey.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "plotly numpy"
+},
+{
+"ad": "grafik_agac",
+"baslik": "Ağaç haritası (treemap)",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_agac.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "squarify pandas matplotlib"
+},
+{
+"ad": "grafik_sankey",
+"baslik": "Akış miktarlarını Sankey ile gösterir",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_sankey.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "plotly pandas"
+},
+{
+"ad": "grafik_gantt",
+"baslik": "Proje takvimi (Gantt)",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_gantt.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib"
+},
+{
+"ad": "grafik_yarisan",
+"baslik": "Yarışan çubuklar animasyonu",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_yarisan.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib pandas"
+},
+{
+"ad": "grafik_kelime_bulutu",
+"baslik": "Metinden kelime bulutu",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_kelime_bulutu.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "wordcloud matplotlib"
+},
+{
+"ad": "grafik_pano",
+"baslik": "Dört grafiklik özet pano",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_pano.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib"
+},
+{
+"ad": "grafik_canli",
+"baslik": "Sürekli yenilenen canlı grafik",
+"kategori": "Grafik",
+"dosya": "kodlar/09-grafik/grafik_canli.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "matplotlib"
+},
+{
+"ad": "cizim_akis",
+"baslik": "Metin tarifinden akış diyagramı",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_akis.py",
+"parametre": [
+{
+"ad": "tarif",
+"varsayilan": "Başla>Veri var mı?;Veri var mı?>İşle:Evet;Veri var mı?>Bitir:Hayır;İşle>Bitir"
+}
+],
+"gerekir": "Graphviz",
+"durum": "calisti",
+"paket": "graphviz"
+},
+{
+"ad": "cizim_zihin_haritasi",
+"baslik": "Markdown başlıklarından zihin haritası",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_zihin_haritasi.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+}
+],
+"gerekir": "Graphviz",
+"durum": "calisti",
+"paket": "graphviz"
+},
+{
+"ad": "cizim_organizasyon",
+"baslik": "Organizasyon şeması",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_organizasyon.py",
+"parametre": [
+{
+"ad": "bag_listesi",
+"varsayilan": "Genel Müdür>Satış;Genel Müdür>Yazılım;Yazılım>Mobil;Yazılım>Web"
+}
+],
+"gerekir": "Graphviz",
+"durum": "calisti",
+"paket": "graphviz"
+},
+{
+"ad": "cizim_ag",
+"baslik": "İlişki ağını çizer, en merkezi kişiyi bulur",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_ag.py",
+"parametre": [
+{
+"ad": "kenarlar",
+"varsayilan": "Ali-Ece,Ali-Can,Ece-Can,Can-Naz,Naz-Efe,Efe-Su,Naz-Su"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "networkx matplotlib"
+},
+{
+"ad": "cizim_zaman_cizelgesi",
+"baslik": "Olayları zaman çizelgesine dizer",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_zaman_cizelgesi.py",
+"parametre": [
+{
+"ad": "olaylar",
+"varsayilan": "1919=Samsun'a çıkış;1920=Meclisin açılışı;1922=Büyük Taarruz;1923=Cumhuriyet"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib"
+},
+{
+"ad": "cizim_fraktal",
+"baslik": "Mandelbrot fraktalı",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_fraktal.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "cizim_spirograf",
+"baslik": "Spirograf deseni",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_spirograf.py",
+"parametre": [
+{
+"ad": "dis_yaricap",
+"varsayilan": "105"
+},
+{
+"ad": "ic_yaricap",
+"varsayilan": "62"
+},
+{
+"ad": "kalem",
+"varsayilan": "80"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "cizim_islam_deseni",
+"baslik": "Sekiz köşeli yıldızlarla geometrik desen (SVG)",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_islam_deseni.py",
+"parametre": [
+{
+"ad": "tekrar",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "cizim_fourier_anim",
+"baslik": "Kare dalganın Fourier ile kuruluşunu canlandırır",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_fourier_anim.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "cizim_parcacik",
+"baslik": "Havai fişek parçacık animasyonu",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_parcacik.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy opencv-python"
+},
+{
+"ad": "cizim_kar",
+"baslik": "Resmin üstüne kar yağdırır",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_kar.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy opencv-python"
+},
+{
+"ad": "cizim_afis",
+"baslik": "Başlık, metin ve resimden afiş",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_afis.py",
+"parametre": [
+{
+"ad": "baslik",
+"varsayilan": "Kahve Günü"
+},
+{
+"ad": "metin",
+"varsayilan": "Cumartesi 14.00, Şehir Kütüphanesi"
+},
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "cizim_sertifika",
+"baslik": "Listedeki herkese sertifika basar",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_sertifika.py",
+"parametre": [
+{
+"ad": "adlar",
+"varsayilan": "Ayşe Yılmaz,Mehmet Öz"
+},
+{
+"ad": "konu",
+"varsayilan": "Python Temelleri"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "cizim_labirent",
+"baslik": "Çözülebilir labirent üretir",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_labirent.py",
+"parametre": [
+{
+"ad": "boyut",
+"varsayilan": "20"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "cizim_3b_yazici",
+"baslik": "3B yazıcı için vazo modeli (STL)",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_3b_yazici.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy-stl numpy"
+},
+{
+"ad": "cizim_kat_plani",
+"baslik": "Oda ölçülerinden kat planı",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_kat_plani.py",
+"parametre": [
+{
+"ad": "odalar_ad_x_y_en_boy",
+"varsayilan": "Salon,0,0,5,4;Mutfak,5,0,3,4;Yatak,0,4,4,3.5;Banyo,4,4,2,3.5;Çocuk,6,4,2,3.5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib"
+},
+{
+"ad": "cizim_svg_simge",
+"baslik": "Kodla SVG simge seti üretir",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_svg_simge.py",
+"parametre": [
+{
+"ad": "renk",
+"varsayilan": "#1f5fd0"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "cizim_yazi_animasyon",
+"baslik": "Yazıyı daktilo gibi yazan video",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_yazi_animasyon.py",
+"parametre": [
+{
+"ad": "yazi",
+"varsayilan": "Merhaba, bu yazı harf harf beliriyor."
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib opencv-python numpy"
+},
+{
+"ad": "cizim_molekul",
+"baslik": "Molekül çubuk-top çizimi (su, metan)",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_molekul.py",
+"parametre": [
+{
+"ad": "molekul",
+"varsayilan": "su"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib"
+},
+{
+"ad": "cizim_soy_agaci",
+"baslik": "Soy ağacı çizer",
+"kategori": "Çizim ve animasyon",
+"dosya": "kodlar/10-cizim/cizim_soy_agaci.py",
+"parametre": [
+{
+"ad": "aileler",
+"varsayilan": "Hasan+Emine>Ali,Fatma;Ali+Zeynep>Can,Ece"
+}
+],
+"gerekir": "Graphviz",
+"durum": "calisti",
+"paket": "graphviz"
+},
+{
+"ad": "veri_temizle",
+"baslik": "Tekrarları siler, boşlukları doldurur, tipleri düzeltir",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_temizle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kirli.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "veri_excel_birlestir",
+"baslik": "Birden çok Excel'i tek dosyada toplar",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_excel_birlestir.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/satis?.xlsx"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas openpyxl"
+},
+{
+"ad": "veri_excel_bol",
+"baslik": "Excel'i bir sütuna göre sayfalara ayırır",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_excel_bol.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis1.xlsx"
+},
+{
+"ad": "sutun",
+"varsayilan": "sehir"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas openpyxl"
+},
+{
+"ad": "veri_ozet_tablo",
+"baslik": "Özet (pivot) tablo ve toplamlar",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_ozet_tablo.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas openpyxl"
+},
+{
+"ad": "veri_aykiri",
+"baslik": "Aykırı değerleri bulur (IQR)",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_aykiri.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kirli.csv"
+},
+{
+"ad": "sutun",
+"varsayilan": "tutar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "veri_benzer_eslestir",
+"baslik": "Yazım farkı olan kayıtları eşler",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_benzer_eslestir.py",
+"parametre": [
+{
+"ad": "liste1",
+"varsayilan": "Ahmet Yılmaz,Ayşe Demir,Ofis Kırtasiye Ltd"
+},
+{
+"ad": "liste2",
+"varsayilan": "ahmet yilmaz,Ayse Demır,Ofis Kirtasiye Limited,Can Kaya"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "rapidfuzz"
+},
+{
+"ad": "veri_json_tablo",
+"baslik": "İç içe JSON'u düz tabloya çevirir",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_json_tablo.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/veri.json"
+},
+{
+"ad": "yol",
+"varsayilan": "siparisler"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "veri_sql",
+"baslik": "CSV dosyasını SQL ile sorgular",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_sql.py",
+"parametre": [
+{
+"ad": "sorgu",
+"varsayilan": "SELECT sehir, sum(tutar) AS toplam FROM 'ornek/satis.csv' GROUP BY sehir ORDER BY toplam DESC"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "duckdb pandas"
+},
+{
+"ad": "veri_sqlite",
+"baslik": "SQLite veritabanı kurup ekler ve listeler",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_sqlite.py",
+"parametre": [
+{
+"ad": "veritabani",
+"varsayilan": "cikti/notlar.db"
+},
+{
+"ad": "not_metni",
+"varsayilan": "İlk not"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "veri_buyuk_dosya",
+"baslik": "Belleğe sığmayan CSV'yi parça parça toplar",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_buyuk_dosya.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "veri_kosullu_renk",
+"baslik": "Excel'e koşullu renk, filtre ve başlık biçimi ekler",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_kosullu_renk.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis1.xlsx"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "openpyxl"
+},
+{
+"ad": "veri_karsilastir",
+"baslik": "İki tablonun eklenen, silinen ve değişen satırlarını bulur",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_karsilastir.py",
+"parametre": [
+{
+"ad": "eski",
+"varsayilan": ""
+},
+{
+"ad": "yeni",
+"varsayilan": ""
+},
+{
+"ad": "anahtar",
+"varsayilan": "id"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "veri_sahte_uret",
+"baslik": "Türkçe sahte test verisi üretir",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_sahte_uret.py",
+"parametre": [
+{
+"ad": "satir_sayisi",
+"varsayilan": "20"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "faker pandas"
+},
+{
+"ad": "veri_dogrula",
+"baslik": "Satırları kurallara göre doğrular",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_dogrula.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kirli.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pydantic pandas"
+},
+{
+"ad": "veri_rapor",
+"baslik": "Tabloyu tanıtan HTML raporu üretir",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_rapor.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "veri_bicim_cevir",
+"baslik": "CSV, Excel, JSON ve Parquet arasında çevirir",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_bicim_cevir.py",
+"parametre": [
+{
+"ad": "giris",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "cikis",
+"varsayilan": "cikti/satis.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas openpyxl pyarrow"
+},
+{
+"ad": "veri_anonim",
+"baslik": "Kişisel sütunları geri döndürülemez koda çevirir",
+"kategori": "Veri ve tablo",
+"dosya": "kodlar/11-veri/veri_anonim.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/film.csv"
+},
+{
+"ad": "sutunlar",
+"varsayilan": "kisi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "ml_fiyat_tahmin",
+"baslik": "Ev fiyatı tahmini (doğrusal regresyon)",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_fiyat_tahmin.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/ev.csv"
+},
+{
+"ad": "hedef",
+"varsayilan": "fiyat"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_spam",
+"baslik": "İstenmeyen mesaj filtresi",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_spam.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Bedava ödül için hemen tıklayın"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn"
+},
+{
+"ad": "ml_kumeleme",
+"baslik": "Müşterileri gruplara ayırır, en iyi grup sayısını bulur",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_kumeleme.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_karar_agaci",
+"baslik": "Karar ağacı kurallarını okunur yazar",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_karar_agaci.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+},
+{
+"ad": "hedef",
+"varsayilan": "ayrildi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_rastgele_orman",
+"baslik": "Müşteri kaybını rastgele ormanla tahmin eder",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_rastgele_orman.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+},
+{
+"ad": "hedef",
+"varsayilan": "ayrildi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_xgboost",
+"baslik": "XGBoost ile sınıflandırma, erken durdurmalı",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_xgboost.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+},
+{
+"ad": "hedef",
+"varsayilan": "ayrildi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas xgboost scikit-learn"
+},
+{
+"ad": "ml_satis_tahmin",
+"baslik": "Gelecek haftaların satış tahmini",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_satis_tahmin.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "hafta",
+"varsayilan": "6"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas statsmodels matplotlib"
+},
+{
+"ad": "ml_film_oner",
+"baslik": "Benzer zevklere göre öneri",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_film_oner.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/film.csv"
+},
+{
+"ad": "kisi",
+"varsayilan": "Ali"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_duygu",
+"baslik": "Yorumların olumlu/olumsuz olduğunu öğrenir",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_duygu.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/yorum.csv"
+},
+{
+"ad": "yorum",
+"varsayilan": "Ürün çok kötü çıktı"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_resim_siniflandir",
+"baslik": "Klasörlere ayrılmış resimleri öğrenir (HOG + SVM)",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_resim_siniflandir.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-image scikit-learn numpy"
+},
+{
+"ad": "ml_anomali",
+"baslik": "Alışılmadık kayıtları yakalar",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_anomali.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_boyut_indir",
+"baslik": "Çok boyutlu veriyi 2B haritaya döker",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_boyut_indir.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn matplotlib"
+},
+{
+"ad": "ml_ozellik_onemi",
+"baslik": "Hangi sütunun sonucu etkilediğini ölçer",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_ozellik_onemi.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+},
+{
+"ad": "hedef",
+"varsayilan": "ayrildi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_capraz_dogrula",
+"baslik": "Beş modeli çapraz doğrulamayla yarıştırır",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_capraz_dogrula.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+},
+{
+"ad": "hedef",
+"varsayilan": "ayrildi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn"
+},
+{
+"ad": "ml_parametre_ara",
+"baslik": "En iyi parametreleri arar",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_parametre_ara.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scikit-learn scipy"
+},
+{
+"ad": "ml_karisiklik",
+"baslik": "Karışıklık matrisi çizer",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_karisiklik.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn matplotlib"
+},
+{
+"ad": "ml_kaydet_yukle",
+"baslik": "Modeli dosyaya kaydedip geri yükler",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_kaydet_yukle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/ev.csv"
+}
+],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "scikit-learn joblib pandas"
+},
+{
+"ad": "ml_dengesiz",
+"baslik": "Az örnekli sınıfı SMOTE ile dengeler",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_dengesiz.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "imbalanced-learn scikit-learn"
+},
+{
+"ad": "ml_ogrenme_egrisi",
+"baslik": "Daha çok veri işe yarar mı, eğrisini çizer",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_ogrenme_egrisi.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn matplotlib"
+},
+{
+"ad": "ml_shap",
+"baslik": "Modelin kararını SHAP ile açıklar",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_shap.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/ev.csv"
+}
+],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "shap xgboost pandas matplotlib"
+},
+{
+"ad": "ml_onnx",
+"baslik": "Modeli ONNX yapıp her dilde çalışır hâle getirir",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_onnx.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "skl2onnx onnxruntime scikit-learn numpy"
+},
+{
+"ad": "ml_topluluk",
+"baslik": "Modelleri birleştirip oylatır",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_topluluk.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/musteri.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn pandas"
+},
+{
+"ad": "ml_etiketsiz",
+"baslik": "Az etiketle, çok etiketsiz veriden öğrenir",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_etiketsiz.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn numpy"
+},
+{
+"ad": "ml_kayma",
+"baslik": "Yeni verinin eskisinden saptığını uyarır",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_kayma.py",
+"parametre": [
+{
+"ad": "eski",
+"varsayilan": "ornek/satis1.xlsx"
+},
+{
+"ad": "yeni",
+"varsayilan": "ornek/satis2.xlsx"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scipy"
+},
+{
+"ad": "ml_etiketle",
+"baslik": "Resimleri klavyeyle etiketler (1-9)",
+"kategori": "Makine öğrenmesi",
+"dosya": "kodlar/12-makine-ogrenmesi/ml_etiketle.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+},
+{
+"ad": "etiketler",
+"varsayilan": "insan,yemek,diger"
+}
+],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "opencv-python"
+},
+{
+"ad": "dl_sinir_agi_sifirdan",
+"baslik": "Kütüphanesiz sinir ağı (XOR öğrenir)",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_sinir_agi_sifirdan.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "dl_perceptron",
+"baslik": "Tek nöronlu perceptron",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_perceptron.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "dl_cnn",
+"baslik": "Evrişimli ağla rakam tanıma",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_cnn.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "torch scikit-learn"
+},
+{
+"ad": "dl_ince_ayar",
+"baslik": "Hazır ResNet'i kendi resim klasörünle eğitir",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_ince_ayar.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "resimler"
+},
+{
+"ad": "tur",
+"varsayilan": "3"
+}
+],
+"gerekir": "model indirme (internet), resim klasörü",
+"durum": "kismen",
+"paket": "torch torchvision"
+},
+{
+"ad": "dl_mini_gpt",
+"baslik": "Kendi metninle harf üreten mini GPT eğitir",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_mini_gpt.py",
+"parametre": [
+{
+"ad": "metin_dosyasi",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "adim",
+"varsayilan": "300"
+}
+],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "torch"
+},
+{
+"ad": "dl_otokodlayici",
+"baslik": "Resmi sıkıştırıp geri açmayı öğrenen ağ",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_otokodlayici.py",
+"parametre": [],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "torch scikit-learn matplotlib"
+},
+{
+"ad": "dl_gan",
+"baslik": "Yeni rakam resimleri üreten GAN",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_gan.py",
+"parametre": [
+{
+"ad": "tur_sayisi",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "torch scikit-learn matplotlib"
+},
+{
+"ad": "dl_veri_cogalt",
+"baslik": "Bir resimden çok sayıda eğitim örneği üretir",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_veri_cogalt.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "adet",
+"varsayilan": "8"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "torchvision torch pillow"
+},
+{
+"ad": "dl_kucult",
+"baslik": "Modeli 8 bite indirip küçültür",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_kucult.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "torch"
+},
+{
+"ad": "dl_ogrenme_hizi",
+"baslik": "Uygun öğrenme hızını bulur",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_ogrenme_hizi.py",
+"parametre": [],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "torch scikit-learn matplotlib"
+},
+{
+"ad": "dl_isi_dikkat",
+"baslik": "Modelin resimde nereye baktığını gösterir",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_isi_dikkat.py",
+"parametre": [
+{
+"ad": "rakam_sirasi",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "sahte-model",
+"paket": "torch scikit-learn matplotlib"
+},
+{
+"ad": "dl_metinden_resim",
+"baslik": "Yazıdan resim üretir (Stable Diffusion)",
+"kategori": "Derin öğrenme",
+"dosya": "kodlar/13-derin-ogrenme/dl_metinden_resim.py",
+"parametre": [
+{
+"ad": "istem",
+"varsayilan": "a watercolor painting of Istanbul"
+}
+],
+"gerekir": "güçlü ekran kartı, model indirme",
+"durum": "denenmedi",
+"paket": "diffusers torch transformers"
+},
+{
+"ad": "ai_cizdigini_tani",
+"baslik": "Fareyle çizdiğin rakamı tahmin eder (kara tahta)",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_cizdigini_tani.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "scikit-learn pillow numpy",
+"pencere": ""
+},
+{
+"ad": "ai_labirent_coz",
+"baslik": "Labirent resmini çözer",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_labirent_coz.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "ai_sudoku_coz",
+"baslik": "Sudoku bulmacasını çözer",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_sudoku_coz.py",
+"parametre": [
+{
+"ad": "bulmaca_81_hane",
+"varsayilan": "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ai_markov",
+"baslik": "Metni taklit eden Markov zinciri",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_markov.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "kelime_sayisi",
+"varsayilan": "30"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ai_genetik",
+"baslik": "Genetik algoritmayla hedef cümleyi evrimleştirir",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_genetik.py",
+"parametre": [
+{
+"ad": "hedef_cumle",
+"varsayilan": "merhaba dünya"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ai_karinca",
+"baslik": "Karınca kolonisiyle en kısa turu bulur",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_karinca.py",
+"parametre": [
+{
+"ad": "sehir_sayisi",
+"varsayilan": "20"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "ai_suru",
+"baslik": "Kuş sürüsü davranışı videosu",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_suru.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy opencv-python"
+},
+{
+"ad": "ai_denge_cubugu",
+"baslik": "Deneyerek çubuğu dengede tutmayı öğrenir",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_denge_cubugu.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "ai_q_ogrenme",
+"baslik": "Q-öğrenme ile engelli yolda hedefe gitmeyi öğrenir",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_q_ogrenme.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "ai_bulanik_klima",
+"baslik": "Bulanık mantıkla klima ayarı",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_bulanik_klima.py",
+"parametre": [
+{
+"ad": "isi",
+"varsayilan": "29"
+},
+{
+"ad": "nem",
+"varsayilan": "60"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "ai_uzman_sistem",
+"baslik": "Kurallarla arıza teşhisi yapan uzman sistem",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_uzman_sistem.py",
+"parametre": [
+{
+"ad": "belirtiler",
+"varsayilan": "açılmıyor,ışık yok"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ai_sonraki_kelime",
+"baslik": "Yazdıkça sonraki kelimeyi önerir",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_sonraki_kelime.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "onceki_kelime",
+"varsayilan": "en"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ai_hedef_evrim",
+"baslik": "Engelden kaçmayı evrimle öğrenen noktalar",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_hedef_evrim.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "ai_ses_komut",
+"baslik": "Kısa ses kayıtlarını örnekle eşleyip komut tanır",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_ses_komut.py",
+"parametre": [
+{
+"ad": "ses",
+"varsayilan": "ornek/tus.wav"
+},
+{
+"ad": "ornekler_ad_dosya",
+"varsayilan": "melodi=ornek/muzik.wav,konusma=ornek/konusma.wav,tus=ornek/tus.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "librosa"
+},
+{
+"ad": "ai_bitki_yaprak",
+"baslik": "Yapraktaki hastalıklı alan oranını ölçer",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_bitki_yaprak.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "ai_meyve_olgunluk",
+"baslik": "Meyve rengini olgunluk düzeyine çevirir",
+"kategori": "Küçük yapay zekâlar",
+"dosya": "kodlar/14-kucuk-ai/ai_meyve_olgunluk.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "opencv-python numpy"
+},
+{
+"ad": "llm_sohbet",
+"baslik": "Hafızalı sohbet botu (terminal)",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_sohbet.py",
+"parametre": [
+{
+"ad": "sistem_mesaji",
+"varsayilan": "Kısa ve net Türkçe yanıt ver."
+}
+],
+"gerekir": "LLM_KEY, klavye girişi",
+"durum": "sahte-model",
+"paket": "openai",
+"engel": "Klavyeden karşılıklı giriş ister. Kodunu arac_bilgi ile okuyup kullanıcının terminalde çalıştıracağı bir dosyaya yazabilirsin."
+},
+{
+"ad": "llm_belge_sor",
+"baslik": "Belgeye soru sorar, kaynağını gösterir (RAG)",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_belge_sor.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "soru",
+"varsayilan": "Türkiye'nin başkenti neresi?"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai rank-bm25"
+},
+{
+"ad": "llm_ozetle",
+"baslik": "Uzun belgeyi parça parça özetler",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_ozetle.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_json",
+"baslik": "Metinden düzenli JSON çıkarır",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_json.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Ece yarın raporu teslim edecek"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_tartistir",
+"baslik": "İki modeli tartıştırıp üçüncüye karar verdirir",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_tartistir.py",
+"parametre": [
+{
+"ad": "konu",
+"varsayilan": "Uzaktan çalışma verimi artırır mı?"
+},
+{
+"ad": "model1",
+"varsayilan": "deepseek-v4.1-flash"
+},
+{
+"ad": "model2",
+"varsayilan": "qwen3.8-flash-next"
+},
+{
+"ad": "hakem_modeli",
+"varsayilan": "glm-5.3"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_karsilastir",
+"baslik": "Aynı soruyu birden çok modele sorup süre ölçer",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_karsilastir.py",
+"parametre": [
+{
+"ad": "soru",
+"varsayilan": "Kara delik nedir? Tek cümle."
+},
+{
+"ad": "modeller",
+"varsayilan": "deepseek-v4.1-flash,glm-5.3"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_yonlendir",
+"baslik": "Kolay işi ucuz, zor işi güçlü modele yollar",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_yonlendir.py",
+"parametre": [
+{
+"ad": "is_",
+"varsayilan": "Bu fonksiyondaki yarış durumunu bul"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_onbellek",
+"baslik": "Aynı soruyu ikinci kez sormaz, kotayı korur",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_onbellek.py",
+"parametre": [
+{
+"ad": "soru",
+"varsayilan": "Su kaç derecede kaynar?"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_arac_ajan",
+"baslik": "Hesap makinesi aracını kendi çağıran ajan",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_arac_ajan.py",
+"parametre": [
+{
+"ad": "soru",
+"varsayilan": "2 artı 3 çarpı 4 kaç?"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_sql",
+"baslik": "Türkçe soruyu SQL'e çevirip çalıştırır (yalnız okuma)",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_sql.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "soru",
+"varsayilan": "Hangi şehirde ne kadar satış var?"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai duckdb pandas"
+},
+{
+"ad": "llm_toplanti",
+"baslik": "Toplantı metninden karar ve görev çıkarır",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_toplanti.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "ornek/diyalog.txt"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_kod_acikla",
+"baslik": "Kodu acemiye anlatır",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_kod_acikla.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_istem_test",
+"baslik": "İki istemi örneklerle karşılaştırıp puanlar",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_istem_test.py",
+"parametre": [
+{
+"ad": "istem1",
+"varsayilan": "Özetle: "
+},
+{
+"ad": "istem2",
+"varsayilan": "Tek cümleyle, sayıları koruyarak özetle: "
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "llm_kaynak_denetle",
+"baslik": "Cevaptaki cümlelerin kaynakta geçip geçmediğini ölçer",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_kaynak_denetle.py",
+"parametre": [
+{
+"ad": "kaynak",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "cevap",
+"varsayilan": "Ankara ülkenin başkentidir. Ankara denize kıyısı olan bir şehirdir."
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "rapidfuzz"
+},
+{
+"ad": "llm_parcala",
+"baslik": "Belgeyi örtüşen parçalara böler",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_parcala.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "parca_kelime",
+"varsayilan": "60"
+},
+{
+"ad": "ortusme",
+"varsayilan": "10"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "llm_token_say",
+"baslik": "Metnin kaç token tuttuğunu sayar",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_token_say.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "ilk seferde internet",
+"durum": "denenmedi",
+"paket": "tiktoken"
+},
+{
+"ad": "llm_sesli_asistan",
+"baslik": "Sesle soru alıp sesle yanıtlar",
+"kategori": "Dil modeli işleri",
+"dosya": "kodlar/15-dil-modeli/llm_sesli_asistan.py",
+"parametre": [],
+"gerekir": "mikrofon, LLM_KEY, model indirme",
+"durum": "denenmedi",
+"paket": "openai sounddevice soundfile faster-whisper",
+"ffmpeg": true,
+"ses": true,
+"engel": "Klavyeden karşılıklı giriş ister. Kodunu arac_bilgi ile okuyup kullanıcının terminalde çalıştıracağı bir dosyaya yazabilirsin."
+},
+{
+"ad": "metin_kelime_say",
+"baslik": "Kelime, cümle ve okuma süresini hesaplar",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_kelime_say.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_ozet_yerel",
+"baslik": "İnternetsiz özet: en önemli cümleleri seçer",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_ozet_yerel.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "cumle_sayisi",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn"
+},
+{
+"ad": "metin_cevir",
+"baslik": "Metni başka dile çevirir",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_cevir.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "dil",
+"varsayilan": "İngilizce"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "metin_dil_bul",
+"baslik": "Metnin dilini algılar",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_dil_bul.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Bugün hava çok güzel, dışarı çıkalım mı?"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "langdetect"
+},
+{
+"ad": "metin_yazim_oner",
+"baslik": "Yanlış yazılan kelimeye öneri verir",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_yazim_oner.py",
+"parametre": [
+{
+"ad": "kaynak",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "cumle",
+"varsayilan": "istanbl kalabalk bir şehr"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "rapidfuzz"
+},
+{
+"ad": "metin_anahtar",
+"baslik": "Anahtar kelimeleri çıkarır",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_anahtar.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "yake"
+},
+{
+"ad": "metin_ozel_ad",
+"baslik": "Kişi ve yer adı adaylarını bulur",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_ozel_ad.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_benzerlik",
+"baslik": "İki metnin ne kadar benzediğini ölçer",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_benzerlik.py",
+"parametre": [
+{
+"ad": "bir",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "iki",
+"varsayilan": "ornek/metin2.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scikit-learn"
+},
+{
+"ad": "metin_fark",
+"baslik": "İki metnin farkını renkli HTML yapar",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_fark.py",
+"parametre": [
+{
+"ad": "bir",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "iki",
+"varsayilan": "ornek/metin2.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_kok",
+"baslik": "Türkçe kelimelerin kökünü yaklaşık bulur",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_kok.py",
+"parametre": [
+{
+"ad": "kelimeler",
+"varsayilan": "kitaplarımızdan evlerde gözlükçüler okullar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "snowballstemmer"
+},
+{
+"ad": "metin_hecele",
+"baslik": "Türkçe kelimeyi hecelerine ayırır",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_hecele.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "merhaba öğretmenler türkçe araba"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_okunabilirlik",
+"baslik": "Türkçe okunabilirlik puanı (Ateşman)",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_okunabilirlik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_toplu_degistir",
+"baslik": "Klasördeki dosyalarda bul-değiştir (kopyaya yazar)",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_toplu_degistir.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/*.txt"
+},
+{
+"ad": "eski",
+"varsayilan": "Ankara"
+},
+{
+"ad": "yeni",
+"varsayilan": "ANKARA"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_iletisim_bul",
+"baslik": "Metinden e-posta, telefon ve bağlantı ayıklar",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_iletisim_bul.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_sayi_yaziya",
+"baslik": "Tutarı yazıya çevirir (çek, fatura)",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_sayi_yaziya.py",
+"parametre": [
+{
+"ad": "tutar",
+"varsayilan": "1250.75"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "num2words"
+},
+{
+"ad": "metin_bozuk_duzelt",
+"baslik": "Bozuk Türkçe karakterleri onarır",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_bozuk_duzelt.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "TÃ¼rkÃ§e karakterler bozulmuÅŸ"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ftfy"
+},
+{
+"ad": "metin_buyuk_kucuk",
+"baslik": "Türkçeye uygun büyük/küçük harf çevirir",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_buyuk_kucuk.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "istanbul ılık bir şehir"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_kafiye",
+"baslik": "Kelimeye kafiyeli kelimeler bulur",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_kafiye.py",
+"parametre": [
+{
+"ad": "kelime",
+"varsayilan": "şehir"
+},
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_aruz",
+"baslik": "Dizenin aruz hecelerini (açık/kapalı) çıkarır",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_aruz.py",
+"parametre": [
+{
+"ad": "misra",
+"varsayilan": "Korkma sönmez bu şafaklarda yüzen al sancak"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "metin_uslup",
+"baslik": "İki yazarın üslubunu sayılarla karşılaştırır",
+"kategori": "Metin ve dil",
+"dosya": "kodlar/16-metin/metin_uslup.py",
+"parametre": [
+{
+"ad": "bir",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "iki",
+"varsayilan": "ornek/diyalog.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "pdf_rapor_uret",
+"baslik": "Markdown metninden Türkçe PDF rapor üretir (kapak, sayfa no)",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_rapor_uret.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+},
+{
+"ad": "yazar",
+"varsayilan": "Hazırlayan: Ayşe Yılmaz"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "reportlab matplotlib"
+},
+{
+"ad": "pdf_tablo_rapor",
+"baslik": "CSV'den tablo ve grafikli PDF raporu",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_tablo_rapor.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "reportlab pandas matplotlib"
+},
+{
+"ad": "pdf_resimlerden",
+"baslik": "Resimleri tek PDF'te toplar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_resimlerden.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/fotolar/*.jpg"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "pdf_html_den",
+"baslik": "HTML veya Word'ü PDF yapar (LibreOffice)",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_html_den.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.docx"
+}
+],
+"gerekir": "LibreOffice",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "pdf_birlestir",
+"baslik": "PDF dosyalarını birleştirir",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_birlestir.py",
+"parametre": [
+{
+"ad": "ek",
+"varsayilan": "ornek/",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf"
+},
+{
+"ad": "pdf_bol",
+"baslik": "PDF'ten sayfa aralığı ayırır (1-3,5)",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_bol.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+},
+{
+"ad": "aralik",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf"
+},
+{
+"ad": "pdf_metin",
+"baslik": "PDF'ten metni çıkarır",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_metin.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf"
+},
+{
+"ad": "pdf_tablo_al",
+"baslik": "PDF'teki tabloları Excel'e aktarır",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_tablo_al.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pdfplumber pandas openpyxl"
+},
+{
+"ad": "pdf_resim_al",
+"baslik": "PDF'in içindeki resimleri çıkarır",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_resim_al.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf pillow"
+},
+{
+"ad": "pdf_sifrele",
+"baslik": "PDF'e parola koyar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_sifrele.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+},
+{
+"ad": "parola",
+"varsayilan": "degistir-beni"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf cryptography",
+"ayar": [
+"PDF_PAROLA"
+]
+},
+{
+"ad": "pdf_sayfa_no",
+"baslik": "Sayfa numarası ve üst yazı ekler",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_sayfa_no.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+},
+{
+"ad": "ust",
+"varsayilan": "Gizli - Şirket içi"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf reportlab matplotlib"
+},
+{
+"ad": "pdf_ocr",
+"baslik": "Taranmış PDF'i aranabilir yapar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_ocr.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/taranmis.pdf"
+},
+{
+"ad": "dil",
+"varsayilan": "tur"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pypdfium2 pytesseract pypdf"
+},
+{
+"ad": "pdf_kucult",
+"baslik": "PDF'teki resimleri sıkıştırıp dosyayı küçültür",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_kucult.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf pillow"
+},
+{
+"ad": "pdf_form_doldur",
+"baslik": "PDF formunu doldurur",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_form_doldur.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/form.pdf"
+},
+{
+"ad": "alanlar",
+"varsayilan": "ad=Ayse Yilmaz"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf"
+},
+{
+"ad": "pdf_resme_cevir",
+"baslik": "PDF sayfalarını PNG yapar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_resme_cevir.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdfium2 pillow"
+},
+{
+"ad": "pdf_karart",
+"baslik": "PDF'te geçen kelimeyi kalıcı olarak karartır",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_karart.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+},
+{
+"ad": "kelime",
+"varsayilan": "Ankara"
+}
+],
+"gerekir": "Tesseract",
+"durum": "calisti",
+"paket": "pytesseract pypdfium2 pillow"
+},
+{
+"ad": "pdf_kitapcik",
+"baslik": "A4 PDF'i katlanır kitapçık düzenine sokar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/pdf_kitapcik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.pdf"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf"
+},
+{
+"ad": "word_uret",
+"baslik": "Başlık, liste ve tablolu Word belgesi",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/word_uret.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-docx"
+},
+{
+"ad": "word_toplu_mektup",
+"baslik": "Şablondan her kişiye ayrı Word",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/word_toplu_mektup.py",
+"parametre": [
+{
+"ad": "sablon",
+"varsayilan": "ornek/sablon.docx"
+},
+{
+"ad": "kisiler_ad_sehir",
+"varsayilan": "Ayşe:Ankara,Mehmet:İzmir"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "docxtpl"
+},
+{
+"ad": "word_metin",
+"baslik": "Word belgesinden metin ve tablo çıkarır",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/word_metin.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/belge.docx"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-docx"
+},
+{
+"ad": "md_html",
+"baslik": "Markdown'ı şık HTML sayfası yapar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/md_html.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "markdown"
+},
+{
+"ad": "fatura_bas",
+"baslik": "Kalemlerden proforma fatura PDF'i basar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/fatura_bas.py",
+"parametre": [
+{
+"ad": "musteri",
+"varsayilan": "Örnek Müşteri Ltd."
+},
+{
+"ad": "kalemler_ad_adet_fiyat",
+"varsayilan": "Defter:10:45.50;Kalem:20:12"
+},
+{
+"ad": "kdv",
+"varsayilan": "20"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "reportlab matplotlib"
+},
+{
+"ad": "epub_uret",
+"baslik": "Metinden e-kitap (EPUB) üretir",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/epub_uret.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "ad",
+"varsayilan": "Örnek Kitap"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ebooklib"
+},
+{
+"ad": "belge_ara",
+"baslik": "Klasördeki PDF, Word ve metinlerde kelime arar",
+"kategori": "PDF ve belge",
+"dosya": "kodlar/17-pdf-belge/belge_ara.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek"
+},
+{
+"ad": "kelime",
+"varsayilan": "Ankara"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pypdf python-docx"
+},
+{
+"ad": "sunum_yap",
+"baslik": "Markdown'dan renkli, düzenli PowerPoint hazırlar",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_yap.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+},
+{
+"ad": "renk",
+"varsayilan": "1F5FD0"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-pptx"
+},
+{
+"ad": "sunum_grafik",
+"baslik": "CSV'den düzenlenebilir grafikli slayt",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_grafik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-pptx pandas"
+},
+{
+"ad": "sunum_fotograf",
+"baslik": "Fotoğraflardan albüm sunumu",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_fotograf.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-pptx pillow"
+},
+{
+"ad": "sunum_metin",
+"baslik": "Slaytlardan metin ve notları çeker",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_metin.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/sunum.pptx"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-pptx"
+},
+{
+"ad": "sunum_resim",
+"baslik": "Slaytları PNG resimlere çevirir",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_resim.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/sunum.pptx"
+}
+],
+"gerekir": "LibreOffice",
+"durum": "calisti",
+"paket": "pypdfium2"
+},
+{
+"ad": "sunum_not_ekle",
+"baslik": "Slaytlara konuşmacı notu yazar",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_not_ekle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/sunum.pptx"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "python-pptx openai"
+},
+{
+"ad": "sunum_taslak_yaz",
+"baslik": "Belgeden sunum taslağı çıkarır",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_taslak_yaz.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "slayt_sayisi",
+"varsayilan": "6"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "sunum_html",
+"baslik": "Tarayıcıda ok tuşlarıyla ilerleyen sunum",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/sunum_html.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "markdown"
+},
+{
+"ad": "anlatim_video",
+"baslik": "Notlardan seslendirmeli, müzikli ders videosu yapar (NotebookLM benzeri)",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/anlatim_video.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/notlar.md"
+},
+{
+"ad": "muzik",
+"varsayilan": "ornek/muzik.wav"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib",
+"ffmpeg": true,
+"ses": true,
+"es": "notebooklm ders anlatım sesli"
+},
+{
+"ad": "anlatim_slayttan",
+"baslik": "PowerPoint'i seslendirilmiş videoya çevirir",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/anlatim_slayttan.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/sunum.pptx"
+}
+],
+"gerekir": "LibreOffice",
+"durum": "calisti",
+"paket": "python-pptx pypdfium2",
+"ffmpeg": true,
+"ses": true
+},
+{
+"ad": "anlatim_calisma_rehberi",
+"baslik": "Belgeden özet, sözlük ve soru içeren çalışma rehberi",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/anlatim_calisma_rehberi.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+},
+{
+"ad": "anlatim_kisa_video",
+"baslik": "Uzun videodan altyazılı dikey kısa video keser",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/anlatim_kisa_video.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video.mp4"
+},
+{
+"ad": "bas",
+"varsayilan": "0"
+},
+{
+"ad": "sure",
+"varsayilan": "5"
+},
+{
+"ad": "srt",
+"varsayilan": "ornek/altyazi.srt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"ffmpeg": true
+},
+{
+"ad": "anlatim_altyazi_uret",
+"baslik": "Metinden süreye yayılmış SRT altyazı üretir",
+"kategori": "Sunum ve anlatım",
+"dosya": "kodlar/18-sunum/anlatim_altyazi_uret.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "sure",
+"varsayilan": "30"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "web_veri_cek",
+"baslik": "Sayfadan başlık, bağlantı ve metin çeker",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_veri_cek.py",
+"parametre": [
+{
+"ad": "adres",
+"varsayilan": "https://example.com"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "httpx beautifulsoup4"
+},
+{
+"ad": "web_rss_haber",
+"baslik": "Gazetelerin günlük başlıklarını toplar, aynı haberi birleştirir",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_rss_haber.py",
+"parametre": [
+{
+"ad": "kaynaklar",
+"varsayilan": "https://feeds.bbci.co.uk/turkce/rss.xml,https://www.aa.com.tr/tr/rss/default?cat=guncel,https://rss.dw.com/rdf/rss-tur-all"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "feedparser rapidfuzz"
+},
+{
+"ad": "web_fiyat_takip",
+"baslik": "Ürün fiyatı düşünce haber verir",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_fiyat_takip.py",
+"parametre": [
+{
+"ad": "adres",
+"varsayilan": "https://example.com/urun"
+},
+{
+"ad": "hedef",
+"varsayilan": "500"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "httpx beautifulsoup4"
+},
+{
+"ad": "web_kirik_link",
+"baslik": "Sayfadaki kırık bağlantıları bulur",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_kirik_link.py",
+"parametre": [
+{
+"ad": "adres",
+"varsayilan": "https://example.com"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "httpx beautifulsoup4"
+},
+{
+"ad": "web_ayakta_mi",
+"baslik": "Sitelerin çalışıp çalışmadığını izler",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_ayakta_mi.py",
+"parametre": [
+{
+"ad": "adresler",
+"varsayilan": "https://example.com"
+},
+{
+"ad": "deneme",
+"varsayilan": "3"
+},
+{
+"ad": "bekleme_sn",
+"varsayilan": "5"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "httpx"
+},
+{
+"ad": "web_sayfa_goruntu",
+"baslik": "Web sayfasının tam boy görüntüsünü alır",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_sayfa_goruntu.py",
+"parametre": [
+{
+"ad": "adres",
+"varsayilan": ""
+}
+],
+"gerekir": "Chromium (playwright install chromium)",
+"durum": "calisti",
+"paket": "playwright"
+},
+{
+"ad": "web_form_test",
+"baslik": "Kendi formunu otomatik doldurup sınar",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_form_test.py",
+"parametre": [],
+"gerekir": "Chromium (playwright install chromium)",
+"durum": "calisti",
+"paket": "playwright"
+},
+{
+"ad": "web_indir",
+"baslik": "Dosyayı kaldığı yerden devam ederek indirir",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_indir.py",
+"parametre": [
+{
+"ad": "adres",
+"varsayilan": "https://example.com/index.html"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "httpx"
+},
+{
+"ad": "web_doviz",
+"baslik": "Merkez Bankası kurlarını çeker",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_doviz.py",
+"parametre": [
+{
+"ad": "kurlar",
+"varsayilan": "USD,EUR,GBP"
+}
+],
+"gerekir": "internet",
+"durum": "kismen",
+"paket": "httpx"
+},
+{
+"ad": "web_hava",
+"baslik": "Hava durumu tahmini (Open-Meteo, anahtarsız)",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_hava.py",
+"parametre": [
+{
+"ad": "sehir",
+"varsayilan": "Ankara"
+}
+],
+"gerekir": "internet",
+"durum": "kismen",
+"paket": "httpx"
+},
+{
+"ad": "web_telegram_bot",
+"baslik": "Yazılanı yanıtlayan Telegram botu",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_telegram_bot.py",
+"parametre": [],
+"gerekir": "internet, TELEGRAM_TOKEN",
+"durum": "kismen",
+"paket": "python-telegram-bot",
+"onay": "dışarıya ileti gönderir",
+"ayar": [
+"TELEGRAM_TOKEN"
+]
+},
+{
+"ad": "web_telegram_gonder",
+"baslik": "Telegram'a mesaj veya dosya yollar",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_telegram_gonder.py",
+"parametre": [
+{
+"ad": "metin_veya_dosya",
+"varsayilan": "İş bitti"
+}
+],
+"gerekir": "internet, TELEGRAM_TOKEN, TELEGRAM_SOHBET",
+"durum": "kismen",
+"paket": "httpx",
+"onay": "dışarıya ileti gönderir",
+"ayar": [
+"TELEGRAM_TOKEN",
+"TELEGRAM_SOHBET"
+]
+},
+{
+"ad": "web_discord",
+"baslik": "Discord kanalına mesaj yollar (webhook)",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_discord.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Merhaba!"
+}
+],
+"gerekir": "internet, DISCORD_WEBHOOK",
+"durum": "kismen",
+"paket": "httpx",
+"onay": "dışarıya ileti gönderir",
+"ayar": [
+"DISCORD_WEBHOOK"
+]
+},
+{
+"ad": "web_eposta",
+"baslik": "Ekli e-posta gönderir (onay sorar)",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_eposta.py",
+"parametre": [
+{
+"ad": "kime",
+"varsayilan": "ornek@example.com"
+},
+{
+"ad": "konu",
+"varsayilan": "Konu"
+},
+{
+"ad": "govde",
+"varsayilan": "Merhaba"
+},
+{
+"ad": "ek_dosya",
+"varsayilan": ""
+}
+],
+"gerekir": "internet, SMTP_KULLANICI, SMTP_PAROLA",
+"durum": "kismen",
+"paket": "",
+"onay": "dışarıya ileti gönderir",
+"ayar": [
+"SMTP_KULLANICI",
+"SMTP_PAROLA"
+]
+},
+{
+"ad": "web_api",
+"baslik": "Küçük bir not API'si (FastAPI)",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_api.py",
+"parametre": [
+{
+"ad": "kip_test_calistir",
+"varsayilan": "test"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "fastapi uvicorn httpx",
+"onay": "bu bilgisayarda sunucu açar"
+},
+{
+"ad": "web_qr_uret",
+"baslik": "QR kod üretir (bağlantı, Wi-Fi)",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_qr_uret.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "https://example.com"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "segno"
+},
+{
+"ad": "web_qr_oku",
+"baslik": "Resimdeki QR ve barkodları okur",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_qr_oku.py",
+"parametre": [
+{
+"ad": "resimler",
+"varsayilan": "ornek/qr.png,ornek/barkod.png"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "zxing-cpp opencv-python"
+},
+{
+"ad": "web_site_haritasi",
+"baslik": "Sitenin sayfalarını gezip sitemap.xml çıkarır",
+"kategori": "Web ve internet",
+"dosya": "kodlar/19-web/web_site_haritasi.py",
+"parametre": [
+{
+"ad": "kok",
+"varsayilan": "https://example.com/"
+},
+{
+"ad": "sinir",
+"varsayilan": "50"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": "httpx beautifulsoup4"
+},
+{
+"ad": "dosya_toplu_ad",
+"baslik": "Dosyaları sıralı adlandırır (önce gösterir)",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_toplu_ad.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/fotolar/*.jpg"
+},
+{
+"ad": "on_ad",
+"varsayilan": "tatil"
+},
+{
+"ad": "uygula_veya_goster",
+"varsayilan": "goster"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "dosyaların adını değiştirebilir"
+},
+{
+"ad": "dosya_duzenle",
+"baslik": "Dosyaları türüne göre klasörlere kopyalar",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_duzenle.py",
+"parametre": [
+{
+"ad": "kaynak",
+"varsayilan": "ornek"
+},
+{
+"ad": "hedef",
+"varsayilan": "cikti/duzenli"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "başka klasöre yazar"
+},
+{
+"ad": "dosya_kopya_bul",
+"baslik": "İçeriği aynı dosyaları bulur",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_kopya_bul.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "dosya_buyukler",
+"baslik": "En çok yer kaplayan dosyaları listeler",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_buyukler.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "."
+},
+{
+"ad": "adet",
+"varsayilan": "10"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "dosya_yedekle",
+"baslik": "Klasörü tarihli zip'e yedekler, eskileri sayıyla sınırlar",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_yedekle.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek/fotolar"
+},
+{
+"ad": "hedef",
+"varsayilan": "cikti/yedek"
+},
+{
+"ad": "tut",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "eski yedekleri siler"
+},
+{
+"ad": "dosya_esitle",
+"baslik": "Yeni ve değişen dosyaları hedefe kopyalar (silmez)",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_esitle.py",
+"parametre": [
+{
+"ad": "kaynak",
+"varsayilan": "ornek"
+},
+{
+"ad": "hedef",
+"varsayilan": "cikti/esit"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "başka klasöre yazar"
+},
+{
+"ad": "dosya_izle",
+"baslik": "Klasördeki değişiklikleri anında bildirir",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_izle.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "cikti"
+},
+{
+"ad": "sure",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "watchdog"
+},
+{
+"ad": "dosya_zip",
+"baslik": "Zip yapar ve güvenle açar",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_zip.py",
+"parametre": [
+{
+"ad": "kaynak",
+"varsayilan": "ornek/fotolar"
+},
+{
+"ad": "hedef",
+"varsayilan": "cikti/acilan"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "sistem_izle",
+"baslik": "İşlemci, bellek ve disk durumunu izler",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/sistem_izle.py",
+"parametre": [
+{
+"ad": "saniye",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psutil"
+},
+{
+"ad": "sistem_zamanla",
+"baslik": "Bir betiği her gün belli saatte çalıştırır",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/sistem_zamanla.py",
+"parametre": [
+{
+"ad": "saat",
+"varsayilan": "08:00"
+},
+{
+"ad": "komut",
+"varsayilan": "kodlar/19-web/web_rss_haber.py"
+},
+{
+"ad": "deneme",
+"varsayilan": "deneme"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "schedule",
+"onay": "verilen komutu çalıştırır"
+},
+{
+"ad": "dosya_bos_klasor",
+"baslik": "Boş klasörleri listeler, istenirse siler",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_bos_klasor.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "cikti"
+},
+{
+"ad": "sil",
+"varsayilan": "goster"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "klasör silebilir"
+},
+{
+"ad": "dosya_log_incele",
+"baslik": "Log dosyasındaki hataları özetler",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_log_incele.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/uygulama.log"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "dosya_metin_cevir",
+"baslik": "Eski Türkçe kodlamalı dosyaları UTF-8 yapar",
+"kategori": "Dosya ve sistem",
+"dosya": "kodlar/20-dosya/dosya_metin_cevir.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/*.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "guv_parola",
+"baslik": "Güçlü parola ve akılda kalır parola cümlesi üretir",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_parola.py",
+"parametre": [
+{
+"ad": "uzunluk",
+"varsayilan": "18"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "guv_sifrele",
+"baslik": "Dosyayı parolayla şifreler ve çözer",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_sifrele.py",
+"parametre": [
+{
+"ad": "islem",
+"varsayilan": "sifrele"
+},
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "cryptography",
+"ayar": [
+"DOSYA_PAROLA"
+]
+},
+{
+"ad": "guv_butunluk",
+"baslik": "Dosyaların değişip değişmediğini denetler",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_butunluk.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek"
+},
+{
+"ad": "kayit",
+"varsayilan": "cikti/ozetler.json"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "guv_iki_adim",
+"baslik": "İki adımlı doğrulama kodu üretir (TOTP)",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_iki_adim.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pyotp"
+},
+{
+"ad": "guv_anahtar_ara",
+"baslik": "Kodda unutulmuş parola ve anahtarları bulur",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_anahtar_ara.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "guv_ssl",
+"baslik": "Site sertifikasının bitiş tarihini söyler",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_ssl.py",
+"parametre": [
+{
+"ad": "alan_adi",
+"varsayilan": "example.com"
+}
+],
+"gerekir": "internet",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "guv_maskele",
+"baslik": "Metindeki TC no, kart, telefon ve e-postayı maskeler",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_maskele.py",
+"parametre": [
+{
+"ad": "girdi",
+"varsayilan": "TC 10000000146, kart 4111 1111 1111 1111, tel 0555 111 22 33, ornek@example.com"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "guv_imza",
+"baslik": "Dosyayı dijital imzalar ve doğrular",
+"kategori": "Güvenlik",
+"dosya": "kodlar/21-guvenlik/guv_imza.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "cryptography"
+},
+{
+"ad": "mat_denklem",
+"baslik": "Denklem çözer",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_denklem.py",
+"parametre": [
+{
+"ad": "denklem",
+"varsayilan": "x**2 - 5*x + 6 = 0"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "sympy"
+},
+{
+"ad": "mat_turev_integral",
+"baslik": "Türev, integral ve limit alır",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_turev_integral.py",
+"parametre": [
+{
+"ad": "ifade",
+"varsayilan": "x**2*sin(x)"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "sympy"
+},
+{
+"ad": "mat_matris",
+"baslik": "Determinant, ters ve özdeğer",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_matris.py",
+"parametre": [
+{
+"ad": "matris",
+"varsayilan": "4,1;2,3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "mat_istatistik",
+"baslik": "İki grubun farkı anlamlı mı test eder",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_istatistik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "grup",
+"varsayilan": "sehir"
+},
+{
+"ad": "deger",
+"varsayilan": "tutar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas scipy"
+},
+{
+"ad": "mat_egri_uydur",
+"baslik": "Ölçümlere eğri uydurur",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_egri_uydur.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy numpy matplotlib"
+},
+{
+"ad": "mat_adim_adim",
+"baslik": "Bölmeyi adım adım gösterir",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_adim_adim.py",
+"parametre": [
+{
+"ad": "bolunen",
+"varsayilan": "9875"
+},
+{
+"ad": "bolen",
+"varsayilan": "7"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "mat_birim",
+"baslik": "Birim çevirir",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_birim.py",
+"parametre": [
+{
+"ad": "deger",
+"varsayilan": "5"
+},
+{
+"ad": "kaynak_birim",
+"varsayilan": "mile"
+},
+{
+"ad": "hedef_birim",
+"varsayilan": "km"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pint"
+},
+{
+"ad": "mat_taban",
+"baslik": "Sayı tabanlarını çevirir",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_taban.py",
+"parametre": [
+{
+"ad": "sayi",
+"varsayilan": "255"
+},
+{
+"ad": "kaynak_taban",
+"varsayilan": "10"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "mat_program_optimize",
+"baslik": "Kârı en yükseğe çıkaran üretim planı",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_program_optimize.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy"
+},
+{
+"ad": "mat_kimya",
+"baslik": "Kimyasal denklemi denkleştirir",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_kimya.py",
+"parametre": [
+{
+"ad": "denklem",
+"varsayilan": "C3H8 + O2 -> CO2 + H2O"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "sympy"
+},
+{
+"ad": "mat_dna",
+"baslik": "İki DNA dizisini hizalar",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_dna.py",
+"parametre": [
+{
+"ad": "dizi1",
+"varsayilan": "ACGTTGCA"
+},
+{
+"ad": "dizi2",
+"varsayilan": "ACTTGA"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "mat_ekg",
+"baslik": "EKG sinyalinden nabız bulur",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_ekg.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy numpy"
+},
+{
+"ad": "mat_titresim",
+"baslik": "Titreşimden arıza frekansı arar",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_titresim.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy scipy"
+},
+{
+"ad": "mat_kalman",
+"baslik": "Gürültülü ölçümü Kalman filtresiyle düzeltir",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_kalman.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "mat_gezegen",
+"baslik": "Gezegenlerin bugünkü yaklaşık yerini çizer",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_gezegen.py",
+"parametre": [
+{
+"ad": "tarih",
+"varsayilan": "",
+"hesap": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib numpy",
+"es": "güneş sistemi"
+},
+{
+"ad": "mat_periyodik",
+"baslik": "Element bilgisi sorgular",
+"kategori": "Matematik ve bilim",
+"dosya": "kodlar/22-matematik/mat_periyodik.py",
+"parametre": [
+{
+"ad": "formul",
+"varsayilan": "H2O"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "sim_monte_carlo",
+"baslik": "Projenin bitiş süresini Monte Carlo ile tahmin eder",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_monte_carlo.py",
+"parametre": [
+{
+"ad": "adimlar_enaz_olasi_encok",
+"varsayilan": "3-5-10,2-4-6,5-8-20"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "sim_ya_olursa",
+"baslik": "\"Fiyatı artırırsam?\" sorusunu senaryolarla hesaplar",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_ya_olursa.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy pandas"
+},
+{
+"ad": "sim_sarkac",
+"baslik": "Çift sarkaç kaosunun videosu",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_sarkac.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy scipy matplotlib"
+},
+{
+"ad": "sim_salgin",
+"baslik": "SIR salgın modeli",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_salgin.py",
+"parametre": [
+{
+"ad": "r0",
+"varsayilan": "2.5"
+},
+{
+"ad": "bulasici_gun",
+"varsayilan": "7"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy numpy matplotlib"
+},
+{
+"ad": "sim_egik_atis",
+"baslik": "Hava dirençli eğik atış",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_egik_atis.py",
+"parametre": [
+{
+"ad": "hiz",
+"varsayilan": "40"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_dalga",
+"baslik": "İki dalganın girişim deseni",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_dalga.py",
+"parametre": [
+{
+"ad": "kaynak_araligi",
+"varsayilan": "2"
+},
+{
+"ad": "dalga_boyu",
+"varsayilan": "0.8"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_isi",
+"baslik": "Isının metal levhada yayılması",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_isi.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_av_avci",
+"baslik": "Tavşan ve tilki sayısının dengesi",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_av_avci.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "scipy numpy matplotlib"
+},
+{
+"ad": "sim_trafik",
+"baslik": "Sebepsiz trafik sıkışmasının oluşması",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_trafik.py",
+"parametre": [
+{
+"ad": "arac_sayisi",
+"varsayilan": "50"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_kuyruk",
+"baslik": "Banka gişesinde bekleme süresi",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_kuyruk.py",
+"parametre": [
+{
+"ad": "gise",
+"varsayilan": "3"
+},
+{
+"ad": "gelis_araligi",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "simpy"
+},
+{
+"ad": "sim_pid",
+"baslik": "PID ile sıcaklık denetimi",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_pid.py",
+"parametre": [
+{
+"ad": "hedef",
+"varsayilan": "22"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "matplotlib"
+},
+{
+"ad": "sim_robot_kol",
+"baslik": "İki eklemli robot kolun açılarını bulur",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_robot_kol.py",
+"parametre": [
+{
+"ad": "hedef_x",
+"varsayilan": "1.2"
+},
+{
+"ad": "hedef_y",
+"varsayilan": "0.8"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_devre",
+"baslik": "Dirençli devreyi çözer",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_devre.py",
+"parametre": [
+{
+"ad": "direncler",
+"varsayilan": "1-2:100,2-0:200,2-3:50,3-0:150"
+},
+{
+"ad": "volt",
+"varsayilan": "12"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "sim_rc",
+"baslik": "RC devresinin dolma eğrisi",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_rc.py",
+"parametre": [
+{
+"ad": "direnc_ohm",
+"varsayilan": "10000"
+},
+{
+"ad": "sigac_farad",
+"varsayilan": "0.0001"
+},
+{
+"ad": "volt",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_kopru",
+"baslik": "Kirişin sehimini hesaplar",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_kopru.py",
+"parametre": [
+{
+"ad": "aciklik_m",
+"varsayilan": "6"
+},
+{
+"ad": "yuk_n_m",
+"varsayilan": "5000"
+},
+{
+"ad": "atalet_m4",
+"varsayilan": "8e-6"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_gunes",
+"baslik": "Güneş panelinin yıllık üretimi",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_gunes.py",
+"parametre": [
+{
+"ad": "verim",
+"varsayilan": "39.9"
+},
+{
+"ad": "kw",
+"varsayilan": "5"
+},
+{
+"ad": "aci",
+"varsayilan": "30"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "sim_yasam",
+"baslik": "Yaşam Oyunu hücre simülasyonu (Conway)",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_yasam.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy opencv-python scipy"
+},
+{
+"ad": "sim_orman",
+"baslik": "Orman yangını yayılması",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_orman.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy matplotlib"
+},
+{
+"ad": "sim_yatirim",
+"baslik": "Düzenli birikimin olası sonuçları",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_yatirim.py",
+"parametre": [
+{
+"ad": "ay",
+"varsayilan": "120"
+},
+{
+"ad": "tutar",
+"varsayilan": "1000"
+},
+{
+"ad": "getiri",
+"varsayilan": "0.05"
+},
+{
+"ad": "oynak",
+"varsayilan": "0.15"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy"
+},
+{
+"ad": "sim_web",
+"baslik": "Kaydıraçlı, tarayıcıda çalışan sarkaç simülasyonu üretir",
+"kategori": "Simülasyon",
+"dosya": "kodlar/23-simulasyon/sim_web.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "egt_test_uret",
+"baslik": "Metinden çoktan seçmeli test hazırlar (HTML)",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_test_uret.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "soru_sayisi",
+"varsayilan": "5"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai",
+"es": "sınav sorusu soru quiz"
+},
+{
+"ad": "egt_bosluk",
+"baslik": "Boşluk doldurma alıştırması üretir",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_bosluk.py",
+"parametre": [
+{
+"ad": "belge",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "egt_tekrar",
+"baslik": "Kartları aralıklı tekrarla ne zaman çalışacağını söyler",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_tekrar.py",
+"parametre": [
+{
+"ad": "kart",
+"varsayilan": "mitoz"
+},
+{
+"ad": "puan",
+"varsayilan": "4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "egt_ortalama",
+"baslik": "Kredili not ortalaması hesaplar",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_ortalama.py",
+"parametre": [
+{
+"ad": "dersler_ad_kredi_not",
+"varsayilan": "Matematik:4:85;Tarih:2:70;Fizik:3:92"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "egt_carpim",
+"baslik": "Yazdırılabilir çarpma alıştırması PDF'i",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_carpim.py",
+"parametre": [
+{
+"ad": "tohum",
+"varsayilan": "1"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "reportlab"
+},
+{
+"ad": "egt_kelime_avi",
+"baslik": "Harf tablosunda kelime avı çalışma kâğıdı",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_kelime_avi.py",
+"parametre": [
+{
+"ad": "kelimeler",
+"varsayilan": "python,veri,model,dosya,ekran,yazılım"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow matplotlib"
+},
+{
+"ad": "egt_osmanlica",
+"baslik": "Osmanlıca harf alıştırma kartları",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_osmanlica.py",
+"parametre": [
+{
+"ad": "kelimeler",
+"varsayilan": "کتاب=kitab;قلم=kalem;دفتر=defter;مکتب=mekteb"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow arabic-reshaper python-bidi matplotlib"
+},
+{
+"ad": "egt_hizli_oku",
+"baslik": "Kelimeleri tek tek göstererek hızlı okutur",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_hizli_oku.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "hiz",
+"varsayilan": "3000"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "egt_klavye",
+"baslik": "Klavye yazma hızını ölçer",
+"kategori": "Eğitim",
+"dosya": "kodlar/24-egitim/egt_klavye.py",
+"parametre": [
+{
+"ad": "cumle",
+"varsayilan": "Pijamalı hasta yağız şoföre çabucak güvendi."
+}
+],
+"gerekir": "klavye girişi",
+"durum": "calisti",
+"paket": "",
+"engel": "Klavyeden karşılıklı giriş ister. Kodunu arac_bilgi ile okuyup kullanıcının terminalde çalıştıracağı bir dosyaya yazabilirsin."
+},
+{
+"ad": "alg_siralama_video",
+"baslik": "Sıralama algoritmasını canlı gösterir",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_siralama_video.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "numpy opencv-python"
+},
+{
+"ad": "alg_a_yildiz",
+"baslik": "A* ile engelli haritada en kısa yol",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_a_yildiz.py",
+"parametre": [
+{
+"ad": "harita",
+"varsayilan": "S..#....|.#.#.##.|.#...#..|.####.#.|......#G"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_hanoi",
+"baslik": "Hanoi kulelerinin hamlelerini yazar",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_hanoi.py",
+"parametre": [
+{
+"ad": "disk",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_sirt_cantasi",
+"baslik": "Ağırlık sınırında en değerli eşyaları seçer",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_sirt_cantasi.py",
+"parametre": [
+{
+"ad": "esyalar_ad_agirlik_deger",
+"varsayilan": "laptop:3:2000,kamera:1:1500,kitap:2:300,çadır:4:1600"
+},
+{
+"ad": "kapasite",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_huffman",
+"baslik": "Metni Huffman koduyla sıkıştırır",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_huffman.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_asal",
+"baslik": "Asal sayı eleği ve çarpanlara ayırma",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_asal.py",
+"parametre": [
+{
+"ad": "sayi",
+"varsayilan": "100"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_otomatik_tamamla",
+"baslik": "Harf ağacıyla (trie) otomatik tamamlama",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_otomatik_tamamla.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/metin.txt"
+},
+{
+"ad": "baslangic",
+"varsayilan": "ba"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_blok_zinciri",
+"baslik": "Mini blok zinciri, değişikliği yakalar",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_blok_zinciri.py",
+"parametre": [
+{
+"ad": "islemler",
+"varsayilan": "Ali->Ece 10,Ece->Can 5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "alg_mini_arama",
+"baslik": "Klasördeki metinlerde mini arama motoru",
+"kategori": "Algoritma",
+"dosya": "kodlar/25-algoritma/alg_mini_arama.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/*.txt"
+},
+{
+"ad": "soru",
+"varsayilan": "yapay zekâ"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "rank-bm25"
+},
+{
+"ad": "har_harita",
+"baslik": "İşaretli, etkileşimli harita",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/har_harita.py",
+"parametre": [
+{
+"ad": "noktalar_ad_enlem_boylam",
+"varsayilan": "Anıtkabir:39.925:32.837;Ayasofya:41.008:28.980"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "folium"
+},
+{
+"ad": "har_koordinat",
+"baslik": "Adresi koordinata çevirir",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/har_koordinat.py",
+"parametre": [
+{
+"ad": "adres",
+"varsayilan": "Kızılay, Ankara"
+}
+],
+"gerekir": "internet",
+"durum": "kismen",
+"paket": "geopy"
+},
+{
+"ad": "har_uzaklik",
+"baslik": "İki nokta arası kuş uçuşu uzaklık ve yön",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/har_uzaklik.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "geopy"
+},
+{
+"ad": "har_gpx",
+"baslik": "Yürüyüş kaydını haritaya çizer, mesafe hesaplar",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/har_gpx.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/rota.gpx"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "gpxpy folium"
+},
+{
+"ad": "har_rota",
+"baslik": "Birden çok durağı en kısa sırayla dizer",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/har_rota.py",
+"parametre": [
+{
+"ad": "duraklar_ad_enlem_boylam",
+"varsayilan": "Depo:39.93:32.85;A:39.97:32.80;B:39.88:32.90;C:39.95:32.95;D:39.90:32.78"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ortools geopy"
+},
+{
+"ad": "tar_tatil",
+"baslik": "Resmî tatilleri ve iş günü sayısını hesaplar",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/tar_tatil.py",
+"parametre": [
+{
+"ad": "baslangic",
+"varsayilan": "2027-01-01"
+},
+{
+"ad": "bitis",
+"varsayilan": "2027-12-31"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "holidays"
+},
+{
+"ad": "tar_hicri",
+"baslik": "Miladi tarihi hicriye çevirir",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/tar_hicri.py",
+"parametre": [
+{
+"ad": "tarih",
+"varsayilan": "",
+"hesap": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "hijridate"
+},
+{
+"ad": "tar_ics",
+"baslik": "Etkinlikleri takvim dosyasına (ICS) çevirir",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/tar_ics.py",
+"parametre": [
+{
+"ad": "etkinlikler",
+"varsayilan": "Toplantı=2027-01-05 10:00=60;Diş hekimi=2027-01-08 14:30=30"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ics"
+},
+{
+"ad": "tar_fark",
+"baslik": "Yaş ve iki tarih arası farkı hesaplar",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/tar_fark.py",
+"parametre": [
+{
+"ad": "tarih1",
+"varsayilan": "1990-05-15"
+},
+{
+"ad": "tarih2",
+"varsayilan": "",
+"hesap": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-dateutil"
+},
+{
+"ad": "para_kredi",
+"baslik": "Kredi taksiti ve ödeme planı",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/para_kredi.py",
+"parametre": [
+{
+"ad": "tutar",
+"varsayilan": "100000"
+},
+{
+"ad": "aylik_faiz_yuzde",
+"varsayilan": "3.5"
+},
+{
+"ad": "ay",
+"varsayilan": "12"
+},
+{
+"ad": "vergi_yuzde",
+"varsayilan": "0"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "para_butce",
+"baslik": "Banka ekstresini harcama türlerine ayırır",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/para_butce.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/ekstre.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "para_iban",
+"baslik": "IBAN'ı doğrular",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/para_iban.py",
+"parametre": [
+{
+"ad": "iban",
+"varsayilan": "TR33 0006 1005 1978 6457 8413 26"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "para_kdv",
+"baslik": "KDV dahil ve hariç tutar hesaplar",
+"kategori": "Harita, tarih ve para",
+"dosya": "kodlar/26-harita-tarih/para_kdv.py",
+"parametre": [
+{
+"ad": "tutar",
+"varsayilan": "1000"
+},
+{
+"ad": "oran",
+"varsayilan": "20"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ofis_stok",
+"baslik": "Azalan stokları uyarır, sipariş önerir",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_stok.py",
+"parametre": [
+{
+"ad": "urunler_ad_adet_esik_gunluk",
+"varsayilan": "Defter:12:30:5,Kalem:200:50:10,Silgi:8:20:2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ofis_kar_zarar",
+"baslik": "Aylık gelir-gider tablosu",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_kar_zarar.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "oran",
+"varsayilan": "0.6"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas openpyxl"
+},
+{
+"ad": "ofis_vardiya",
+"baslik": "Adil haftalık vardiya listesi hazırlar",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_vardiya.py",
+"parametre": [
+{
+"ad": "kisiler",
+"varsayilan": "Ali,Ece,Can,Naz,Efe"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ortools pandas"
+},
+{
+"ad": "ofis_ders_programi",
+"baslik": "Çakışmasız ders programı hazırlar",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_ders_programi.py",
+"parametre": [
+{
+"ad": "dersler_ad_ogretmen_saat",
+"varsayilan": "Matematik:Ayşe:4,Fizik:Ayşe:2,Tarih:Can:2,Türkçe:Naz:4,İngilizce:Ece:3"
+},
+{
+"ad": "siniflar",
+"varsayilan": "9A,9B"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ortools pandas"
+},
+{
+"ad": "ofis_izin",
+"baslik": "Kalan izin günlerini hesaplar",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_izin.py",
+"parametre": [
+{
+"ad": "yillik_hak",
+"varsayilan": "14"
+},
+{
+"ad": "izinler",
+"varsayilan": "2026-06-01/2026-06-05,2026-08-03/2026-08-07"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "holidays"
+},
+{
+"ad": "ofis_anket",
+"baslik": "Anket cevaplarını sayar ve çizer",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_anket.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas matplotlib"
+},
+{
+"ad": "ofis_ab_test",
+"baslik": "A/B testinin sonucunu hesaplar",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_ab_test.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "statsmodels"
+},
+{
+"ad": "ofis_musteri_puan",
+"baslik": "Müşterileri değerine göre sınıflar (RFM)",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_musteri_puan.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas numpy"
+},
+{
+"ad": "ofis_desi",
+"baslik": "Kargo desisini hesaplar",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_desi.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ofis_teklif",
+"baslik": "Teklifleri ağırlıklı puanla karşılaştırır",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_teklif.py",
+"parametre": [
+{
+"ad": "teklifler_ad_fiyat_gun_yil",
+"varsayilan": "A Firması:10000:7:4,B Firması:12000:3:5,C Firması:9000:14:3"
+},
+{
+"ad": "agirliklar",
+"varsayilan": "0.5,0.2,0.3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pandas"
+},
+{
+"ad": "ofis_efatura",
+"baslik": "e-Fatura XML'ini okuyup tabloya döker",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_efatura.py",
+"parametre": [
+{
+"ad": "desen",
+"varsayilan": "ornek/*.xml"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "lxml pandas openpyxl"
+},
+{
+"ad": "ofis_etiket",
+"baslik": "A4'e barkodlu ürün etiketleri dizer",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_etiket.py",
+"parametre": [
+{
+"ad": "urunler_ad_barkod_fiyat",
+"varsayilan": "Defter:869000000001:45,50;Kalem:869000000002:12,00"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "python-barcode pillow matplotlib"
+},
+{
+"ad": "ofis_cv_eslestir",
+"baslik": "Özgeçmişteki becerileri ilanla karşılaştırır (yalnız beceriye bakar)",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_cv_eslestir.py",
+"parametre": [
+{
+"ad": "cv",
+"varsayilan": "Python, SQL ve Excel bilgisi. Docker ile proje."
+},
+{
+"ad": "ilan",
+"varsayilan": "Python, SQL, Docker ve Kubernetes bilen"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "ofis_toplu_eposta_taslak",
+"baslik": "Kişiye özel e-posta taslakları hazırlar (göndermez)",
+"kategori": "İş ve ofis",
+"dosya": "kodlar/27-ofis/ofis_toplu_eposta_taslak.py",
+"parametre": [
+{
+"ad": "kisiler",
+"varsayilan": ""
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "jinja2"
+},
+{
+"ad": "gun_pomodoro",
+"baslik": "Çalışma ve mola sayacı",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_pomodoro.py",
+"parametre": [
+{
+"ad": "calisma_dk",
+"varsayilan": "0.01"
+},
+{
+"ad": "mola_dk",
+"varsayilan": "0.005"
+},
+{
+"ad": "tur",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_aliskanlik",
+"baslik": "Alışkanlıkları işaretler, seriyi sayar",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_aliskanlik.py",
+"parametre": [
+{
+"ad": "aliskanlik",
+"varsayilan": "kitap okuma"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_hatirlat",
+"baslik": "Belirli saatlerde hatırlatır (ilaç, su)",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_hatirlat.py",
+"parametre": [
+{
+"ad": "hatirlatmalar",
+"varsayilan": "09:00=Su iç;21:00=Kitap oku"
+},
+{
+"ad": "kip_deneme",
+"varsayilan": "deneme"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "schedule"
+},
+{
+"ad": "gun_alisveris",
+"baslik": "Yemeklerden birleşik alışveriş listesi",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_alisveris.py",
+"parametre": [
+{
+"ad": "yemekler",
+"varsayilan": "menemen,makarna"
+},
+{
+"ad": "kisi",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_yemek_oner",
+"baslik": "Eldeki malzemeyle yapılabilecek yemekler",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_yemek_oner.py",
+"parametre": [
+{
+"ad": "malzemeler",
+"varsayilan": "yumurta,domates,biber,makarna"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_namaz",
+"baslik": "Namaz vakitlerini hesaplar (yaklaşık)",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_namaz.py",
+"parametre": [
+{
+"ad": "enlem",
+"varsayilan": "39.93"
+},
+{
+"ad": "boylam",
+"varsayilan": "32.86"
+},
+{
+"ad": "saat_dilimi",
+"varsayilan": "3"
+},
+{
+"ad": "tarih",
+"varsayilan": "",
+"hesap": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_kible",
+"baslik": "Kıble yönünü hesaplar",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_kible.py",
+"parametre": [
+{
+"ad": "enlem",
+"varsayilan": "39.93"
+},
+{
+"ad": "boylam",
+"varsayilan": "32.86"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_yakit",
+"baslik": "Yolculuğun yakıt masrafı",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_yakit.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "gun_gunluk",
+"baslik": "Parolalı günlük tutar",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_gunluk.py",
+"parametre": [
+{
+"ad": "yazi",
+"varsayilan": "Bugün güzel bir gündü."
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "cryptography",
+"ayar": [
+"GUNLUK_PAROLA"
+]
+},
+{
+"ad": "gun_not_penceresi",
+"baslik": "Masaüstünde yapışkan not",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_not_penceresi.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "calisti",
+"paket": "",
+"pencere": ""
+},
+{
+"ad": "gun_foto_grupla",
+"baslik": "Fotoğrafları çekildiği aya göre klasörler (kopyalar)",
+"kategori": "Günlük hayat",
+"dosya": "kodlar/28-gunluk/gun_foto_grupla.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "ornek"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "pillow"
+},
+{
+"ad": "don_arduino_oku",
+"baslik": "Arduino'dan veri okuyup CSV'ye yazar",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_arduino_oku.py",
+"parametre": [
+{
+"ad": "port",
+"varsayilan": "COM3"
+},
+{
+"ad": "sure",
+"varsayilan": "30"
+}
+],
+"gerekir": "Arduino",
+"durum": "kismen",
+"paket": "pyserial",
+"onay": "bağlı cihazı çalıştırır"
+},
+{
+"ad": "don_sensor_grafik",
+"baslik": "Sensör verisini canlı çizer",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_sensor_grafik.py",
+"parametre": [
+{
+"ad": "port",
+"varsayilan": "COM3"
+}
+],
+"gerekir": "Arduino, ekran",
+"durum": "kismen",
+"paket": "pyserial matplotlib",
+"onay": "bağlı cihazı çalıştırır"
+},
+{
+"ad": "don_pi_led",
+"baslik": "Raspberry Pi'de LED yakıp söndürür",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_pi_led.py",
+"parametre": [
+{
+"ad": "pin",
+"varsayilan": "17"
+},
+{
+"ad": "tekrar",
+"varsayilan": "10"
+}
+],
+"gerekir": "Raspberry Pi",
+"durum": "kismen",
+"paket": "gpiozero",
+"engel": "Yalnızca Raspberry Pi üzerinde çalışır."
+},
+{
+"ad": "don_pi_sicaklik",
+"baslik": "Raspberry Pi ile sıcaklığa göre fan çalıştırır",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_pi_sicaklik.py",
+"parametre": [
+{
+"ad": "fan_pin",
+"varsayilan": "18"
+}
+],
+"gerekir": "Raspberry Pi",
+"durum": "kismen",
+"paket": "gpiozero",
+"engel": "Yalnızca Raspberry Pi üzerinde çalışır."
+},
+{
+"ad": "don_bluetooth",
+"baslik": "Yakındaki Bluetooth cihazlarını tarar",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_bluetooth.py",
+"parametre": [],
+"gerekir": "Bluetooth",
+"durum": "kismen",
+"paket": "bleak",
+"onay": "bağlı cihazı çalıştırır"
+},
+{
+"ad": "don_mqtt",
+"baslik": "Akıllı ev cihazlarıyla MQTT mesajlaşır",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_mqtt.py",
+"parametre": [
+{
+"ad": "sunucu",
+"varsayilan": "localhost"
+},
+{
+"ad": "konu",
+"varsayilan": "ev/salon/isik"
+},
+{
+"ad": "mesaj",
+"varsayilan": ""
+}
+],
+"gerekir": "MQTT sunucusu",
+"durum": "calisti",
+"paket": "paho-mqtt",
+"onay": "dışarıya ileti gönderir"
+},
+{
+"ad": "don_ip_kamera",
+"baslik": "Kendi IP kameranı izler ve kare kaydeder",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_ip_kamera.py",
+"parametre": [],
+"gerekir": "IP kamera, KAMERA_ADRES",
+"durum": "kismen",
+"paket": "opencv-python",
+"onay": "kamerayı açar",
+"ayar": [
+"KAMERA_ADRES"
+]
+},
+{
+"ad": "don_fis_yazici",
+"baslik": "Termal yazıcıdan fiş basar",
+"kategori": "Donanım",
+"dosya": "kodlar/29-donanim/don_fis_yazici.py",
+"parametre": [
+{
+"ad": "usb_satici",
+"varsayilan": "0x04b8"
+},
+{
+"ad": "usb_urun",
+"varsayilan": "0x0202"
+}
+],
+"gerekir": "USB fiş yazıcısı",
+"durum": "kismen",
+"paket": "python-escpos",
+"onay": "bağlı cihazı çalıştırır"
+},
+{
+"ad": "kod_bicimle",
+"baslik": "Kodu biçimler ve düzeltilebilir hataları giderir",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_bicimle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "ruff"
+},
+{
+"ad": "kod_olu_bul",
+"baslik": "Kullanılmayan kodu bulur",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_olu_bul.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+},
+{
+"ad": "en_az_guven",
+"varsayilan": "60"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "vulture"
+},
+{
+"ad": "kod_hiz",
+"baslik": "Kodun yavaş yerlerini bulur",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_hiz.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "verilen komutu çalıştırır"
+},
+{
+"ad": "kod_hiz_karsilastir",
+"baslik": "İki kod parçasının hızını karşılaştırır",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_hiz_karsilastir.py",
+"parametre": [
+{
+"ad": "kod1",
+"varsayilan": "''.join(str(i) for i in range(500))"
+},
+{
+"ad": "kod2",
+"varsayilan": "''.join(map(str, range(500)))"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "",
+"onay": "verilen komutu çalıştırır"
+},
+{
+"ad": "kod_test_uret",
+"baslik": "Fonksiyonlara başlangıç testi yazar",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_test_uret.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "kod_guvenlik",
+"baslik": "Güvenlik açıklarını tarar",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_guvenlik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bandit"
+},
+{
+"ad": "kod_karmasiklik",
+"baslik": "Karmaşık fonksiyonları listeler",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_karmasiklik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "radon"
+},
+{
+"ad": "kod_akis_ciz",
+"baslik": "Python fonksiyonunun akış diyagramını çizer",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_akis_ciz.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+},
+{
+"ad": "fonksiyon",
+"varsayilan": "ortalama"
+}
+],
+"gerekir": "Graphviz",
+"durum": "calisti",
+"paket": "graphviz"
+},
+{
+"ad": "kod_bagimlilik",
+"baslik": "Projede kullanılan paketleri bulup requirements yazar",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_bagimlilik.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "kodlar"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "kod_exe",
+"baslik": "Python programını tek EXE dosyası yapar",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_exe.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kod.py"
+}
+],
+"gerekir": "PyInstaller",
+"durum": "calisti",
+"paket": "pyinstaller",
+"onay": "verilen komutu çalıştırır"
+},
+{
+"ad": "kod_arayuz",
+"baslik": "Bir fonksiyonu web arayüzüne dönüştürür",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_arayuz.py",
+"parametre": [],
+"gerekir": "tarayıcı",
+"durum": "calisti",
+"paket": "gradio",
+"onay": "bu bilgisayarda sunucu açar"
+},
+{
+"ad": "kod_surukle_birak",
+"baslik": "Dosya sürükle-bırak penceresi",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_surukle_birak.py",
+"parametre": [],
+"gerekir": "ekran",
+"durum": "kismen",
+"paket": "tkinterdnd2",
+"pencere": ""
+},
+{
+"ad": "kod_git_ozet",
+"baslik": "Git geçmişinden sürüm notu çıkarır",
+"kategori": "Kod araçları",
+"dosya": "kodlar/30-kod/kod_git_ozet.py",
+"parametre": [
+{
+"ad": "klasor",
+"varsayilan": "."
+},
+{
+"ad": "adet",
+"varsayilan": "30"
+}
+],
+"gerekir": "Git",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "sec_nesne",
+"baslik": "Tıklanan noktadaki nesneyi seçer, arka plansız PNG yapar (Segment Anything)",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_nesne.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+},
+{
+"ad": "boy",
+"varsayilan": "oto"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy",
+"es": "segment anything sam dekupe maske"
+},
+{
+"ad": "sec_hepsi",
+"baslik": "Resimdeki her şeyi ayrı parçalara böler ve renklendirir",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_hepsi.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/nesne.png"
+},
+{
+"ad": "izgara",
+"varsayilan": "16"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_sil",
+"baslik": "Seçilen nesneyi siler, yerini çevreye benzeterek doldurur",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_sil.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/nesne.png"
+},
+{
+"ad": "secim",
+"varsayilan": "36,56"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_arka_degistir",
+"baslik": "Seçilen nesnenin arkasına başka resim veya renk koyar",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_arka_degistir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "210,350;220,90;130,300"
+},
+{
+"ad": "arka",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_arka_bulanik",
+"baslik": "Portre modu: seçilen net, arkası bulanık",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_arka_bulanik.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "210,350;220,90;130,300"
+},
+{
+"ad": "guc",
+"varsayilan": "9"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_renk",
+"baslik": "Yalnızca seçilen nesnenin rengini değiştirir",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_renk.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "150,150"
+},
+{
+"ad": "renk",
+"varsayilan": "#1f5fd0"
+},
+{
+"ad": "boy",
+"varsayilan": "oto"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_tasi",
+"baslik": "Nesneyi başka yere taşır, büyütür veya küçültür",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_tasi.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/nesne.png"
+},
+{
+"ad": "secim",
+"varsayilan": "36,56"
+},
+{
+"ad": "dx",
+"varsayilan": "150"
+},
+{
+"ad": "dy",
+"varsayilan": "60"
+},
+{
+"ad": "olcek",
+"varsayilan": "1.5"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_tek_renkli",
+"baslik": "Seçilen renkli kalır, gerisi siyah beyaz olur",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_tek_renkli.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_isik",
+"baslik": "Yalnızca seçilenin parlaklık ve kontrastını ayarlar",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_isik.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "210,350;130,300"
+},
+{
+"ad": "parlak",
+"varsayilan": "25"
+},
+{
+"ad": "kontrast",
+"varsayilan": "1.15"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_cikartma",
+"baslik": "Nesneden beyaz kenarlı çıkartma (sticker) yapar",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_cikartma.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+},
+{
+"ad": "kalin",
+"varsayilan": "10"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_yapistir",
+"baslik": "Nesneyi başka fotoğrafa gölgesiyle yapıştırır",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_yapistir.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+},
+{
+"ad": "hedef_resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "x",
+"varsayilan": "20"
+},
+{
+"ad": "y",
+"varsayilan": "330"
+},
+{
+"ad": "olcek",
+"varsayilan": "0.5"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "sec_psd",
+"baslik": "Seçilen nesneyi ve arka planı Photoshop katmanlarına ayırır (PSD)",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_psd.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy psd-tools pillow",
+"es": "photoshop katman"
+},
+{
+"ad": "sec_video",
+"baslik": "Videoda seçilen nesneyi kare kare takip edip arkasını siyah beyaz yapar",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/sec_video.py",
+"parametre": [
+{
+"ad": "video",
+"varsayilan": "ornek/video2.mp4"
+},
+{
+"ad": "secim",
+"varsayilan": "308,180"
+},
+{
+"ad": "sinir",
+"varsayilan": "25"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy"
+},
+{
+"ad": "foto_studyo",
+"baslik": "Tıklayarak seçip düzenleyen küçük Photoshop penceresi",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/foto_studyo.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+}
+],
+"gerekir": "MobileSAM, ekran",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy pillow psd-tools",
+"pencere": "Aynı işi pencere açmadan sec_nesne, sec_sil, sec_tasi, sec_renk, sec_psd ve psd_katman araçları yapar."
+},
+{
+"ad": "psd_liste",
+"baslik": "PSD katmanlarını yeri, saydamlığı ve görünürlüğüyle listeler",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/psd_liste.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/katmanli.psd"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psd-tools"
+},
+{
+"ad": "psd_katman",
+"baslik": "PSD katmanına müdahale eder: gizle, taşı, sil, saydamlık, sıra, ad",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/psd_katman.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/katmanli.psd"
+},
+{
+"ad": "ek",
+"varsayilan": "",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psd-tools pillow",
+"es": "photoshop katman"
+},
+{
+"ad": "psd_efekt",
+"baslik": "Tek bir katmana renk, bulanıklık veya gölge efekti uygular",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/psd_efekt.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/katmanli.psd"
+},
+{
+"ad": "katman_adi",
+"varsayilan": "Logo"
+},
+{
+"ad": "efekt",
+"varsayilan": "golge"
+},
+{
+"ad": "guc",
+"varsayilan": "1.4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psd-tools pillow"
+},
+{
+"ad": "psd_ekle",
+"baslik": "PSD'ye resim veya yazı katmanı ekler",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/psd_ekle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/katmanli.psd"
+},
+{
+"ad": "resim_veya_yazi",
+"varsayilan": "İndirim %50"
+},
+{
+"ad": "x",
+"varsayilan": "40"
+},
+{
+"ad": "y",
+"varsayilan": "300"
+},
+{
+"ad": "renk",
+"varsayilan": "#ffffff"
+},
+{
+"ad": "boy",
+"varsayilan": "56"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psd-tools pillow matplotlib"
+},
+{
+"ad": "psd_disa_aktar",
+"baslik": "Her katmanı ayrı PNG olarak kaydeder",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/psd_disa_aktar.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/katmanli.psd"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psd-tools pillow"
+},
+{
+"ad": "psd_birlestir",
+"baslik": "PNG resimleri katman katman tek PSD yapar",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/psd_birlestir.py",
+"parametre": [
+{
+"ad": "ek",
+"varsayilan": "ornek/",
+"cok": true
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "psd-tools pillow"
+},
+{
+"ad": "katman_studyo",
+"baslik": "Katmanlı düzenleyici: sürükle, sırala, saydamlık, nesne ayır, PSD kaydet",
+"kategori": "Akıllı seçim ve fotoğraf düzenleme",
+"dosya": "kodlar/31-secim-duzenleme/katman_studyo.py",
+"parametre": [
+{
+"ad": "psd",
+"varsayilan": "ornek/katmanli.psd"
+}
+],
+"gerekir": "MobileSAM, ekran",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm opencv-contrib-python numpy pillow psd-tools matplotlib",
+"pencere": "Aynı işi pencere açmadan sec_nesne, sec_sil, sec_tasi, sec_renk, sec_psd ve psd_katman araçları yapar."
+},
+{
+"ad": "stl_sekil",
+"baslik": "Ölçü vererek temel şekiller üretir (kutu, küre, silindir, koni, halka)",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_sekil.py",
+"parametre": [
+{
+"ad": "sekil",
+"varsayilan": "halka"
+},
+{
+"ad": "olcu1",
+"varsayilan": "30"
+},
+{
+"ad": "olcu2",
+"varsayilan": "8"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh numpy opencv-contrib-python"
+},
+{
+"ad": "stl_isimlik",
+"baslik": "Kabartma yazılı isimlik",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_isimlik.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "AYŞE"
+},
+{
+"ad": "boy",
+"varsayilan": "20"
+},
+{
+"ad": "kalin",
+"varsayilan": "3"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely matplotlib mapbox-earcut manifold3d numpy opencv-contrib-python"
+},
+{
+"ad": "stl_anahtarlik",
+"baslik": "İsimli, delikli anahtarlık",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_anahtarlik.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Ali"
+},
+{
+"ad": "boy",
+"varsayilan": "16"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely matplotlib mapbox-earcut manifold3d numpy opencv-contrib-python"
+},
+{
+"ad": "stl_kutu",
+"baslik": "Kapaklı saklama kutusu (iç ölçüye göre)",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_kutu.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely mapbox-earcut manifold3d numpy opencv-contrib-python"
+},
+{
+"ad": "stl_disli",
+"baslik": "Evolvent dişli çark",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_disli.py",
+"parametre": [
+{
+"ad": "dis",
+"varsayilan": "20"
+},
+{
+"ad": "modul",
+"varsayilan": "2"
+},
+{
+"ad": "kalin",
+"varsayilan": "8"
+},
+{
+"ad": "mil",
+"varsayilan": "5"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely mapbox-earcut numpy opencv-contrib-python"
+},
+{
+"ad": "stl_litofan",
+"baslik": "Fotoğraftan ışığa tutulunca görünen litofan",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_litofan.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/yuz.jpg"
+},
+{
+"ad": "en_mm",
+"varsayilan": "80"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh pillow numpy opencv-contrib-python",
+"es": "3d baskı yazıcı"
+},
+{
+"ad": "stl_logo",
+"baslik": "Siyah beyaz logodan 3B kabartma",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_logo.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/sekiller.png"
+},
+{
+"ad": "en_mm",
+"varsayilan": "80"
+},
+{
+"ad": "yukseklik_mm",
+"varsayilan": "4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely mapbox-earcut opencv-contrib-python numpy"
+},
+{
+"ad": "stl_nesne_kurabiye",
+"baslik": "Fotoğraftaki nesneden kurabiye kalıbı",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_nesne_kurabiye.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+},
+{
+"ad": "en_mm",
+"varsayilan": "70"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm trimesh shapely mapbox-earcut manifold3d opencv-contrib-python numpy"
+},
+{
+"ad": "stl_arazi",
+"baslik": "Rastgele dağlık arazi maketi",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_arazi.py",
+"parametre": [
+{
+"ad": "tohum",
+"varsayilan": "3"
+},
+{
+"ad": "yukseklik_mm",
+"varsayilan": "35"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh numpy scipy opencv-contrib-python"
+},
+{
+"ad": "stl_stand",
+"baslik": "Ayarlanabilir telefon standı",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_stand.py",
+"parametre": [
+{
+"ad": "aci",
+"varsayilan": "65"
+},
+{
+"ad": "en",
+"varsayilan": "70"
+},
+{
+"ad": "boy",
+"varsayilan": "90"
+},
+{
+"ad": "yuva",
+"varsayilan": "13"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely mapbox-earcut numpy opencv-contrib-python"
+},
+{
+"ad": "stl_delik",
+"baslik": "Bir modelde silindir delik açar",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_delik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+},
+{
+"ad": "cap",
+"varsayilan": "6"
+},
+{
+"ad": "x",
+"varsayilan": "0"
+},
+{
+"ad": "y",
+"varsayilan": "0"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh manifold3d numpy opencv-contrib-python"
+},
+{
+"ad": "stl_kontrol",
+"baslik": "Modelin baskıya uygunluğunu denetler, hacim ve ağırlık hesaplar",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_kontrol.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh numpy opencv-contrib-python"
+},
+{
+"ad": "stl_donustur",
+"baslik": "STL, OBJ, PLY, GLB ve 3MF arasında çevirir",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_donustur.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+},
+{
+"ad": "cikis",
+"varsayilan": "cikti/kup.glb"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh lxml networkx opencv-contrib-python"
+},
+{
+"ad": "stl_olcekle",
+"baslik": "Modeli istenen boya getirir, döndürür ve tablaya oturtur",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_olcekle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+},
+{
+"ad": "boy_mm",
+"varsayilan": "50"
+},
+{
+"ad": "eksen",
+"varsayilan": "z"
+},
+{
+"ad": "dondur_derece",
+"varsayilan": "0"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh numpy opencv-contrib-python"
+},
+{
+"ad": "stl_sadelestir",
+"baslik": "Üçgen sayısını azaltıp dosyayı küçültür",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_sadelestir.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+},
+{
+"ad": "oran",
+"varsayilan": "0.2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh fast-simplification opencv-contrib-python"
+},
+{
+"ad": "stl_onizle",
+"baslik": "STL'nin gölgeli önizleme resmini çizer",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_onizle.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+},
+{
+"ad": "aci_yatay",
+"varsayilan": "35"
+},
+{
+"ad": "aci_dikey",
+"varsayilan": "25"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh numpy opencv-contrib-python"
+},
+{
+"ad": "stl_dilim",
+"baslik": "Modeli yatay dilimlere kesip SVG yapar (lazer kesim)",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_dilim.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+},
+{
+"ad": "kat",
+"varsayilan": "4"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh shapely networkx numpy opencv-contrib-python"
+},
+{
+"ad": "stl_web",
+"baslik": "STL'yi tarayıcıda döndürülen 3B sayfa yapar",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_web.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh opencv-contrib-python"
+},
+{
+"ad": "stl_openscad",
+"baslik": "OpenSCAD için ölçüleri değiştirilebilir model yazar",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_openscad.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": ""
+},
+{
+"ad": "stl_molekul",
+"baslik": "Molekülün baskıya hazır top-çubuk modeli",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_molekul.py",
+"parametre": [
+{
+"ad": "molekul",
+"varsayilan": "metan"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh manifold3d numpy opencv-contrib-python"
+},
+{
+"ad": "stl_sehir",
+"baslik": "CSV değerlerinden 3B çubuk grafik maketi",
+"kategori": "3B nesne ve STL",
+"dosya": "kodlar/32-3b-stl/stl_sehir.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "trimesh manifold3d pandas numpy opencv-contrib-python"
+},
+{
+"ad": "bl_urun_cekimi",
+"baslik": "STL veya GLB modelin stüdyo ışığında resmini çeker",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_urun_cekimi.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+},
+{
+"ad": "renk",
+"varsayilan": "#1f5fd0"
+},
+{
+"ad": "ornek",
+"varsayilan": "32"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy numpy"
+},
+{
+"ad": "bl_yazi",
+"baslik": "Metal veya cam 3B yazı çizer",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_yazi.py",
+"parametre": [
+{
+"ad": "metin",
+"varsayilan": "Merhaba"
+},
+{
+"ad": "tur",
+"varsayilan": "metal"
+},
+{
+"ad": "renk",
+"varsayilan": "#ffb52e"
+},
+{
+"ad": "kalite",
+"varsayilan": "32"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy matplotlib"
+},
+{
+"ad": "bl_donen_video",
+"baslik": "Modeli kendi etrafında döndürüp video yapar",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_donen_video.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+},
+{
+"ad": "kare",
+"varsayilan": "24"
+},
+{
+"ad": "renk",
+"varsayilan": "#e4572e"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy",
+"ffmpeg": true
+},
+{
+"ad": "bl_dusuk_poli",
+"baslik": "Ağaçlı, düşük poligonlu doğa sahnesi",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_dusuk_poli.py",
+"parametre": [
+{
+"ad": "tohum",
+"varsayilan": "4"
+},
+{
+"ad": "kalite",
+"varsayilan": "24"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_sehir",
+"baslik": "Rastgele şehir maketi üretir (.blend ve GLB)",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_sehir.py",
+"parametre": [
+{
+"ad": "tohum",
+"varsayilan": "2"
+},
+{
+"ad": "blok_sayisi",
+"varsayilan": "9"
+},
+{
+"ad": "kalite",
+"varsayilan": "24"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_malzeme",
+"baslik": "Altı malzemeyi küreler üstünde gösterir",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_malzeme.py",
+"parametre": [
+{
+"ad": "kalite",
+"varsayilan": "48"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_fizik",
+"baslik": "Duvara çarpan top: fizik simülasyonu videosu",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_fizik.py",
+"parametre": [
+{
+"ad": "kare",
+"varsayilan": "40"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy",
+"ffmpeg": true
+},
+{
+"ad": "bl_oda",
+"baslik": "Kat planı ölçülerinden mobilyalı 3B oda",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_oda.py",
+"parametre": [
+{
+"ad": "en",
+"varsayilan": "5"
+},
+{
+"ad": "boy",
+"varsayilan": "4"
+},
+{
+"ad": "yukseklik",
+"varsayilan": "2.6"
+},
+{
+"ad": "kalite",
+"varsayilan": "32"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_grafik",
+"baslik": "CSV'den 3B çubuk grafik resmi",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_grafik.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/satis.csv"
+},
+{
+"ad": "grup",
+"varsayilan": "urun"
+},
+{
+"ad": "deger",
+"varsayilan": "tutar"
+},
+{
+"ad": "kalite",
+"varsayilan": "32"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy pandas matplotlib"
+},
+{
+"ad": "bl_disa_aktar",
+"baslik": ".blend dosyasını STL, GLB, OBJ veya FBX yapar",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_disa_aktar.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": ""
+},
+{
+"ad": "tur",
+"varsayilan": "stl"
+},
+{
+"ad": "olcek",
+"varsayilan": "10"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_puruzsuz",
+"baslik": "Kaba modeli yumuşatır, kenarlarını yuvarlar ve STL yapar",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_puruzsuz.py",
+"parametre": [
+{
+"ad": "dosya",
+"varsayilan": "ornek/kup.stl"
+},
+{
+"ad": "yuvarla",
+"varsayilan": "2"
+}
+],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_foto_3b",
+"baslik": "Seçilen nesneyi fotoğraftan 3B kabartma yapıp çizer",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_foto_3b.py",
+"parametre": [
+{
+"ad": "resim",
+"varsayilan": "ornek/manzara.jpg"
+},
+{
+"ad": "secim",
+"varsayilan": "170,10,420,330"
+},
+{
+"ad": "kalite",
+"varsayilan": "24"
+}
+],
+"gerekir": "MobileSAM",
+"durum": "calisti",
+"paket": "MobileSAM torch torchvision timm bpy opencv-contrib-python numpy trimesh scipy"
+},
+{
+"ad": "bl_eklenti_uret",
+"baslik": "Blender'a kurulan, düğmeli panel eklentisi üretir",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_eklenti_uret.py",
+"parametre": [],
+"gerekir": "",
+"durum": "calisti",
+"paket": "bpy"
+},
+{
+"ad": "bl_yapay_zeka",
+"baslik": "Tarif edilen sahne için Blender betiği yazdırır (çalıştırmaz)",
+"kategori": "Blender",
+"dosya": "kodlar/33-blender/bl_yapay_zeka.py",
+"parametre": [
+{
+"ad": "tarif",
+"varsayilan": "Ahşap masa üstünde kırmızı elma"
+}
+],
+"gerekir": "LLM_KEY",
+"durum": "sahte-model",
+"paket": "openai"
+}
+]

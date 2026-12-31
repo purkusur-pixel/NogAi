@@ -1,0 +1,225 @@
+{
+  "surum": "1.4.0",
+  "baslik": "Tarayıcı kontrolü",
+  "yazar": "NogAi",
+  "simge": "browser",
+  "gereksinimler": [
+    "playwright"
+  ],
+  "izinler": [
+    "ag"
+  ],
+  "ayarlar": [],
+  "ornekler": [
+    {
+      "kategori": "Rapor doldurma",
+      "baslik": "KİDR raporunu doldur",
+      "istek": "[rapor sayfasının adresi] sayfasını aç, girişi ben yapacağım. [birim sitesinin adresi] sitesinin bütün alt sayfalarını tara. Rapordaki her başlığı oku, bu sitedeki bilgilere göre birim değerlendirmesi olarak doldur ve her başlığı ayrı ayrı kaydederek sonuna kadar ilerle. Metinlere \"Birimimizde\" diye başla. 2. düzey için en az 1, 4. düzey için en az 3 kanıt bağlantısı ekle. Kanıt bulunmayan başlığı uydurma, sonda bana listele. Raporu gönderme."
+    },
+    {
+      "kategori": "Rapor doldurma",
+      "baslik": "Siteyi tara, konuyu bul",
+      "istek": "[site adresi] sitesinin alt sayfalarını tara. [konu] ile ilgili ne varsa adresleriyle özetle."
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "tarayici_kullan",
+      "aciklama": "Tarayıcıda sayfa açar, adımları uygular; pencere açık kalır.",
+      "dosya": "scripts/tarayici.py",
+      "fonksiyon": "tarayici_kullan",
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Boşsa açık sayfada sürer"
+          },
+          "adimlar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "eylem": {
+                  "type": "string",
+                  "enum": [
+                    "oku",
+                    "tikla",
+                    "doldur",
+                    "sec",
+                    "dosya_yukle",
+                    "indir",
+                    "ekran_goruntusu",
+                    "metin",
+                    "bul",
+                    "linkler",
+                    "alanlar",
+                    "isaretle",
+                    "isaret_sil",
+                    "bekle",
+                    "kapat"
+                  ]
+                },
+                "secici": {
+                  "type": "string",
+                  "description": "CSS seçici veya text=Yazı"
+                },
+                "deger": {
+                  "type": "string",
+                  "description": "Yazılacak metin, bul: aranacak yazı, oku ve metin: bölüm numarası, işaretin yazısı, dosya yolu veya saniye"
+                },
+                "kritik": {
+                  "type": "boolean",
+                  "description": "Gönder, Sil, Onayla gibi düğmede true; kullanıcıya sorulur"
+                }
+              },
+              "required": [
+                "eylem"
+              ]
+            },
+            "description": "Sırayla uygulanacak adımlar"
+          },
+          "gorunur": {
+            "type": "boolean",
+            "description": "Varsayılan true: pencere görünür ve açık kalır"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "rapor_doldur",
+      "aciklama": "Açık rapor sayfasında birçok başlığı tek çağrıda doldurur, her birini kendi Kaydet düğmesiyle ayrı kaydeder ve sayfayı yenileyip denetler. Raporu göndermez.",
+      "dosya": "scripts/form_toplu.py",
+      "fonksiyon": "rapor_doldur",
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "bolumler": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "baslik": {
+                  "type": "string",
+                  "description": "alanlar çıktısındaki # satırı"
+                },
+                "alanlar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "alan": {
+                        "type": "string",
+                        "description": "Etiket veya tür: metin düzenleyici, select, Kanıt"
+                      },
+                      "secici": {
+                        "type": "string",
+                        "description": "Etiket yetmezse"
+                      },
+                      "deger": {
+                        "type": "string",
+                        "description": "Yazı; bağlantı [ad](adres)"
+                      }
+                    },
+                    "required": [
+                      "deger"
+                    ]
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Başlık ayrı sayfadaysa"
+                },
+                "kaydet_secici": {
+                  "type": "string",
+                  "description": "Düğme bulunamazsa"
+                }
+              },
+              "required": [
+                "baslik",
+                "alanlar"
+              ]
+            },
+            "description": "Bir çağrıda 4-6 başlık"
+          },
+          "url": {
+            "type": "string",
+            "description": "Boşsa açık sayfa"
+          },
+          "kaydet": {
+            "type": "string",
+            "description": "Düğmenin yazısı, varsayılan Kaydet"
+          },
+          "uzerine_yaz": {
+            "type": "boolean",
+            "description": "Dolu kutunun üzerine yaz; kullanıcı istediyse"
+          }
+        },
+        "required": [
+          "bolumler"
+        ]
+      }
+    },
+    {
+      "ad": "site_tara",
+      "aciklama": "Herkese açık bir sitenin bütün alt sayfalarını okuyup kaydeder; başlık ve adres listesini, belge bağlantılarını verir. Yarıda kalırsa yeniden çağrılınca sürer.",
+      "dosya": "scripts/site_tarama.py",
+      "fonksiyon": "site_tara",
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Sitenin ana adresi"
+          },
+          "en_cok": {
+            "type": "integer",
+            "description": "En çok sayfa, varsayılan 200, sınır 500"
+          },
+          "yenile": {
+            "type": "boolean",
+            "description": "Baştan tara"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "ad": "site_ara",
+      "aciklama": "Taranan sitede birkaç konuyu birden arar; ilgili bölümü ve kanıt olarak kullanılacak gerçek adresi verir.",
+      "dosya": "scripts/site_tarama.py",
+      "fonksiyon": "site_ara",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sorgular": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "En çok 12 sorgu"
+          },
+          "site": {
+            "type": "string",
+            "description": "Boşsa son taranan"
+          },
+          "adres": {
+            "type": "string",
+            "description": "Verilirse o sayfanın bütün metni"
+          },
+          "bolum": {
+            "type": "integer",
+            "description": "Uzun metnin bölümü"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

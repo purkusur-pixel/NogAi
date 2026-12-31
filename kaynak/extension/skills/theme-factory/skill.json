@@ -1,0 +1,93 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Tema uygula (theme-factory)",
+ "yazar": "anthropics/skills, NogAi uyarlaması",
+ "simge": "symbol-color",
+ "gereksinimler": [
+  "Pillow"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "tema_onizle",
+   "aciklama": "Temaları gerçek renk ve yazıyla tek görselde gösterir. Seçim için kullan.",
+   "dosya": "scripts/tema.py",
+   "fonksiyon": "tema_onizle",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "temalar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Tema adları; boşsa hepsi"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "tema_uygula",
+   "aciklama": "Temanın CSS dosyasını yazar; sunu, PDF ve grafikler için renk kodlarını ve okunurluk oranlarını verir.",
+   "dosya": "scripts/tema.py",
+   "fonksiyon": "tema_uygula",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "tema": {
+      "type": "string",
+      "description": "Tema adı veya tema_olustur'un yazdığı .json"
+     },
+     "koyu": {
+      "type": "boolean",
+      "description": "Koyu görünüm"
+     }
+    },
+    "required": [
+     "tema"
+    ]
+   }
+  },
+  {
+   "ad": "tema_olustur",
+   "aciklama": "Kurum renginden yeni tema üretir ve önizler.",
+   "dosya": "scripts/tema.py",
+   "fonksiyon": "tema_olustur",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ad": {
+      "type": "string",
+      "description": "Temanın adı"
+     },
+     "ana_renk": {
+      "type": "string",
+      "description": "#RRGGBB"
+     },
+     "vurgu_renk": {
+      "type": "string",
+      "description": "İsteğe bağlı #RRGGBB"
+     },
+     "baslik_yazi": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "sans",
+       "serif"
+      ]
+     },
+     "uygun": {
+      "type": "string",
+      "description": "Ne için"
+     }
+    },
+    "required": [
+     "ad",
+     "ana_renk"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Slayt oluştur",
+  "yazar": "NogAi",
+  "simge": "preview",
+  "gereksinimler": [
+    "python-pptx",
+    "Pillow",
+    "resvg_py"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "slayt_olustur",
+      "aciklama": "Kapak ve içerik slaytlarından düzenlenebilir PowerPoint sunusu üretir. Grafik ve tablolar PowerPoint içinde düzenlenebilir.",
+      "dosya": "scripts/slayt.py",
+      "fonksiyon": "slayt_olustur",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "baslik": {
+            "type": "string",
+            "description": "Sunu başlığı"
+          },
+          "slaytlar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "duzen": {
+                  "type": "string",
+                  "enum": [
+                    "kartlar",
+                    "maddeler",
+                    "kpi",
+                    "zaman_cizelgesi",
+                    "grafik",
+                    "tablo",
+                    "karsilastirma",
+                    "alinti",
+                    "gorsel",
+                    "kapanis"
+                  ]
+                },
+                "baslik": {
+                  "type": "string",
+                  "description": "Slaytın ana fikri, tam cümle"
+                },
+                "alt_baslik": {
+                  "type": "string"
+                },
+                "ogeler": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baslik": {
+                        "type": "string"
+                      },
+                      "metin": {
+                        "type": "string"
+                      },
+                      "deger": {
+                        "type": "string",
+                        "description": "kpi: büyük rakam. zaman_cizelgesi: tarih"
+                      },
+                      "maddeler": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "renk": {
+                        "type": "string",
+                        "description": "#RRGGBB"
+                      }
+                    }
+                  },
+                  "description": "kartlar, kpi, zaman_cizelgesi, karsilastirma, kapanis için"
+                },
+                "maddeler": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "maddeler ve grafik için"
+                },
+                "grafik": {
+                  "type": "object",
+                  "description": "grafik düzeni için",
+                  "properties": {
+                    "tur": {
+                      "type": "string",
+                      "enum": [
+                        "sutun",
+                        "cubuk",
+                        "cizgi",
+                        "halka",
+                        "pasta"
+                      ]
+                    },
+                    "baslik": {
+                      "type": "string"
+                    },
+                    "etiketler": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "degerler": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "seriler": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ad": {
+                            "type": "string"
+                          },
+                          "degerler": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "description": "Birden çok seri için"
+                    },
+                    "birim": {
+                      "type": "string",
+                      "description": "ör. %"
+                    }
+                  }
+                },
+                "tablo": {
+                  "type": "object",
+                  "properties": {
+                    "basliklar": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "satirlar": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "gorsel": {
+                  "type": "string",
+                  "description": "PNG, JPG veya SVG yolu (gorsel ve maddeler düzeni)"
+                },
+                "metin": {
+                  "type": "string",
+                  "description": "alinti metni"
+                },
+                "kaynak": {
+                  "type": "string",
+                  "description": "alintinin sahibi"
+                },
+                "not": {
+                  "type": "string",
+                  "description": "Slaytın altındaki sonuç cümlesi"
+                },
+                "konusmaci_notu": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "baslik"
+              ]
+            },
+            "description": "Kapaktan sonraki slaytlar, sırayla"
+          },
+          "alt_baslik": {
+            "type": "string"
+          },
+          "etiket": {
+            "type": "string",
+            "description": "Kapakta başlığın üstündeki kısa etiket"
+          },
+          "konular": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kapaktaki konu listesi"
+          },
+          "tema": {
+            "type": "string",
+            "description": "lacivert, yesil, bordo, mor, turuncu, gri veya #RRGGBB"
+          },
+          "alt_bilgi": {
+            "type": "string"
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "baslik",
+          "slaytlar"
+        ]
+      }
+    }
+  ]
+}

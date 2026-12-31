@@ -1,0 +1,315 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Python araçları",
+ "yazar": "NogAi",
+ "simge": "tools",
+ "gereksinimler": [
+  "numpy",
+  "pandas",
+  "matplotlib",
+  "Pillow"
+ ],
+ "izinler": [
+  "llm",
+  "ag"
+ ],
+ "ayarlar": [
+  {
+   "ad": "SMTP_KULLANICI",
+   "etiket": "E-posta adresi (web_eposta)"
+  },
+  {
+   "ad": "SMTP_PAROLA",
+   "etiket": "E-posta uygulama parolası",
+   "gizli": true,
+   "yardim": "Hesabınızın asıl parolası değil, sağlayıcının verdiği uygulama parolası."
+  },
+  {
+   "ad": "SMTP_SUNUCU",
+   "etiket": "Posta sunucusu",
+   "yardim": "Boşsa smtp.gmail.com"
+  },
+  {
+   "ad": "TELEGRAM_TOKEN",
+   "etiket": "Telegram bot anahtarı",
+   "gizli": true
+  },
+  {
+   "ad": "TELEGRAM_SOHBET",
+   "etiket": "Telegram sohbet numarası"
+  },
+  {
+   "ad": "DISCORD_WEBHOOK",
+   "etiket": "Discord webhook adresi",
+   "gizli": true
+  },
+  {
+   "ad": "KAMERA_ADRES",
+   "etiket": "IP kamera adresi",
+   "gizli": true
+  },
+  {
+   "ad": "DOSYA_PAROLA",
+   "etiket": "Dosya şifreleme parolası (guv_sifrele)",
+   "gizli": true,
+   "yardim": "Unutulursa dosya açılamaz."
+  },
+  {
+   "ad": "GUNLUK_PAROLA",
+   "etiket": "Şifreli günlük parolası",
+   "gizli": true
+  },
+  {
+   "ad": "PDF_PAROLA",
+   "etiket": "PDF parolası (pdf_sifrele)",
+   "gizli": true
+  },
+  {
+   "ad": "TOTP_GIZLI",
+   "etiket": "İki adımlı doğrulama anahtarı",
+   "gizli": true
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "arac_ara",
+   "aciklama": "556 hazır Python aracında arar: video, ses, resim, OCR, grafik, veri, makine öğrenmesi, PDF, sunum, web, simülasyon, nesne seçme, PSD katmanı, STL, Blender. Kod yazmadan önce buna bak.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "arac_ara",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "is_tanimi": {
+      "type": "string",
+      "description": "Yapılacak iş, birkaç kelime: 'ısı haritası', 'arka plan sil'"
+     },
+     "kategori": {
+      "type": "string",
+      "description": "Boş çağrıda kategoriler listelenir"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "arac_calistir",
+   "aciklama": "Hazır aracı çalıştırır, sonuç dosyalarını çıktı klasörüne koyar. Özgün dosya değişmez.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "arac_calistir",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ad": {
+      "type": "string",
+      "description": "arac_ara'nın verdiği araç adı"
+     },
+     "parametreler": {
+      "type": "object",
+      "description": "Araçta yazan adlarla değerler, ör. {\"dosya\": \"satis.csv\", \"grup\": \"urun\"}. Yazılmayanlar varsayılanı alır."
+     },
+     "ek": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Yalnızca parametresi 'ek' olan araçlarda, sırayla çok sayıda değer"
+     },
+     "sure": {
+      "type": "integer",
+      "description": "En çok saniye, varsayılan 900"
+     }
+    },
+    "required": [
+     "ad"
+    ]
+   }
+  },
+  {
+   "ad": "arac_calistir_onayli",
+   "aciklama": "arac_ara'da 'onay ister' yazan aracı çalıştırır (dışarıya gönderme, silme, ekran, kamera, komut). Kullanıcı her seferinde onaylar.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "arac_calistir_onayli",
+   "sure": 7200,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ad": {
+      "type": "string",
+      "description": "arac_ara'nın verdiği araç adı"
+     },
+     "parametreler": {
+      "type": "object",
+      "description": "Araçta yazan adlarla değerler, ör. {\"dosya\": \"satis.csv\", \"grup\": \"urun\"}. Yazılmayanlar varsayılanı alır."
+     },
+     "ek": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Yalnızca parametresi 'ek' olan araçlarda, sırayla çok sayıda değer"
+     },
+     "sure": {
+      "type": "integer",
+      "description": "En çok saniye, varsayılan 900"
+     }
+    },
+    "required": [
+     "ad"
+    ]
+   }
+  },
+  {
+   "ad": "arac_kur",
+   "aciklama": "Aracın eksik kütüphanesini veya model dosyasını internetten kurar. Kullanıcı onaylar.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "arac_kur",
+   "sure": 7200,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ad": {
+      "type": "string",
+      "description": "Araç adı"
+     }
+    },
+    "required": [
+     "ad"
+    ]
+   }
+  },
+  {
+   "ad": "arac_bilgi",
+   "aciklama": "Aracın parametrelerini ve kodunu verir. Uyarlama yapacaksan veya parametre belirsizse kullan.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "arac_bilgi",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ad": {
+      "type": "string",
+      "description": "Araç adı"
+     }
+    },
+    "required": [
+     "ad"
+    ]
+   }
+  },
+  {
+   "ad": "podcast_hazirla",
+   "aciklama": "Belgeden iki kişinin (Ayşe ve Mehmet) konuştuğu podcast yapar: metin, MP3, altyazı, istenirse video. NotebookLM sesli özeti gibi.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "podcast_hazirla",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kaynak": {
+      "type": "string",
+      "description": "PDF, Word, sunu veya metin dosyası"
+     },
+     "diyalog": {
+      "type": "string",
+      "description": "Hazır veya düzeltilmiş diyalog dosyası: her satır 'Ad: söz'"
+     },
+     "dakika": {
+      "type": "integer",
+      "description": "Yaklaşık süre, varsayılan 5"
+     },
+     "baslik": {
+      "type": "string",
+      "description": "Videoda ve dosya adında görünür"
+     },
+     "muzik": {
+      "type": "string",
+      "description": "İsteğe bağlı fon müziği dosyası"
+     },
+     "video": {
+      "type": "boolean",
+      "description": "Ses dalgalı, altyazılı video da yap"
+     },
+     "yalniz_metin": {
+      "type": "boolean",
+      "description": "Seslendirmeden önce yalnızca diyaloğu yaz"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "anlatim_videosu",
+   "aciklama": "Belgeden maddeleri sırayla beliren, seslendirilmiş slaytlı anlatım videosu (MP4) yapar. NotebookLM video özeti gibi.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "anlatim_videosu",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kaynak": {
+      "type": "string",
+      "description": "PDF, Word, sunu veya metin dosyası"
+     },
+     "taslak": {
+      "type": "string",
+      "description": "Hazır veya düzeltilmiş Markdown: '# Başlık', '## Slayt', '- madde'"
+     },
+     "slayt_sayisi": {
+      "type": "integer",
+      "description": "Varsayılan 6"
+     },
+     "baslik": {
+      "type": "string",
+      "description": "Belge başlığı"
+     },
+     "muzik": {
+      "type": "string",
+      "description": "İsteğe bağlı fon müziği dosyası"
+     },
+     "yalniz_taslak": {
+      "type": "boolean",
+      "description": "Videodan önce yalnızca taslağı yaz"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "sesli_oku",
+   "aciklama": "Belgeyi veya metni doğal sesle okuyup MP3 yapar (sesli okuma, sesli kitap).",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "sesli_oku",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kaynak": {
+      "type": "string",
+      "description": "PDF, Word, sunu veya metin dosyası"
+     },
+     "metin": {
+      "type": "string",
+      "description": "Dosya yoksa okunacak metin"
+     },
+     "ses": {
+      "type": "string",
+      "description": "Varsayılan kadin",
+      "enum": [
+       "kadin",
+       "erkek"
+      ]
+     },
+     "baslik": {
+      "type": "string",
+      "description": "Dosya adı"
+     }
+    },
+    "required": []
+   }
+  }
+ ]
+}

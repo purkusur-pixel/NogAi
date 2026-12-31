@@ -1,0 +1,12 @@
+{
+ "okyanus": {"ad": "Okyanus Derinliği", "ozgun": "Ocean Depths", "renkler": ["#1a2332", "#2d8b8b", "#a8dadc", "#f1faee"], "baslik": "sans", "govde": "sans", "uygun": "kurumsal sunu, finans raporu, danışmanlık"},
+ "gunbatimi": {"ad": "Gün Batımı", "ozgun": "Sunset Boulevard", "renkler": ["#264653", "#e76f51", "#f4a261", "#e9c46a"], "baslik": "serif", "govde": "sans", "uygun": "yaratıcı sunum, pazarlama, etkinlik"},
+ "orman": {"ad": "Orman", "ozgun": "Forest Canopy", "renkler": ["#2d4a2b", "#7d8471", "#a4ac86", "#faf9f6"], "baslik": "serif", "govde": "sans", "uygun": "çevre, sürdürülebilirlik raporu, doğa"},
+ "sade": {"ad": "Sade", "ozgun": "Modern Minimalist", "renkler": ["#36454f", "#708090", "#d3d3d3", "#ffffff"], "baslik": "sans", "govde": "sans", "uygun": "her tür rapor, mimarlık, veri gösterimi"},
+ "altin-saat": {"ad": "Altın Saat", "ozgun": "Golden Hour", "renkler": ["#4a403a", "#f4a900", "#c1666b", "#d4b896"], "baslik": "sans", "govde": "sans", "uygun": "yemek, konaklama, el işi"},
+ "buz": {"ad": "Kutup Ayazı", "ozgun": "Arctic Frost", "renkler": ["#1f3350", "#4a6fa5", "#d4e4f7", "#fafafa"], "baslik": "sans", "govde": "sans", "uygun": "sağlık, ilaç, temiz teknoloji", "degisen": "koyu metin rengi eklendi"},
+ "col-gulu": {"ad": "Çöl Gülü", "ozgun": "Desert Rose", "renkler": ["#5d2e46", "#b87d6d", "#d4a5a5", "#e8d5c4"], "baslik": "sans", "govde": "sans", "uygun": "moda, güzellik, düğün, iç mimarlık"},
+ "teknoloji": {"ad": "Teknoloji", "ozgun": "Tech Innovation", "renkler": ["#1e1e1e", "#0066ff", "#00ffff", "#ffffff"], "baslik": "sans", "govde": "sans", "uygun": "yazılım tanıtımı, yapay zekâ, girişim"},
+ "botanik": {"ad": "Botanik Bahçe", "ozgun": "Botanical Garden", "renkler": ["#2c4a35", "#4a7c59", "#f9a620", "#f5f3ed"], "baslik": "serif", "govde": "sans", "uygun": "tarım, gıda, doğal ürün", "degisen": "koyu metin rengi eklendi; Terracotta (#b7472a) çıkarıldı"},
+ "gece": {"ad": "Gece Galaksisi", "ozgun": "Midnight Galaxy", "renkler": ["#2b1e3e", "#4a4e8f", "#a490c2", "#e6e6fa"], "baslik": "sans", "govde": "sans", "uygun": "oyun, eğlence, gösterişli tanıtım"}
+}

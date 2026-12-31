@@ -1,0 +1,30 @@
+.gsekme { display: flex; gap: 4px; border-bottom: 1px solid var(--cizgi); margin: 0 0 18px; }
+.gsekme button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 7px 12px; color: var(--soluk); } .gsekme button:hover { color: var(--vscode-foreground); } .gsekme button[aria-selected=true] { color: var(--vscode-foreground); border-color: var(--vscode-focusBorder); }
+.gikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 14px; max-width: 560px; }
+.gsatir { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .gsatir .kucuk { margin: 0; }
+.gayrinti { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+progress { width: 100%; height: 6px; margin: 8px 0 2px; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: var(--vscode-input-background); }
+progress::-webkit-progress-bar { background: var(--vscode-input-background); } progress::-webkit-progress-value { background: var(--vscode-progressBar-background, var(--vscode-button-background)); }
+progress:indeterminate { background: linear-gradient(90deg, var(--vscode-input-background), var(--vscode-progressBar-background, var(--vscode-button-background)), var(--vscode-input-background)) 0 0 / 200% 100%; animation: gkay 1.6s linear infinite; } progress:indeterminate::-webkit-progress-bar { background: none; }
+@keyframes gkay { from { background-position: 200% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { progress:indeterminate { animation-duration: 6s; } }
+.gmodel { align-items: flex-start; } .gmodel p { margin: 2px 0; } .satir.gmodel .ana span.uyari { white-space: normal; color: var(--vscode-editorWarning-foreground); }
+.gbag { background: none; border: 0; padding: 0; color: var(--vurgu); font-size: 12px; } .gbag:hover { text-decoration: underline; }
+.gyol { font: 12px var(--vscode-editor-font-family); overflow-wrap: anywhere; }
+.gkucuk { height: 72px; border-radius: 6px; }
+.gsonuc { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.gsonuc figure { margin: 0; } .gsonuc img { width: 100%; border-radius: var(--yari); display: block; } .gsonuc figcaption { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; } .gsonuc .kucuk { margin: 0; }
+.gizgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.gizgara img, .gbozuk { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: 5px; } .gbozuk { display: grid; place-items: center; border: 1px solid var(--cizgi); }
+.gelle { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .gelle select { flex: 1; min-width: 110px; } .gelle input[type=number] { width: 92px; flex: none; }
+.gsablon { display: grid; gap: 10px; max-width: 760px; margin-bottom: 14px; } .gtuval { position: relative; width: fit-content; max-width: 100%; cursor: crosshair; touch-action: none; user-select: none; } .gtuval img { display: block; max-width: 100%; max-height: 560px; border-radius: 6px; pointer-events: none; }
+.gkutu { position: absolute; border: 2px solid #2f6fed; background: rgba(47, 111, 237, .10); pointer-events: none; } .gkutu span { position: absolute; top: 0; left: 0; background: #2f6fed; color: #fff; font-size: 11px; line-height: 1; padding: 3px 5px; } .gkutu.yeni { border-style: dashed; }
+.gbolge { display: flex; align-items: center; gap: 8px; } .gbolge .kucuk { margin: 0; min-width: 96px; } .gbolge input { flex: 1; min-width: 0; } .gad { flex-basis: 100%; font-size: 12.5px; }
+.gkucukler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .gkucukler > div { position: relative; } .gkucukler img { display: block; } .gkucukler span { position: absolute; left: 4px; bottom: 4px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 4px; } .gkucukler .simge { position: absolute; top: 2px; right: 2px; background: rgba(0, 0, 0, .7); color: #fff; }
+.gsonuc img { cursor: zoom-in; }
+.gtam { position: fixed; inset: 0; z-index: 50; background: #000; display: grid; place-items: center; cursor: zoom-out; } .gtam > img { width: 100vw; height: 100vh; object-fit: contain; } .gtamust { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 4px; padding: 8px 12px; background: rgba(0, 0, 0, .6); color: #fff; border-radius: 0 0 0 8px; } .gtamust span { margin-right: 8px; } .gtamust .simge { color: #fff; }
+.gmenu { position: fixed; z-index: 60; min-width: 160px; padding: 4px; display: grid; background: var(--vscode-menu-background, #1f2126); color: var(--vscode-menu-foreground, inherit); border: 1px solid var(--cizgi); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); } .gmenu button { background: none; border: 0; border-radius: 5px; padding: 6px 10px; text-align: left; color: inherit; } .gmenu button:hover, .gmenu button:focus { background: var(--vscode-menu-selectionBackground, rgba(127, 127, 127, .25)); outline: none; }
+.gbildir { position: fixed; z-index: 70; right: 16px; bottom: 16px; max-width: 70vw; padding: 9px 13px; border-radius: 8px; background: var(--vscode-notifications-background, #1f2126); border: 1px solid var(--cizgi); overflow-wrap: anywhere; }
+html:has(.gtam) { overflow: hidden; }
+.gsonuc img { background: repeating-conic-gradient(#8a8d94 0 25%, #b6b9bf 0 50%) 0 0 / 18px 18px; } .ggecmis { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } .ggecmis img { aspect-ratio: 1; object-fit: contain; }
+.gsuren textarea { border-color: var(--vurgu, #3b82f6); opacity: .9; } .gistemler { margin: 10px 0; padding-left: 22px; max-height: 260px; overflow: auto; font-size: 12px; } .gistemler li { margin-bottom: 6px; }

@@ -1,0 +1,144 @@
+{
+ "surum": "1.0.0",
+ "baslik": "HTML'den video (hyperframes)",
+ "yazar": "heygen-com/hyperframes, NogAi uyarlaması",
+ "simge": "device-camera-video",
+ "gereksinimler": [
+  "imageio-ffmpeg"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "istegeBagli": true,
+ "kurulum": {
+  "dosya": "scripts/video.py",
+  "hazirla": "hazirla",
+  "kaldir": "kaldir",
+  "sure": 3600,
+  "ne": "Hareketli yazı, tanıtım, açıklama ve sosyal medya videosu yapar. Yapay zekâ sahneyi web sayfası gibi yazar, bilgisayarınız kare kare videoya çevirir.",
+  "nasil": "Yatay, dikey ve kare video; mp4, webm veya gif. Kendi görselinizi ve ses dosyanızı ekleyebilirsiniz. Bilgisayarınızdaki Edge veya Chrome'u kullanır. Görsel üretme API'si gerekmez.",
+  "boyut": "İşaretlerseniz yaklaşık 140 MB iner, diskte 390 MB yer kaplar (bir kez). İşaretlemezseniz hiçbir şey inmez.",
+  "gizlilik": "Video bu bilgisayarda çizilir, bir yere gönderilmez. HyperFrames'in kullanım istatistiği kapalıdır, HeyGen hesabı gerekmez."
+ },
+ "ornekler": [
+  {
+   "kategori": "Video",
+   "baslik": "Kısa tanıtım videosu",
+   "istek": "[ürün, ders veya etkinlik] için 15 saniyelik hareketli yazılı tanıtım videosu yap. Renkler: [renkler]. Metin: [vurgulanacak noktalar]."
+  },
+  {
+   "kategori": "Video",
+   "baslik": "Dikey sosyal medya videosu",
+   "istek": "[konu] için 20 saniyelik dikey video yap. Başta dikkat çeken bir cümle, ortada üç kısa bilgi, sonda çağrı olsun."
+  },
+  {
+   "kategori": "Video",
+   "baslik": "Verimi videoya çevir",
+   "istek": "[dosya] içindeki sayıları kullanarak 20 saniyelik hareketli grafik videosu yap. Sayıları değiştirme."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "html_video_basla",
+   "aciklama": "Yeni sahne klasörü açar ve çalışan bir başlangıç index.html dosyası koyar.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "html_video_basla",
+   "sure": 60,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "klasor": {
+      "type": "string",
+      "description": "Çalışma klasöründe yeni klasör adı"
+     },
+     "boyut": {
+      "type": "string",
+      "description": "Varsayılan yatay",
+      "enum": [
+       "yatay",
+       "dikey",
+       "kare"
+      ]
+     }
+    },
+    "required": [
+     "klasor"
+    ]
+   }
+  },
+  {
+   "ad": "html_video_denetle",
+   "aciklama": "Sahneyi denetler (taşan yazı, okunmayan renk, eksik dosya) ve istenen anların karelerini tek görselde kaydeder.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "html_video_denetle",
+   "sure": 700,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "klasor": {
+      "type": "string",
+      "description": "Sahnenin klasörü (içinde index.html)"
+     },
+     "anlar": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "description": "Bakılacak saniyeler; boşsa eşit aralıklarla"
+     }
+    },
+    "required": [
+     "klasor"
+    ]
+   }
+  },
+  {
+   "ad": "html_video_isle",
+   "aciklama": "Sahneyi videoya çevirir. Hata varsa videoyu yapmaz, hatayı yazar.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "html_video_isle",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "klasor": {
+      "type": "string",
+      "description": "Sahnenin klasörü (içinde index.html)"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Video adı"
+     },
+     "ses": {
+      "type": "string",
+      "description": "Eklenecek ses veya müzik dosyası (isteğe bağlı)"
+     },
+     "kare": {
+      "type": "integer",
+      "description": "Saniyedeki kare, varsayılan 30"
+     },
+     "kalite": {
+      "type": "string",
+      "description": "Varsayılan normal",
+      "enum": [
+       "taslak",
+       "normal",
+       "yuksek"
+      ]
+     },
+     "bicim": {
+      "type": "string",
+      "description": "Varsayılan mp4",
+      "enum": [
+       "mp4",
+       "webm",
+       "gif"
+      ]
+     }
+    },
+    "required": [
+     "klasor"
+    ]
+   }
+  }
+ ]
+}

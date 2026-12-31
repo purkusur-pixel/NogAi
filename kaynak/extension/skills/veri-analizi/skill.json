@@ -1,0 +1,766 @@
+{
+  "surum": "2.1.0",
+  "baslik": "Veri analizi",
+  "yazar": "NogAi",
+  "simge": "graph",
+  "gereksinimler": [
+    "pandas",
+    "scipy",
+    "statsmodels",
+    "scikit-learn",
+    "matplotlib",
+    "openpyxl",
+    "pyreadstat",
+    "xlrd",
+    "python-docx",
+    "pymysql",
+    "psycopg[binary]",
+    "cryptography"
+  ],
+  "izinler": [],
+  "ayarlar": [
+    {
+      "ad": "VT_BAGLANTILAR",
+      "etiket": "Veritabanı sunucuları",
+      "gizli": true,
+      "yardim": "Veri analizi sayfasındaki 'Sunucuya bağlan' düğmesiyle eklenir; buraya elle yazmayın."
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "veri_tani",
+      "aciklama": "Veri dosyalarının hepsini birlikte inceler: tablolar, sütun türleri, örnek satırlar ve tablolar arası bağlantılar. Analize bununla başla.",
+      "dosya": "scripts/baglanti.py",
+      "fonksiyon": "veri_tani",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dosya veya klasör yolları ya da tek başına \"sunucu:Bağlantı adı\"; boş: son incelenenler, yoksa klasördeki bütün veri dosyaları"
+          },
+          "konu": {
+            "type": "string",
+            "description": "Kullanıcının verdiği konu; saklanır"
+          },
+          "soru": {
+            "type": "string",
+            "description": "Kullanıcının öğrenmek istediği; saklanır"
+          },
+          "cikar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Yanlış bağlantıların kimliği, ör. notlar.no > dersler.id"
+          },
+          "tablolar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Yalnızca sunucuda: incelenecek tablolar; boş: en çok bağlantılı 50 tablo"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "veri_sunuculari",
+      "aciklama": "Kayıtlı veritabanı sunucusu bağlantılarını ve proje dosyalarında yazılı olanları listeler; parola göstermez.",
+      "dosya": "scripts/sunucu.py",
+      "fonksiyon": "veri_sunuculari",
+      "parametreler": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "ad": "veri_sorgula",
+      "aciklama": "veri_tani ile tanınan tablolarda salt okunur SQL çalıştırır (dosyada SQLite, sunucuda kendi söz dizimi); sonucu ve olası birleştirme hatalarını bildirir.",
+      "dosya": "scripts/baglanti.py",
+      "fonksiyon": "veri_sorgula",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "Tek SELECT veya WITH sorgusu"
+          },
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dosya veya klasör yolları ya da tek başına \"sunucu:Bağlantı adı\"; boş: son incelenenler, yoksa klasördeki bütün veri dosyaları"
+          },
+          "satir": {
+            "type": "integer",
+            "description": "Gösterilecek satır; varsayılan 50, en çok 200"
+          },
+          "kaydet": {
+            "type": "string",
+            "description": "Sonucun tamamını dosyaya da yazar",
+            "enum": [
+              "xlsx",
+              "csv"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "ad": "veri_birlestir",
+      "aciklama": "Bulunan bağlantıları izleyip ilgili bilgileri ana tablonun yanına ekler ve tek dosya yapar; satırları çoğaltmaz.",
+      "dosya": "scripts/baglanti.py",
+      "fonksiyon": "veri_birlestir",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "ana_tablo": {
+            "type": "string",
+            "description": "Her satırı korunacak tablo; boş: en çok bağlantısı olan"
+          },
+          "tablolar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eklenecek tablolar; boş: hepsi"
+          },
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dosya veya klasör yolları ya da tek başına \"sunucu:Bağlantı adı\"; boş: son incelenenler, yoksa klasördeki bütün veri dosyaları"
+          },
+          "bicim": {
+            "type": "string",
+            "enum": [
+              "xlsx",
+              "csv"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "veri_incele",
+      "aciklama": "Tek tablonun satır, sütun, tür, eksik değer ve özet bilgisini verir.",
+      "dosya": "scripts/istatistik.py",
+      "fonksiyon": "veri_incele",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "istatistik",
+      "aciklama": "İstatistik testini veride hesaplar: betimsel, sıklık, normallik, t, Mann-Whitney, Wilcoxon, ANOVA, Kruskal-Wallis, ki-kare, korelasyon, regresyon, lojistik, Cronbach alfa, faktör analizi.",
+      "dosya": "scripts/istatistik.py",
+      "fonksiyon": "istatistik",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          },
+          "analiz": {
+            "type": "string",
+            "enum": [
+              "betimsel",
+              "siklik",
+              "normallik",
+              "t_testi",
+              "eslestirilmis_t",
+              "tek_orneklem_t",
+              "mann_whitney",
+              "wilcoxon",
+              "anova",
+              "iki_yonlu_anova",
+              "kruskal",
+              "ki_kare",
+              "korelasyon",
+              "regresyon",
+              "lojistik",
+              "cronbach",
+              "faktor"
+            ]
+          },
+          "degiskenler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "İncelenen sütunlar; regresyonda tek bağımlı değişken"
+          },
+          "grup": {
+            "type": "string",
+            "description": "Grup sütunu"
+          },
+          "bagimsiz": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Regresyonda yordayıcılar; iki yönlü ANOVA'da etkenler"
+          },
+          "yontem": {
+            "type": "string",
+            "description": "Korelasyon türü",
+            "enum": [
+              "pearson",
+              "spearman",
+              "kendall"
+            ]
+          },
+          "karsilastirma_degeri": {
+            "type": "number",
+            "description": "Tek örneklem t testi için"
+          },
+          "faktor_sayisi": {
+            "type": "integer",
+            "description": "0: özdeğere göre"
+          }
+        },
+        "required": [
+          "dosya",
+          "analiz"
+        ]
+      }
+    },
+    {
+      "ad": "veri_donustur",
+      "aciklama": "Veriyi (süzgeçle) Excel, CSV veya SPSS olarak kaydeder.",
+      "dosya": "scripts/istatistik.py",
+      "fonksiyon": "veri_donustur",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          },
+          "bicim": {
+            "type": "string",
+            "enum": [
+              "xlsx",
+              "csv",
+              "sav"
+            ]
+          }
+        },
+        "required": [
+          "dosya",
+          "bicim"
+        ]
+      }
+    },
+    {
+      "ad": "grafik_ciz",
+      "aciklama": "Veriden 300 dpi grafik çizer.",
+      "dosya": "scripts/grafik.py",
+      "fonksiyon": "grafik_ciz",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          },
+          "tur": {
+            "type": "string",
+            "description": "sutun: x kategori; y boşsa sıklık. cizgi: x zaman/sayı. korelasyon: y boşsa bütün sayısal sütunlar",
+            "enum": [
+              "sutun",
+              "cizgi",
+              "histogram",
+              "kutu",
+              "keman",
+              "sacilim",
+              "korelasyon",
+              "qq"
+            ]
+          },
+          "x": {
+            "type": "string",
+            "description": "Yatay eksen sütunu"
+          },
+          "y": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sayısal sütunlar"
+          },
+          "grup": {
+            "type": "string",
+            "description": "Renkle ayrılacak sütun"
+          },
+          "baslik": {
+            "type": "string"
+          },
+          "x_adi": {
+            "type": "string"
+          },
+          "y_adi": {
+            "type": "string",
+            "description": "Birimiyle"
+          },
+          "hata": {
+            "type": "string",
+            "description": "Ortalama çevresindeki aralık",
+            "enum": [
+              "ga95",
+              "ss",
+              "sh",
+              "yok"
+            ]
+          },
+          "bicim": {
+            "type": "string",
+            "enum": [
+              "png",
+              "svg",
+              "pdf"
+            ]
+          },
+          "genislik": {
+            "type": "number",
+            "description": "inç"
+          },
+          "yukseklik": {
+            "type": "number"
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosya",
+          "tur"
+        ]
+      }
+    },
+    {
+      "ad": "makine_ogrenmesi",
+      "aciklama": "Sınıflandırma veya regresyon modellerini çapraz doğrulamayla karşılaştırır, en iyisini ayrılmış test verisinde sınar; şekil ve model dosyası üretir.",
+      "dosya": "scripts/ogrenme.py",
+      "fonksiyon": "makine_ogrenmesi",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          },
+          "hedef": {
+            "type": "string",
+            "description": "Tahmin edilecek sütun"
+          },
+          "ozellikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Boş: uygun bütün sütunlar"
+          },
+          "gorev": {
+            "type": "string",
+            "description": "Boş: hedefe göre",
+            "enum": [
+              "",
+              "siniflandirma",
+              "regresyon"
+            ]
+          },
+          "modeller": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "dogrusal",
+                "karar_agaci",
+                "rastgele_orman",
+                "gradyan_artirma",
+                "svm",
+                "knn",
+                "naive_bayes",
+                "sinir_agi"
+              ]
+            },
+            "description": "Boş: altı yaygın model"
+          },
+          "test_orani": {
+            "type": "number",
+            "description": "Varsayılan 0.2"
+          },
+          "kat": {
+            "type": "integer",
+            "description": "Varsayılan 5"
+          }
+        },
+        "required": [
+          "dosya",
+          "hedef"
+        ]
+      }
+    },
+    {
+      "ad": "model_tahmin",
+      "aciklama": "makine_ogrenmesi ile üretilen modeli yeni veriye uygular.",
+      "dosya": "scripts/ogrenme.py",
+      "fonksiyon": "model_tahmin",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": ".joblib yolu"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          }
+        },
+        "required": [
+          "model",
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "kumeleme",
+      "aciklama": "K-ortalamalar kümeleme; küme sayısını siluet ile seçer.",
+      "dosya": "scripts/ogrenme.py",
+      "fonksiyon": "kumeleme",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          },
+          "ozellikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kume_sayisi": {
+            "type": "integer",
+            "description": "0: otomatik"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "boyut_indirgeme",
+      "aciklama": "Temel bileşenler analizi (PCA).",
+      "dosya": "scripts/ogrenme.py",
+      "fonksiyon": "boyut_indirgeme",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "CSV, Excel, SPSS (.sav), Stata, SAS, SQLite, Word (.docx, .doc) yolu"
+          },
+          "tablo": {
+            "type": "string",
+            "description": "Excel sayfası, SQLite tablosu veya Word tablosunun numarası; boş: ilki"
+          },
+          "filtre": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sutun": {
+                  "type": "string"
+                },
+                "islem": {
+                  "type": "string",
+                  "description": "Varsayılan =",
+                  "enum": [
+                    "=",
+                    "!=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "dolu"
+                  ]
+                },
+                "deger": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sutun"
+              ]
+            },
+            "description": "Satır süzgeci"
+          },
+          "ozellikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "renk": {
+            "type": "string",
+            "description": "En çok 3 gruplu renk sütunu"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    }
+  ]
+}

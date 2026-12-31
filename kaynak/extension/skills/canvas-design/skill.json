@@ -1,0 +1,108 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Afiş ve kapak tasarla (canvas-design)",
+ "yazar": "anthropics/skills, NogAi uyarlaması",
+ "simge": "paintcan",
+ "gereksinimler": [
+  "reportlab",
+  "Pillow",
+  "pypdfium2"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "afis_ciz",
+   "aciklama": "Öğe listesinden afiş çizer, PDF ve PNG kaydeder; taşan, çakışan ve okunmayan yazıları bildirir.",
+   "dosya": "scripts/afis.py",
+   "fonksiyon": "afis_ciz",
+   "sure": 180,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ogeler": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "tur": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "metin",
+          "dikdortgen",
+          "daire",
+          "cizgi",
+          "cokgen",
+          "gorsel",
+          "desen"
+         ]
+        },
+        "x": {
+         "type": "number",
+         "description": "Sol, yüzde"
+        },
+        "y": {
+         "type": "number",
+         "description": "Üst, yüzde"
+        },
+        "genislik": {
+         "type": "number",
+         "description": "Yüzde"
+        },
+        "yukseklik": {
+         "type": "number",
+         "description": "Yüzde"
+        },
+        "metin": {
+         "type": "string",
+         "description": ""
+        },
+        "yazi": {
+         "type": "string",
+         "description": "Yazı tipi"
+        },
+        "boy": {
+         "type": "number",
+         "description": "Yazı boyu, sayfa yüksekliğinin yüzdesi"
+        },
+        "hiza": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "sol",
+          "orta",
+          "sag"
+         ]
+        },
+        "renk": {
+         "type": "string",
+         "description": "#RRGGBB"
+        }
+       },
+       "required": [
+        "tur"
+       ]
+      },
+      "description": "Çizim sırasıyla öğeler; alanları SKILL.md'de"
+     },
+     "boyut": {
+      "type": "string",
+      "description": "a4, a4-yatay, a3, a3-yatay, a5, kare, hikaye, genis, kitap veya milimetre: 200x300"
+     },
+     "zemin": {
+      "type": "string",
+      "description": "#RRGGBB"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "ogeler"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Masaüstü kontrolü",
+  "yazar": "NogAi",
+  "simge": "device-desktop",
+  "gereksinimler": [
+    "pyautogui",
+    "pygetwindow",
+    "Pillow"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "masaustu_kullan",
+      "aciklama": "Tek bir masaüstü eylemi yapar.",
+      "dosya": "scripts/masaustu.py",
+      "fonksiyon": "desktop_action",
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "screenshot",
+              "size",
+              "move",
+              "click",
+              "double_click",
+              "type",
+              "hotkey",
+              "scroll",
+              "active_window"
+            ]
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string",
+            "description": "Yazılacak metin veya ctrl+c gibi kısayol"
+          },
+          "clicks": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    }
+  ]
+}

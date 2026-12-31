@@ -1,0 +1,5 @@
+{% if sayfa_sayisi > 1 %}<nav class="sayfalar" aria-label="Sayfalar">
+  {% if onceki %}<a href="?{{ onceki }}">Önceki</a>{% endif %}
+  <span>{{ sayfa }} / {{ sayfa_sayisi }}</span>
+  {% if sonraki %}<a href="?{{ sonraki }}">Sonraki</a>{% endif %}
+</nav>{% endif %}

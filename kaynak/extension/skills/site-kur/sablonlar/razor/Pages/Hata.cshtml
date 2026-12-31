@@ -1,0 +1,10 @@
+@page
+@{
+    var yok = Request.Query["kod"] == "404";
+    ViewData["Baslik"] = yok ? "Sayfa bulunamadı" : "Bir sorun oluştu";
+}
+<h1>@ViewData["Baslik"]</h1>
+<p class="giris">
+  @(yok ? "Aradığınız sayfa taşınmış veya silinmiş olabilir." : "İsteğiniz tamamlanamadı. Biraz sonra yeniden deneyin.")
+  <a href="/">Ana sayfaya dönün</a>.
+</p>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__BASLIK__ - Google Form kurulumu</title>
+<style>
+:root{--z:#f6f8fc;--k:#fff;--y:#17233a;--s:#55637a;--c:#d5dceb;--m:#1a56c4;--r:#d92d20}
+@media(prefers-color-scheme:dark){:root{--z:#10151f;--k:#1a2130;--y:#e8edf7;--s:#a5b1c6;--c:#33405a;--m:#8ab0ff;--r:#ff7a6e}}
+*{box-sizing:border-box}body{margin:0;background:var(--z);color:var(--y);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 20px 60px}h1{font-size:26px;line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere}h2{font-size:18px;margin:32px 0 10px}p{margin:4px 0;color:var(--s)}
+.d{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.d>*{font-size:16px;font-weight:600;font-family:inherit;padding:12px 20px;border-radius:8px;border:1px solid var(--m);cursor:pointer;text-decoration:none;color:var(--m);background:transparent}
+.d>button{background:var(--m);color:var(--k)}:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+ol{padding-left:26px}li{margin:0 0 14px;padding-left:4px}li::marker{color:var(--r);font-weight:700}
+svg{width:100%;height:auto;border:1px solid var(--c);border-radius:8px;background:var(--k)}pre{max-height:360px;overflow:auto;background:var(--k);border:1px solid var(--c);border-radius:8px;padding:14px;font:13px/1.5 Consolas,monospace}
+</style><main><h1>__BASLIK__</h1><p>Google Forms'a kurmak için kodu kopyalayın, Apps Script'e yapıştırıp bir kez çalıştırın.</p>
+<div class="d"><button id="kopya">Kodu kopyala</button><a href="https://script.new" target="_blank" rel="noopener">script.new sayfasını aç</a></div><p id="durum" role="status"></p>
+<h2>Nereye tıklanır</h2>
+<svg viewBox="0 0 820 330" role="img" aria-label="Apps Script ekranının temsili çizimi: 2 kod alanı, 3 kaydet, 4 çalıştır, 6 yürütme günlüğü" font-family="Segoe UI,sans-serif" font-size="14">
+<g fill="none" stroke="var(--c)"><path d="M0 44h820M60 44v286M200 44v286M200 84h620M200 240h620"/></g>
+<g fill="var(--s)"><text x="16" y="28">Adsız proje</text><text x="76" y="72">Dosyalar</text><text x="76" y="104">Kod.gs</text><text x="330" y="70">▷ Çalıştır</text><text x="430" y="70">Hata ayıkla</text><text x="540" y="70">formuOlustur ▾</text><text x="246" y="70">💾</text><text x="218" y="264">Yürütme günlüğü</text><text x="218" y="290">Paylaşılacak adres: https://docs.google.com/forms/…</text></g>
+<g fill="none" stroke="var(--r)" stroke-width="3"><rect x="212" y="96" width="590" height="132" rx="6"/><rect x="238" y="52" width="34" height="26" rx="6"/><rect x="320" y="52" width="92" height="26" rx="6"/><rect x="210" y="248" width="400" height="54" rx="6"/></g>
+<g fill="var(--r)"><circle cx="212" cy="96" r="12"/><circle cx="238" cy="50" r="12"/><circle cx="320" cy="50" r="12"/><circle cx="610" cy="248" r="12"/><text x="236" y="168" font-size="17" font-weight="600">Kodu buraya yapıştırın</text></g>
+<g fill="var(--k)" font-weight="700" text-anchor="middle"><text x="212" y="101">2</text><text x="238" y="55">3</text><text x="320" y="55">4</text><text x="610" y="253">6</text></g></svg>
+<p>Sayılar aşağıdaki adımlardır. Çizim temsilidir; Google düğmelerin yerini değiştirebilir.</p>
+<h2>Adımlar</h2><ol>__ADIMLAR__</ol><h2>Kod</h2><pre id="kod" tabindex="0">__KOD__</pre></main>
+<script>
+document.getElementById('kopya').addEventListener('click', async () => {
+  const k = document.getElementById('kod'), d = document.getElementById('durum');
+  try { await navigator.clipboard.writeText(k.textContent); }
+  catch { const s = getSelection(); s.selectAllChildren(k); if (!document.execCommand('copy')) { d.textContent = 'Kopyalanamadı. Kod seçili, Ctrl+C yapın.'; return; } s.removeAllRanges(); }
+  d.textContent = 'Kopyalandı. Şimdi script.new sayfasını açıp yapıştırın.';
+});
+</script></html>

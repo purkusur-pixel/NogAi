@@ -1,0 +1,9 @@
+FROM node:22-slim
+WORKDIR /uygulama
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=@@PORT@@ VERI_KLASORU=/veri
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit
+COPY . .
+RUN mkdir /veri && chown node /veri
+USER node
+CMD ["node", "sunucu.js"]

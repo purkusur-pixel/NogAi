@@ -1,0 +1,22 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Özgeçmişi ilana uyarla (tailored-resume)",
+ "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+ "simge": "person",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "İş başvurusu",
+   "baslik": "CV'mi ilana göre düzenle",
+   "istek": "[özgeçmiş dosyası] dosyamı şu ilana göre düzenle, eksiklerimi yaz: [ilan metni veya adresi]"
+  },
+  {
+   "kategori": "İş başvurusu",
+   "baslik": "Bu ilana uygun muyum?",
+   "istek": "[özgeçmiş dosyası] ile [ilan metni] koşullarını karşılaştır. Karşılananları ve eksikleri tabloyla göster."
+  }
+ ],
+ "araclar": []
+}

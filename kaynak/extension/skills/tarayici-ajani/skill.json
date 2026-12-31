@@ -1,0 +1,72 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Tarayıcı ajanı (browser-use)",
+ "yazar": "browser-use, NogAi uyarlaması",
+ "simge": "browser",
+ "gereksinimler": [
+  "browser-use==1.0.12"
+ ],
+ "izinler": [
+  "llm"
+ ],
+ "ayarlar": [],
+ "istegeBagli": true,
+ "kurulum": {
+  "dosya": "scripts/ajan.py",
+  "hazirla": "hazirla",
+  "sure": 1800,
+  "ne": "Çok adımlı web işlerini tek istekle yapar: siteleri gezer, sayfaları karşılaştırır, tabloları toplar ve sonucu adresleriyle yazar.",
+  "nasil": "Bilgisayarınızdaki Edge veya Chrome'u ayrı ve boş bir profille açar; açık sekmelerinize ve oturumlarınıza dokunmaz. Her kullanımda onayınızı ister. Giriş yapmaz, satın almaz, mesaj göndermez.",
+  "boyut": "İşaretlerseniz yaklaşık 35 MB iner, diskte 135 MB yer kaplar (bir kez). İşaretlemezseniz hiçbir şey inmez.",
+  "gizlilik": "Ajan, seçili sohbet modelinizin yazdığı Python kodunu bu bilgisayarda çalıştırır; tam yalıtımlı değildir. Gezdiği sayfaların içeriği modelinize gider. browser-use'un kullanım istatistiği kapalıdır."
+ },
+ "ornekler": [
+  {
+   "kategori": "Web işleri",
+   "baslik": "Siteleri gez ve karşılaştır",
+   "istek": "[site 1] ve [site 2] sitelerinde [ürün veya konu] için bilgileri bul, tablo yap. Her satıra sayfanın adresini yaz."
+  },
+  {
+   "kategori": "Web işleri",
+   "baslik": "Listeyi topla",
+   "istek": "[site adresi] sayfasındaki listenin bütün sayfalarını gez, ad ve tarihleri Excel dosyasına kaydet."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "tarayici_ajani",
+   "aciklama": "Çok adımlı web işini ayrı bir tarayıcı penceresinde baştan sona yapar ve sonucu yazar. Kullanıcı her çağrıyı onaylar.",
+   "dosya": "scripts/ajan.py",
+   "fonksiyon": "tarayici_ajani",
+   "sure": 1900,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "gorev": {
+      "type": "string",
+      "description": "Yapılacak iş: ne aranıyor, nerede, sonuç hangi biçimde. Tam ve kendi başına anlaşılır yaz"
+     },
+     "siteler": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Gezilebilecek siteler, örnek: ornek.com. Biliniyorsa her zaman ver; boşsa bütün web açıktır"
+     },
+     "en_cok_adim": {
+      "type": "integer",
+      "description": "Adım sınırı, varsayılan 25, en çok 60"
+     },
+     "gorunur": {
+      "type": "boolean",
+      "description": "true: kullanıcı pencereyi izler"
+     }
+    },
+    "required": [
+     "gorev"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{% extends "panel/taban.html" %}
+{% block baslik %}{{ v.ad }}{% endblock %}
+{% block panel %}
+<h1>{{ baslik }}</h1>
+<form class="form" method="post">
+  @@CSRF@@
+  {% for a in alanlar %}<div>
+    <label for="{{ a.kim }}">{{ a.etiket }}{% if a.zorunlu %} *{% endif %}</label>
+    {% if a.tur == "uzun_metin" %}<textarea id="{{ a.kim }}" name="{{ a.kim }}" {% if a.zorunlu %}required{% endif %}>{{ a.deger }}</textarea>
+    {% elif a.secenekler is not none %}<select id="{{ a.kim }}" name="{{ a.kim }}" {% if a.zorunlu %}required{% endif %}><option value="">Seçin</option>{% for s in a.secenekler %}<option value="{{ s[0] }}" {% if s[0] == a.deger %}selected{% endif %}>{{ s[1] }}</option>{% endfor %}</select>
+    {% elif a.tur == "evet_hayir" %}<input type="checkbox" id="{{ a.kim }}" name="{{ a.kim }}" value="1" {% if a.deger == "1" %}checked{% endif %}>
+    {% else %}<input id="{{ a.kim }}" name="{{ a.kim }}" value="{{ a.deger }}" {% if a.tur == "tarih" %}type="date"{% elif a.tur == "sayi" %}type="number" step="1"{% elif a.tur == "ondalik" %}type="number" step="0.01"{% else %}type="text" maxlength="200"{% endif %} {% if a.zorunlu %}required{% endif %}>{% endif %}
+    {% if a.hata %}<p class="uyari">{{ a.hata }}</p>{% endif %}
+  </div>{% endfor %}
+  <div><button class="dugme">Kaydet</button> <a class="dugme ikincil" href="/panel/{{ v.yol }}">Vazgeç</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,134 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Teknik çizim",
+  "yazar": "NogAi",
+  "simge": "tools",
+  "gereksinimler": [
+    "ezdxf",
+    "reportlab",
+    "resvg_py",
+    "Pillow",
+    "numpy",
+    "python-docx",
+    "pypdfium2"
+  ],
+  "izinler": [],
+  "ayarlar": [
+    {
+      "ad": "FREECAD_YOLU",
+      "etiket": "FreeCAD yolu",
+      "yardim": "Boş bırakın; bulunamazsa FreeCAD klasörünü veya freecadcmd dosyasını yazın."
+    },
+    {
+      "ad": "SURE_SINIRI",
+      "etiket": "Çizim süre sınırı (saniye)",
+      "varsayilan": "300"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "freecad_durumu",
+      "aciklama": "FreeCAD kurulu mu, hangi sürüm olduğunu söyler; kurulu değilse kurulum adımlarını verir.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "freecad_durumu",
+      "parametreler": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "ad": "cizim_hazirla",
+      "aciklama": "SKILL.md'deki biçimde yazılmış FreeCAD çizim kodunu denetler ve .py olarak kaydeder, çalıştırmaz. Ölçüleri verilen, hesaplanan ve varsayılan diye ayırıp döndürür, onay_kodu verir. Var olan çizimin ölçüsünü değiştirmek için dosya ve parametreler yeterlidir.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_hazirla",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kod": {
+            "type": "string",
+            "description": "BILGI, PARAMETRELER, EKSIKLER ve modelle(m) içeren Python kodu"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "Kod yerine: daha önce hazırlanmış .py dosyası"
+          },
+          "parametreler": {
+            "type": "object",
+            "description": "Değişecek ölçüler, ör. {\"dis_cap\": 160}. Yalnızca kullanıcının söylediği değerler"
+          }
+        }
+      }
+    },
+    {
+      "ad": "cizim_calistir",
+      "aciklama": "Hazırlanan çizimi FreeCAD ile çalıştırır; FCStd, STEP, ölçülü teknik resim (PDF, SVG, DXF), önizleme ve denetim raporu üretir. Kullanıcı her çalıştırmayı onaylar.",
+      "dosya": "scripts/cizim.py",
+      "fonksiyon": "cizim_calistir",
+      "onay": true,
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "cizim_hazirla sonucundaki .py yolu"
+          },
+          "onay_kodu": {
+            "type": "string",
+            "description": "cizim_hazirla sonucundaki onay_kodu"
+          }
+        },
+        "required": [
+          "dosya",
+          "onay_kodu"
+        ]
+      }
+    },
+    {
+      "ad": "cizim_dosyasi_olustur",
+      "aciklama": "Üretilen çizimleri, istenirse bir klasördeki eski çizim görselleri ve PDF teknik resimlerle birlikte tek bir Word ve PDF çizim dosyasında toplar.",
+      "dosya": "scripts/dosya.py",
+      "fonksiyon": "cizim_dosyasi_olustur",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "baslik": {
+            "type": "string",
+            "description": "Makinenin veya projenin adı"
+          },
+          "alt_baslik": {
+            "type": "string",
+            "description": ""
+          },
+          "aciklama": {
+            "type": "string",
+            "description": "Giriş metni; yalnızca kullanıcının verdiği bilgiler"
+          },
+          "cizimler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Çizim klasörlerinin adları, sırasıyla. Boşsa çıktı klasöründeki bütün çizimler"
+          },
+          "kaynak_klasor": {
+            "type": "string",
+            "description": "İsteğe bağlı: eski, yeni gibi alt klasörlerinde jpg, png ve pdf bulunan klasör"
+          },
+          "aciklamalar": {
+            "type": "object",
+            "description": "Dosya adından şekil altı yazısına, ör. {\"govde.jpg\": \"Gövde, ön görünüş\"}"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "baslik"
+        ]
+      }
+    }
+  ]
+}

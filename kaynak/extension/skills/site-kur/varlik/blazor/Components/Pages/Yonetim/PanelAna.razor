@@ -1,0 +1,20 @@
+@page "/panel"
+<PageTitle>Yönetim</PageTitle>
+
+<h1>Yönetim</h1>
+<ul class="kartlar">
+  @foreach (var (t, adet) in _ozet)
+  {
+    <li><h2><a href="/panel/@t.Bilgi.Yol">@t.Bilgi.Cogul</a></h2><p class="bilgi">@adet kayıt</p></li>
+  }
+</ul>
+
+@code {
+    readonly List<(Tablo Tablo, int Adet)> _ozet = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var vt = await Fabrika.CreateDbContextAsync();
+        foreach (var t in Tablo.Hepsi) _ozet.Add((t, await vt.Kayitlar(t).CountAsync()));
+    }
+}

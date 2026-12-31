@@ -1,0 +1,183 @@
+{
+  "name": "evren-ajan",
+  "displayName": "NogAi Ajan",
+  "description": "NogAi Studio ajanı, skill yöneticisi ve belge arama.",
+  "version": "1.19.0",
+  "publisher": "evren",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Ajan dosya değiştirip komut çalıştırabildiği için yalnızca güvenilen klasörlerde çalışır; ajan ekranı her klasörde açılır."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "evren.ayarlar",
+        "title": "Ayarlar",
+        "category": "NogAi",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "evren.yeniSohbet",
+        "title": "Yeni sohbet",
+        "category": "NogAi",
+        "icon": "$(add)"
+      },
+      {
+        "command": "evren.yonetici",
+        "title": "Ajan ekranı",
+        "category": "NogAi",
+        "icon": "$(layout-centered)"
+      },
+      {
+        "command": "evren.secimiEkle",
+        "title": "Seçimi sohbete ekle",
+        "category": "NogAi",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "evren.skillEkle",
+        "title": "Skill ekle",
+        "category": "NogAi",
+        "icon": "$(add)"
+      },
+      {
+        "command": "evren.skilleDonustur",
+        "title": "Python kodunu skill yap",
+        "category": "NogAi"
+      },
+      {
+        "command": "evren.skillKur",
+        "title": "Skill paketini kur",
+        "category": "NogAi"
+      },
+      {
+        "command": "evren.belgeEkle",
+        "title": "Belge ekle",
+        "category": "NogAi",
+        "icon": "$(new-file)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "evren.secimiEkle",
+          "when": "editorHasSelection",
+          "group": "1_evren"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "evren.skillKur",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "evren.secimiEkle",
+        "key": "ctrl+l",
+        "mac": "cmd+l"
+      },
+      {
+        "command": "evren.yeniSohbet",
+        "key": "ctrl+n",
+        "mac": "cmd+n"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "evren.paket",
+        "displayName": "NogAi skill paketi",
+        "selector": [
+          {
+            "filenamePattern": "*.evrenskill"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "evren.svg",
+        "displayName": "SVG çizici",
+        "selector": [
+          {
+            "filenamePattern": "*.svg"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "themes": [
+      {
+        "id": "Evren Koyu",
+        "label": "NogAi Koyu",
+        "uiTheme": "vs-dark",
+        "path": "./themes/evren-koyu.json"
+      },
+      {
+        "id": "Evren Açık",
+        "label": "NogAi Açık",
+        "uiTheme": "vs",
+        "path": "./themes/evren-acik.json"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.editorAssociations": {
+        "*.svg": "evren.svg"
+      },
+      "editor.unicodeHighlight.nonBasicASCII": false,
+      "workbench.colorTheme": "Evren Koyu",
+      "window.autoDetectColorScheme": false,
+      "workbench.preferredDarkColorTheme": "Evren Koyu",
+      "workbench.preferredLightColorTheme": "Evren Açık",
+      "workbench.activityBar.location": "hidden",
+      "workbench.statusBar.visible": false,
+      "workbench.editor.showTabs": "none",
+      "workbench.layoutControl.enabled": false,
+      "window.commandCenter": false,
+      "breadcrumbs.enabled": false,
+      "window.menuBarVisibility": "hidden",
+      "window.title": "${rootName}${separator}${appName}",
+      "security.workspace.trust.banner": "never",
+      "workbench.editor.editorActionsLocation": "hidden",
+      "workbench.startupEditor": "none",
+      "workbench.editor.restoreEditors": false,
+      "workbench.editor.autoLockGroups": {
+        "mainThreadWebview-evren.yonetici": true
+      },
+      "zenMode.centerLayout": false,
+      "zenMode.showTabs": "none",
+      "workbench.secondarySideBar.defaultVisibility": "hidden",
+      "workbench.tips.enabled": false,
+      "terminal.integrated.initialHint": false,
+      "terminal.integrated.suggest.enabled": false,
+      "workbench.layoutControl.type": "toggles",
+      "chat.disableAIFeatures": true,
+      "telemetry.telemetryLevel": "off",
+      "update.mode": "none",
+      "workbench.enableExperiments": false,
+      "editor.fontSize": 13,
+      "editor.lineHeight": 1.6,
+      "editor.minimap.enabled": false,
+      "editor.smoothScrolling": true,
+      "editor.cursorSmoothCaretAnimation": "on",
+      "files.autoSave": "afterDelay",
+      "window.titleBarStyle": "custom",
+      "explorer.compactFolders": false
+    }
+  }
+}

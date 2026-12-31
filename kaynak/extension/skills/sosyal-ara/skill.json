@@ -1,0 +1,160 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Sosyal medyada ara",
+  "yazar": "NogAi",
+  "simge": "comment-discussion",
+  "gereksinimler": [],
+  "izinler": [
+    "ag"
+  ],
+  "ayarlar": [
+    {
+      "ad": "YOUTUBE_API_KEY",
+      "etiket": "YouTube API anahtarı",
+      "gizli": true,
+      "yardim": "Ücretsiz, günde 100 arama. Google Cloud Console'da YouTube Data API v3 açılıp API anahtarı oluşturulur."
+    },
+    {
+      "ad": "X_BEARER_TOKEN",
+      "etiket": "X API anahtarı (Bearer Token)",
+      "gizli": true,
+      "yardim": "İsteğe bağlı ve ücretli: okunan her gönderi 0,005 dolar. console.x.com"
+    },
+    {
+      "ad": "X_AYLIK_GONDERI",
+      "etiket": "X'te ayda en çok okunacak gönderi",
+      "gizli": false,
+      "varsayilan": "200",
+      "yardim": "200 gönderi yaklaşık 1 dolardır. Dolunca arama durur."
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "youtube_ara",
+      "aciklama": "YouTube'da konu arar; başlık, kanal, tarih ve izlenme verir.",
+      "dosya": "scripts/sosyal.py",
+      "fonksiyon": "youtube_ara",
+      "sure": 90,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "konu": {
+            "type": "string",
+            "description": "Aranacak konu; kişi hesabı değil"
+          },
+          "gun": {
+            "type": "integer",
+            "description": "Son kaç gün. Varsayılan 7"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "1-25, varsayılan 10"
+          },
+          "dil": {
+            "type": "string",
+            "description": "Dil kodu, varsayılan tr"
+          },
+          "sirala": {
+            "type": "string",
+            "description": "Sıralama",
+            "enum": [
+              "ilgi",
+              "yeni",
+              "izlenme"
+            ]
+          }
+        },
+        "required": [
+          "konu"
+        ]
+      }
+    },
+    {
+      "ad": "x_ara",
+      "aciklama": "X'te son 7 günde konu arar. Ücretlidir: okunan gönderi başına 0,005 dolar.",
+      "dosya": "scripts/sosyal.py",
+      "fonksiyon": "x_ara",
+      "sure": 90,
+      "etki": [
+        "ucret"
+      ],
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "konu": {
+            "type": "string",
+            "description": "Aranacak konu; kişi hesabı değil"
+          },
+          "gun": {
+            "type": "integer",
+            "description": "1-7"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "10-50, varsayılan 10"
+          },
+          "dil": {
+            "type": "string",
+            "description": "Dil kodu, varsayılan tr"
+          }
+        },
+        "required": [
+          "konu"
+        ]
+      }
+    },
+    {
+      "ad": "sosyal_ac",
+      "aciklama": "Konu aramasını kullanıcının kendi tarayıcısında açar. Sayfayı okumaz.",
+      "dosya": "scripts/sosyal.py",
+      "fonksiyon": "sosyal_ac",
+      "sure": 60,
+      "etki": [
+        "gonder"
+      ],
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "konu": {
+            "type": "string",
+            "description": "Aranacak konu; kişi hesabı değil"
+          },
+          "platformlar": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "x",
+                "youtube",
+                "facebook",
+                "instagram",
+                "reddit",
+                "eksi"
+              ]
+            },
+            "description": "Boşsa hepsi"
+          },
+          "gun": {
+            "type": "integer",
+            "description": "Son kaç gün. Varsayılan 7"
+          }
+        },
+        "required": [
+          "konu"
+        ]
+      }
+    },
+    {
+      "ad": "sosyal_durum",
+      "aciklama": "Platformların API durumunu, ücretini ve kısıtlarını gösterir.",
+      "dosya": "scripts/sosyal.py",
+      "fonksiyon": "sosyal_durum",
+      "sure": 30,
+      "parametreler": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Arayüz denetimi (web-design-guidelines)",
+ "yazar": "vercel-labs/agent-skills, NogAi uyarlaması",
+ "simge": "checklist",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "arayuz_denetle",
+   "aciklama": "HTML, CSS ve bileşen dosyalarında kurala uymayan yerleri bulur; dosya:satır listesi verir. Dosyaları değiştirmez.",
+   "dosya": "scripts/denetle.py",
+   "fonksiyon": "arayuz_denetle",
+   "sure": 120,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "yol": {
+      "type": "string",
+      "description": "Dosya veya klasör; varsayılan ."
+     }
+    },
+    "required": []
+   }
+  }
+ ]
+}

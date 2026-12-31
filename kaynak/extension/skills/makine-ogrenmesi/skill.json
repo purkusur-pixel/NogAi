@@ -1,0 +1,296 @@
+{
+ "surum": "1.0.1",
+ "baslik": "Makine öğrenmesi",
+ "yazar": "NogAi",
+ "simge": "circuit-board",
+ "gereksinimler": [
+  "pandas",
+  "scipy",
+  "statsmodels",
+  "scikit-learn",
+  "matplotlib",
+  "openpyxl",
+  "pyreadstat",
+  "xlrd",
+  "python-docx",
+  "Pillow"
+ ],
+ "izinler": [
+  "ag"
+ ],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "ml_incele",
+   "aciklama": "Veriyi makine öğrenmesi için inceler: sütun türleri, hedef adayları, sızıntı ve tekrar uyarıları; çalıştırılmaya hazır ml_calistir önerisi verir. Önce bunu çağır.",
+   "dosya": "scripts/ml.py",
+   "fonksiyon": "ml_incele",
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string",
+      "description": "CSV, Excel, SPSS, Stata, SAS, SQLite veya Word tablosu"
+     },
+     "tablo": {
+      "type": "string",
+      "description": "Excel sayfası, SQLite tablosu veya SELECT sorgusu; boş: ilki"
+     },
+     "hedef": {
+      "type": "string",
+      "description": "Tahmin edilecek sütun; bilinmiyorsa boş"
+     },
+     "klasor": {
+      "type": "string",
+      "description": "Resimler için: sınıf adlı alt klasörleri olan klasör"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "ml_calistir",
+   "aciklama": "Hazır makine öğrenmesi veya derin öğrenme betiğini kullanıcının verisiyle eğitir; rapor, şekil, tahmin dosyası ve model üretir.",
+   "dosya": "scripts/ml.py",
+   "fonksiyon": "ml_calistir",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "betik": {
+      "type": "string",
+      "description": "tablo: sınıf/sayı tahmini. derin_tablo: aynısı sinir ağıyla. zaman_serisi: geleceği tahmin. metin, resim: sınıflandırma. kumeleme: gruplama. anomali: sıra dışı kayıt",
+      "enum": [
+       "tablo",
+       "derin_tablo",
+       "zaman_serisi",
+       "metin",
+       "resim",
+       "kumeleme",
+       "anomali"
+      ]
+     },
+     "dosya": {
+      "type": "string",
+      "description": "CSV, Excel, SPSS, Stata, SAS, SQLite veya Word tablosu"
+     },
+     "tablo": {
+      "type": "string",
+      "description": "Excel sayfası, SQLite tablosu veya SELECT sorgusu; boş: ilki"
+     },
+     "filtre": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "sutun": {
+         "type": "string"
+        },
+        "islem": {
+         "type": "string",
+         "description": "Varsayılan =",
+         "enum": [
+          "=",
+          "!=",
+          "<",
+          "<=",
+          ">",
+          ">=",
+          "dolu"
+         ]
+        },
+        "deger": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "sutun"
+       ]
+      },
+      "description": "Satır süzgeci"
+     },
+     "hedef": {
+      "type": "string",
+      "description": "Tahmin edilecek sütun"
+     },
+     "ozellikler": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Kullanılacak sütunlar; boş: uygun olanların hepsi"
+     },
+     "cikar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Kullanılmayacak sütunlar"
+     },
+     "gorev": {
+      "type": "string",
+      "description": "Boş: hedeften anlaşılır",
+      "enum": [
+       "siniflandirma",
+       "regresyon"
+      ]
+     },
+     "dogrulama": {
+      "type": "string",
+      "description": "grup: aynı kişi/istasyon bölünmez (LOSO). zaman: geçmişle eğit, sonrasını sına",
+      "enum": [
+       "rastgele",
+       "grup",
+       "zaman"
+      ]
+     },
+     "grup": {
+      "type": "string",
+      "description": "Kişi, istasyon veya cihaz sütunu; zaman_serisi: seri sütunu"
+     },
+     "zaman": {
+      "type": "string",
+      "description": "Tarih sütunu"
+     },
+     "modeller": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Boş: uygun olanlar. tablo: dogrusal, knn, naive_bayes, karar_agaci, rastgele_orman, gradyan_artirma, svm, xgboost. zaman_serisi: ets, dogrusal, gradyan_artirma, gru. metin: dogrusal, svm, naive_bayes. resim: resnet18, cnn"
+     },
+     "ince_ayar": {
+      "type": "boolean",
+      "description": "tablo: en iyi modelin ayarlarını ara, uzun sürer"
+     },
+     "metin": {
+      "type": "string",
+      "description": "metin betiği: metin sütunu"
+     },
+     "klasor": {
+      "type": "string",
+      "description": "resim betiği: sınıf klasörlerinin üst klasörü"
+     },
+     "ufuk": {
+      "type": "integer",
+      "description": "zaman_serisi: kaç dönem ileri"
+     },
+     "siklik": {
+      "type": "string",
+      "description": "zaman_serisi: dönem",
+      "enum": [
+       "saat",
+       "gun",
+       "hafta",
+       "ay",
+       "ceyrek",
+       "yil"
+      ]
+     },
+     "ozet": {
+      "type": "string",
+      "description": "zaman_serisi: dönem içindeki kayıtlar nasıl birleşsin",
+      "enum": [
+       "toplam",
+       "ortalama"
+      ]
+     },
+     "kume_sayisi": {
+      "type": "integer",
+      "description": "kumeleme; 0: otomatik"
+     },
+     "oran": {
+      "type": "number",
+      "description": "anomali: listelenecek satır oranı, varsayılan 0.01"
+     },
+     "tur": {
+      "type": "integer",
+      "description": "Derin öğrenmede en çok tur; 0: otomatik"
+     },
+     "ad": {
+      "type": "string",
+      "description": "Çalışma adı"
+     }
+    },
+    "required": [
+     "betik"
+    ]
+   }
+  },
+  {
+   "ad": "ml_tahmin",
+   "aciklama": "Eğitilmiş modeli yeni kayıtlara uygular: dosya, sohbette söylenen tek kayıt veya resim.",
+   "dosya": "scripts/ml.py",
+   "fonksiyon": "ml_tahmin",
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "calisma": {
+      "type": "string",
+      "description": "Çalışma adı; boş: sonuncusu"
+     },
+     "dosya": {
+      "type": "string",
+      "description": "CSV, Excel, SPSS, Stata, SAS, SQLite veya Word tablosu"
+     },
+     "tablo": {
+      "type": "string",
+      "description": "Excel sayfası, SQLite tablosu veya SELECT sorgusu; boş: ilki"
+     },
+     "kayitlar": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Sohbette verilen kayıtlar, ör. [{\"m2\": 120, \"oda\": 3}]"
+     },
+     "klasor": {
+      "type": "string",
+      "description": "Resim klasörü"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "ml_gecmis",
+   "aciklama": "Bu projedeki makine öğrenmesi çalışmalarını ve sonuçlarını listeler.",
+   "dosya": "scripts/ml.py",
+   "fonksiyon": "ml_gecmis",
+   "parametreler": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "ad": "ml_kur",
+   "aciklama": "PyTorch (derin öğrenme) veya XGBoost kurar. Kullanıcı onaylar.",
+   "dosya": "scripts/ml.py",
+   "fonksiyon": "ml_kur",
+   "onay": true,
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "paket": {
+      "type": "string",
+      "enum": [
+       "torch",
+       "xgboost"
+      ]
+     },
+     "ekran_karti": {
+      "type": "boolean",
+      "description": "NVIDIA kartı için birkaç GB'lık sürüm"
+     }
+    },
+    "required": [
+     "paket"
+    ]
+   }
+  }
+ ]
+}

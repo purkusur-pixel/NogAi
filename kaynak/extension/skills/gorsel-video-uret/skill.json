@@ -1,0 +1,403 @@
+{
+  "surum": "1.3.1",
+  "baslik": "Görsel bul, değiştir, görsel ve video üret",
+  "yazar": "NogAi",
+  "simge": "device-camera-video",
+  "gereksinimler": [
+    "Pillow",
+    "huggingface_hub"
+  ],
+  "izinler": [
+    "ag",
+    "llm"
+  ],
+  "ayarlar": [
+    {
+      "ad": "TEK_IS_SINIRI",
+      "etiket": "Tek işte en çok harcama (USD)",
+      "gizli": false,
+      "varsayilan": "2",
+      "yardim": "Tahmini ücreti bunu aşan iş başlatılmaz"
+    },
+    {
+      "ad": "CF_ACCOUNT_ID",
+      "etiket": "Cloudflare Account ID",
+      "gizli": false,
+      "yardim": "Ucuz görsel. Cloudflare paneli > Workers AI > Use REST API"
+    },
+    {
+      "ad": "CF_API_TOKEN",
+      "etiket": "Cloudflare API Token",
+      "gizli": true,
+      "yardim": "Workers AI izinli token"
+    },
+    {
+      "ad": "BFL_API_KEY",
+      "etiket": "FLUX (Black Forest Labs) anahtarı",
+      "gizli": true,
+      "yardim": "Görsel. dashboard.bfl.ai"
+    },
+    {
+      "ad": "CODEX_GORSEL",
+      "etiket": "ChatGPT aboneliğimle üret (evet yazın)",
+      "gizli": false,
+      "yardim": "Anahtar gerekmez. Bilgisayarınızda Codex programı kurulu ve 'codex login' ile ChatGPT hesabınıza girilmiş olmalı"
+    },
+    {
+      "ad": "OPENAI_API_KEY",
+      "etiket": "OpenAI anahtarı",
+      "gizli": true,
+      "yardim": "Görsel. platform.openai.com/api-keys. Kuruluş doğrulaması istenebilir"
+    },
+    {
+      "ad": "GEMINI_API_KEY",
+      "etiket": "Google Gemini anahtarı",
+      "gizli": true,
+      "yardim": "Görsel ve video. aistudio.google.com/apikey. Ücretli hesap gerekir"
+    },
+    {
+      "ad": "RUNWAY_API_KEY",
+      "etiket": "Runway API anahtarı",
+      "gizli": true,
+      "yardim": "Video. dev.runwayml.com. Runway aboneliğinden ayrı kredi ister"
+    },
+    {
+      "ad": "HF_TOKEN",
+      "etiket": "Hugging Face token",
+      "gizli": true,
+      "yardim": "Görsel ve video modelleri. huggingface.co/settings/tokens, Inference Providers izniyle. Ücret Hugging Face bakiyenizden düşer"
+    },
+    {
+      "ad": "PEXELS_API_KEY",
+      "etiket": "Pexels anahtarı",
+      "gizli": true,
+      "yardim": "İsteğe bağlı, ücretsiz stok fotoğraf. pexels.com/api"
+    },
+    {
+      "ad": "ILETISIM",
+      "etiket": "Wikimedia için iletişim",
+      "gizli": false,
+      "yardim": "İsteğe bağlı. Wikimedia sık indirmede iletişim bilgisi ister; buraya yazdığınız adres onlara ve görselin sunucusuna gönderilir"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "gorsel_ara",
+      "aciklama": "İnternette açık lisanslı görsel arar (Openverse, Wikimedia Commons, Pexels). Ücretsiz; lisans ve sayfa adresiyle listeler.",
+      "dosya": "scripts/bulma.py",
+      "fonksiyon": "gorsel_ara",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sorgu": {
+            "type": "string",
+            "description": "Kısa İngilizce arama sözcükleri"
+          },
+          "yon": {
+            "type": "string",
+            "description": "Görselin yönü",
+            "enum": [
+              "yatay",
+              "dikey",
+              "kare"
+            ]
+          },
+          "kaynak": {
+            "type": "string",
+            "description": "Boşsa hepsi",
+            "enum": [
+              "openverse",
+              "commons",
+              "pexels"
+            ]
+          },
+          "lisans": {
+            "type": "string",
+            "description": "ticari: ticari kullanıma ve değiştirmeye izin verenler (varsayılan). hepsi: Openverse'te kısıtlı olanlar da",
+            "enum": [
+              "ticari",
+              "hepsi"
+            ]
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Kaynak başına 1-15, varsayılan 6"
+          }
+        },
+        "required": [
+          "sorgu"
+        ]
+      }
+    },
+    {
+      "ad": "gorsel_indir",
+      "aciklama": "Aramada bulunan görselleri indirir, kaynak ve lisansı KAYNAKLAR.json dosyasına yazar, atıf satırını verir.",
+      "dosya": "scripts/bulma.py",
+      "fonksiyon": "gorsel_indir",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "numaralar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "gorsel_ara sonucundaki numaralar"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "İsteğe bağlı, uzantısız"
+          }
+        },
+        "required": [
+          "numaralar"
+        ]
+      }
+    },
+    {
+      "ad": "medya_servisleri",
+      "aciklama": "Görsel ve video servislerini, anahtar durumunu ve fiyatları listeler. Ücretsiz.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "medya_servisleri",
+      "parametreler": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "ad": "medya_teklif",
+      "aciklama": "Görsel üretme, görsel değiştirme veya video için tahmini ücret ve süre çıkarır, teklif numarası verir. Ücretsiz, üretim yapmaz.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "medya_teklif",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "tur": {
+            "type": "string",
+            "description": "Üretilecek şey",
+            "enum": [
+              "gorsel",
+              "video"
+            ]
+          },
+          "istek": {
+            "type": "string",
+            "description": "İngilizce ayrıntılı tarif; değiştirmede yalnızca yapılacak değişiklik. Şablon kullanılıyorsa boş"
+          },
+          "secenek": {
+            "type": "string",
+            "description": "Tek model: cloudflare-hizli, cloudflare-detayli, flux-klein, flux, chatgpt-abonelik, openai-hizli, openai-detayli, google-gorsel, google-video, runway, runway-hizli veya Hugging Face model adı (sahip/model). Boşsa uygun olanların hepsi"
+          },
+          "oran": {
+            "type": "string",
+            "description": "Varsayılan: girdi görseli varsa ona en yakın oran, yoksa görsel 1:1, video 16:9",
+            "enum": [
+              "1:1",
+              "3:2",
+              "2:3",
+              "4:3",
+              "3:4",
+              "16:9",
+              "9:16",
+              "21:9"
+            ]
+          },
+          "boy": {
+            "type": "string",
+            "description": "Görsel: 1K, 2K, 4K. Video: 360p, 720p, 1080p, 4k"
+          },
+          "kalite": {
+            "type": "string",
+            "description": "Yalnızca OpenAI",
+            "enum": [
+              "dusuk",
+              "orta",
+              "yuksek"
+            ]
+          },
+          "sure": {
+            "type": "integer",
+            "description": "Video süresi, saniye (2-10), varsayılan 5"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "1-4, varsayılan 1"
+          },
+          "girdi_gorselleri": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Düzenlenecek veya videonun ilk karesi olacak görsel. Gerçek kişi içeremez"
+          },
+          "onceki_is": {
+            "type": "string",
+            "description": "Tarifle düzenlenecek videonun iş numarası (yalnızca google-video)"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız çıktı adı"
+          },
+          "secenekler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Aynı işi 2-4 modelle yapıp karşılaştırmak için; tek onayla hepsi üretilir"
+          },
+          "sablon": {
+            "type": "string",
+            "description": "sablon_kaydet ile saklanan şablonun adı"
+          },
+          "alanlar": {
+            "type": "object",
+            "description": "Şablondaki {alan} yerlerine yazılacaklar, İngilizce"
+          },
+          "bolge": {
+            "type": "string",
+            "description": "Yalnızca bu alan değişsin, gerisi aynen kalsın: sol,üst,genişlik,yükseklik; görselin yüzdesi, ör. 10,20,40,30"
+          }
+        },
+        "required": [
+          "tur"
+        ]
+      }
+    },
+    {
+      "ad": "medya_uret",
+      "aciklama": "ÜCRETLİ. Kullanıcının seçtiği teklifi üretir. Alanları medya_teklif sonucundan aynen aktar.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "medya_uret",
+      "onay": true,
+      "sure": 5400,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "teklif_no": {
+            "type": "string",
+            "description": "Teklif numarası"
+          },
+          "servis": {
+            "type": "string",
+            "description": "Tekliften aynen"
+          },
+          "tahmini_ucret": {
+            "type": "string",
+            "description": "Tekliften aynen"
+          },
+          "tahmini_sure": {
+            "type": "string",
+            "description": "Tekliften aynen"
+          },
+          "istek": {
+            "type": "string",
+            "description": "Tekliften aynen"
+          },
+          "girdi": {
+            "type": "string",
+            "description": "Tekliften aynen"
+          }
+        },
+        "required": [
+          "teklif_no",
+          "servis",
+          "tahmini_ucret",
+          "tahmini_sure",
+          "istek",
+          "girdi"
+        ]
+      }
+    },
+    {
+      "ad": "medya_sonuc",
+      "aciklama": "Yarım kalan üretimin dosyasını alır veya son işleri listeler. Yeni ücret çıkarmaz.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "medya_sonuc",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "is_no": {
+            "type": "string",
+            "description": "İş numarası, ör. M1a2b3c"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "sablon_kaydet",
+      "aciklama": "Bir görseli ve değişiklik tarifini yeniden kullanılacak şablon olarak saklar. Ücretsiz.",
+      "dosya": "scripts/sablon.py",
+      "fonksiyon": "sablon_kaydet",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "ad": {
+            "type": "string",
+            "description": "Şablon adı"
+          },
+          "gorsel": {
+            "type": "string",
+            "description": "Şablon görselin yolu"
+          },
+          "istek": {
+            "type": "string",
+            "description": "İngilizce değişiklik tarifi; her kullanımda değişecek yerler {alan} biçiminde, ör. Replace the title with \"{baslik}\""
+          },
+          "bolge": {
+            "type": "string",
+            "description": "İsteğe bağlı: sol,üst,genişlik,yükseklik (yüzde)"
+          }
+        },
+        "required": [
+          "ad",
+          "gorsel",
+          "istek"
+        ]
+      }
+    },
+    {
+      "ad": "sablonlar",
+      "aciklama": "Kayıtlı görsel şablonlarını listeler.",
+      "dosya": "scripts/sablon.py",
+      "fonksiyon": "sablonlar",
+      "parametreler": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "ad": "hf_modeller",
+      "aciklama": "Hugging Face'te şu anda çalıştırılabilen görsel ve video modellerini listeler. Ücretsiz.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "hf_modeller",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "gorev": {
+            "type": "string",
+            "description": "Varsayılan image-to-image",
+            "enum": [
+              "text-to-image",
+              "image-to-image",
+              "text-to-video",
+              "image-to-video"
+            ]
+          },
+          "ara": {
+            "type": "string",
+            "description": "Model adında aranacak sözcük"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "1-30"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

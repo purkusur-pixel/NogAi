@@ -1,0 +1,22 @@
+name: @@AD@@
+services:
+  site:
+    build: ./uygulama
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - veri:/veri
+    # Yalnızca bu makineden açılır; dışarıya Caddy üzerinden HTTPS ile sunulur.
+    ports:
+      - "127.0.0.1:@@PORT@@:@@PORT@@"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    profiles: ["yayin"]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+volumes:
+  veri:
+  caddy:

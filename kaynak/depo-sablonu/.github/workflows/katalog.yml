@@ -1,0 +1,53 @@
+name: Kataloğu güncelle
+on:
+  push:
+    branches: [main]
+    paths: ["paketler/**", "uygulama.json", "araclar/katalog.py"]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: katalog
+jobs:
+  katalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Yeni uygulama sürümünü al
+        if: github.event_name == 'release' && !github.event.release.prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIKET: ${{ github.event.release.tag_name }}
+          NOTLAR: ${{ github.event.release.body }}
+        run: |
+          mkdir -p /tmp/surum
+          gh release download "$ETIKET" --pattern 'NogAiStudio-*' --dir /tmp/surum
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          surum = re.fullmatch(r"v?(\d+\.\d+\.\d+)", os.environ["ETIKET"])[1]
+          adlar = {"win32-x64": f"NogAiStudio-Kurulum-{surum}.exe", "linux-x64": f"NogAiStudio-{surum}-linux-x64.deb",
+                   "darwin-arm64": f"NogAiStudio-{surum}-mac-arm64.dmg", "darwin-x64": f"NogAiStudio-{surum}-mac-x64.dmg"}
+          dosyalar = {}
+          for platform, ad in adlar.items():
+              f = Path("/tmp/surum") / ad
+              if f.exists():
+                  with f.open("rb") as d:
+                      ozet = hashlib.file_digest(d, "sha256").hexdigest()
+                  dosyalar[platform] = {"dosya": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{os.environ['ETIKET']}/{ad}", "sha256": ozet}
+          if not dosyalar:
+              raise SystemExit("Sürümde tanınan kurulum dosyası yok: " + ", ".join(adlar.values()))
+          # dosya ve sha256 alanları 1.14 ve öncesi Windows sürümleri içindir.
+          Path("uygulama.json").write_text(json.dumps({"surum": surum, **dosyalar.get("win32-x64", {}), "dosyalar": dosyalar, "notlar": os.environ["NOTLAR"][:2000]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - run: python3 araclar/katalog.py
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add katalog.json
+          [ -f uygulama.json ] && git add uygulama.json
+          git diff --cached --quiet || { git commit -m "Kataloğu güncelle"; git push; }

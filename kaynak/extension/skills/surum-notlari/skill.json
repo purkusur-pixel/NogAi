@@ -1,0 +1,56 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Sürüm notu yaz (changelog-generator)",
+ "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+ "simge": "versions",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Yazılım",
+   "baslik": "Sürüm notu yaz",
+   "istek": "Son sürümden bu yana yapılan değişiklikler için kullanıcıların anlayacağı sürüm notu yaz."
+  },
+  {
+   "kategori": "Yazılım",
+   "baslik": "Bu hafta ne yaptık?",
+   "istek": "Bu projede son 7 günde yapılanları kısa ve anlaşılır biçimde özetle."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "git_gecmisi",
+   "aciklama": "Git geçmişini türlerine ayırıp listeler. Depoyu değiştirmez.",
+   "dosya": "scripts/gecmis.py",
+   "fonksiyon": "git_gecmisi",
+   "sure": 150,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "depo": {
+      "type": "string",
+      "description": "Depo klasörü, varsayılan çalışma klasörü"
+     },
+     "baslangic": {
+      "type": "string",
+      "description": "Başlangıç etiketi veya commit; boşsa son sürüm etiketi"
+     },
+     "bitis": {
+      "type": "string",
+      "description": "Bitiş, varsayılan HEAD"
+     },
+     "tarihten": {
+      "type": "string",
+      "description": "YYYY-AA-GG; bu tarihten sonrakiler"
+     },
+     "en_cok": {
+      "type": "integer",
+      "description": "Varsayılan 300"
+     }
+    },
+    "required": []
+   }
+  }
+ ]
+}

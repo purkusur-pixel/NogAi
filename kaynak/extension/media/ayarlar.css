@@ -1,0 +1,48 @@
+body { min-height: 100vh; }
+#kok { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 100vh; }
+nav { padding: 22px 10px; border-right: 1px solid var(--cizgi); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 2px; }
+nav img { width: 30px; margin: 0 8px 14px; }
+nav button { display: flex; gap: 9px; align-items: center; background: none; border: 0; border-radius: 6px; padding: 6px 9px; text-align: left; } nav button:hover { background: var(--ustune); } nav button[aria-current=page] { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+nav .geri { margin-bottom: 12px; }
+nav small { margin-top: auto; padding: 0 9px; color: var(--soluk); }
+main { padding: 26px 34px 60px; max-width: 860px; min-width: 0; }
+h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; } h2 { font-size: 14px; font-weight: 600; margin: 26px 0 8px; } .alt { color: var(--soluk); margin: 0 0 18px; max-width: 65ch; }
+.alan { margin: 0 0 14px; max-width: 560px; } .alan > label:not(.sira), .etiket { display: block; font-weight: 600; margin-bottom: 4px; } .alan small, .kucuk { color: var(--soluk); display: block; margin-top: 4px; font-size: 12px; }
+input[type=text], input[type=search], input[type=password], input[type=number], select, textarea { background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border, var(--cizgi)); border-radius: 6px; padding: 5px 9px; width: 100%; min-width: 0; } select { background: var(--vscode-dropdown-background); }
+textarea { resize: vertical; font: 12px/1.5 var(--vscode-editor-font-family); }
+input[type=checkbox], input[type=radio] { accent-color: var(--vscode-button-background); margin: 0; flex: none; }
+.sira { display: flex !important; gap: 8px; align-items: center; flex-wrap: wrap; } .sira > input[type=text], .sira > input[type=search], .sira > input[type=password], .sira > select { flex: 1 1 220px; }
+.secim { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 7px; margin-bottom: 20px; }
+.secim button { display: flex; align-items: center; gap: 8px; text-align: left; background: none; border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 8px 11px; min-width: 0; } .secim button:hover { background: var(--ustune); } .secim button[aria-pressed=true] { border-color: var(--vscode-focusBorder); background: var(--vscode-list-inactiveSelectionBackground); } .secim span { flex: 1; }
+.tamam { color: var(--vscode-testing-iconPassed); } .kotu { color: var(--vscode-errorForeground); } .uyari { color: var(--vscode-editorWarning-foreground); }
+.sonuc { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; } .sonuc:empty { display: none; }
+.liste { border-top: 1px solid var(--cizgi); }
+.satir { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--cizgi); } .satir > .ana:not(.dugme) { flex: 1; min-width: 0; background: none; border: 0; text-align: left; padding: 0; } .satir b { font-weight: 600; } .satir .ana:not(.dugme) span { display: block; color: var(--soluk); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .satir > i { font-size: 18px; color: var(--vurgu); }
+.anahtar { appearance: none; width: 32px !important; height: 18px; border-radius: 9px; background: var(--vscode-input-background); border: 1px solid var(--vscode-descriptionForeground); position: relative; cursor: pointer; } .anahtar::after { content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%; left: 3px; top: 3px; background: var(--vscode-descriptionForeground); transition: left .12s; } .anahtar:checked { background: var(--vscode-button-background); border-color: transparent; } .anahtar:checked::after { left: 17px; background: var(--vscode-button-foreground); } .anahtar:disabled { opacity: .5; cursor: default; }
+.ekle { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.ekle button { background: none; border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 12px 14px; text-align: left; display: grid; grid-template-columns: 20px 1fr; gap: 2px 9px; } .ekle button:hover { background: var(--ustune); } .ekle i { grid-row: span 2; color: var(--vurgu); margin-top: 2px; } .ekle b { font-weight: 600; } .ekle span { color: var(--soluk); }
+.kutucuk { border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 12px 14px; margin: 0 0 14px; } .kutucuk ul { margin: 4px 0 0; padding-left: 18px; }
+.aracsec { display: grid; grid-template-columns: 16px 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--cizgi); } .aracsec code { font: 12px var(--vscode-editor-font-family); overflow-wrap: anywhere; } .aracsec input[type=text] { grid-column: 2 / 4; } .aracsec label { color: var(--soluk); display: flex; gap: 6px; align-items: center; }
+.dosyalist { columns: 2; column-gap: 24px; } .dosyalist button { display: block; width: 100%; background: none; border: 0; padding: 2px 0; color: var(--vurgu); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sartlar { white-space: pre-wrap; max-height: 380px; overflow: auto; border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 12px 14px; margin: 10px 0; }
+pre.cikti { background: var(--kod); border-radius: var(--yari); max-height: 260px; white-space: pre-wrap; overflow-wrap: anywhere; } pre.cikti:empty { display: none; }
+.geri { margin: -6px 0 12px -4px; }
+@media (max-width: 640px) { #kok { grid-template-columns: 1fr; } nav { position: static; height: auto; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--cizgi); padding: 10px; } nav img, nav .geri { margin-bottom: 12px; }
+nav small { display: none; } main { padding: 18px 16px 40px; } .dosyalist { columns: 1; } }
+
+.yerel { display: grid; gap: 8px; margin: 14px 0 18px; }
+.yerel p { margin: 0; }
+h3 { font-size: 1em; font-weight: 600; margin: 16px 0 8px; }
+.kullanim { border-collapse: collapse; margin-bottom: 16px; }
+.kullanim th, .kullanim td { text-align: right; padding: 4px 14px 4px 0; font-weight: 400; font-variant-numeric: tabular-nums; }
+.kullanim th { color: var(--soluk); }
+.kullanim :is(th, td):first-child { text-align: left; }
+.ekadres { margin: 10px 0 18px; }
+.ekadres summary { cursor: pointer; margin-bottom: 8px; }
+.kisa { max-height: 420px; overflow: auto; margin-bottom: 12px; }
+.satir > .kucuk { margin: 0; white-space: nowrap; } .satir > .dugme { flex: none; }
+
+.yersec button[aria-pressed=true] { border-color: var(--vscode-focusBorder); background: var(--vscode-list-inactiveSelectionBackground); }
+.kilavuz h1 { font-size: 20px; margin-bottom: 8px; } .kilavuz h2 { font-size: 15px; margin-top: 24px; } .kilavuz :is(p, ul, ol) { max-width: 72ch; }
+.yersec button { align-content: start; }
+.kutusec { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 11px; border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 12px 14px; margin: 0 0 14px; } .kutusec > input { margin-top: 3px; width: 15px; height: 15px; } .kutusec p { margin: 4px 0 0; color: var(--soluk); max-width: 68ch; } .kutusec .sira { margin-top: 8px; }

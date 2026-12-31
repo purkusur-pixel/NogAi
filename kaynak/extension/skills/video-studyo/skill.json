@@ -1,0 +1,1574 @@
+{
+ "surum": "1.3.1",
+ "baslik": "Video ve slayt stüdyosu",
+ "yazar": "NogAi",
+ "simge": "device-camera-video",
+ "gereksinimler": [
+  "imageio-ffmpeg>=0.6",
+  "Pillow>=11",
+  "numpy>=2",
+  "sherpa-onnx>=1.12.20",
+  "resvg_py",
+  "pypdf>=5"
+ ],
+ "izinler": [
+  "llm"
+ ],
+ "ayarlar": [
+  {
+   "ad": "SES_TANIMA",
+   "etiket": "Ses tanıma yolu",
+   "yardim": "yerel: bu bilgisayarda çalışır, kredi harcamaz. evren: sesi Evren API'ye gönderir (NogAi Studio 1.2.0 gerekir).",
+   "varsayilan": "yerel"
+  },
+  {
+   "ad": "SES_MODELI",
+   "etiket": "Yerel ses modeli",
+   "yardim": "turbo: en doğru, 564 MB indirir. base: daha hızlı, 208 MB, Türkçede daha çok hata yapar.",
+   "varsayilan": "turbo"
+  },
+  {
+   "ad": "WIKIMEDIA_ILETISIM",
+   "etiket": "Wikimedia iletişim bilgisi (isteğe bağlı)",
+   "yardim": "Wikimedia, indirme yapan programdan e-posta veya web adresi ister, yoksa indirmeyi kısıtlayabilir. Yazdığınız bilgi yalnız indirme sırasında o siteye gönderilir."
+  }
+ ],
+ "ornekler": [
+  {
+   "kategori": "Klasörden video",
+   "baslik": "Klasörümden video yap",
+   "istek": "[klasör yolu] klasöründeki fotoğraflardan video yap. Stil: aile. Geçişler yumuşak, her geçiş 1 saniye olsun. Başına \"[başlık]\" yaz."
+  },
+  {
+   "kategori": "Klasörden video",
+   "baslik": "Rastgele geçişli albüm",
+   "istek": "[klasör yolu] klasöründeki fotoğrafları rastgele geçişlerle videoya çevir. Fotoğraf başına 3 saniye, geçiş 0,8 saniye. Başına \"[başlık]\", sonuna \"[kapanış yazısı]\" yaz."
+  },
+  {
+   "kategori": "Klasörden video",
+   "baslik": "Yıllara göre hayat hikâyesi",
+   "istek": "[klasör yolu] klasöründeki fotoğrafları eskiden yeniye sırala, altlarına tarihlerini yaz, eski anılar stilinde video yap. Tarihini bilmediğin fotoğrafı bana sor, uydurma. Başına \"[kişinin adı]\" yaz."
+  },
+  {
+   "kategori": "Klasörden video",
+   "baslik": "Belgedeki resimlerden video",
+   "istek": "[belge.docx] içindeki resimlerden video yap. Belgenin metninden kısa resim altı yazıları çıkar. Stil: sade."
+  },
+  {
+   "kategori": "Yazı ekleme",
+   "baslik": "Resimlerin üzerine yazı",
+   "istek": "[klasör yolu] klasöründeki fotoğraflardan video yap. Her fotoğrafın altına kendi dosya adını, beyaz ve büyükçe yaz. Başına \"[başlık]\" yaz."
+  },
+  {
+   "kategori": "Yazı ekleme",
+   "baslik": "Geçişlere yazı",
+   "istek": "[klasör yolu] klasöründen video yap. Geçiş anlarında ortada sırayla şunlar görünsün: \"[1. yazı]\", \"[2. yazı]\", \"[3. yazı]\". Geçişler 1,2 saniye sürsün."
+  },
+  {
+   "kategori": "Şablon",
+   "baslik": "Bunun şablonunu da üret",
+   "istek": "Az önce yaptığın videonun düzenini \"[şablon adı]\" adıyla şablon olarak kaydet."
+  },
+  {
+   "kategori": "Şablon",
+   "baslik": "Şablonla yeni video",
+   "istek": "\"[şablon adı]\" şablonunu kullanarak [klasör yolu] klasöründeki fotoğraflardan video yap. Başına \"[başlık]\" yaz."
+  },
+  {
+   "kategori": "Müzikle",
+   "baslik": "Müziğime uydur",
+   "istek": "[klasör yolu] klasöründeki fotoğrafları [müzik.mp3] ile videoya çevir. Geçişler müziğin vuruşlarına denk gelsin, video müzikle birlikte bitsin. Stil: sinematik."
+  },
+  {
+   "kategori": "Müzikle",
+   "baslik": "SlaytFilm taslağı hazırla",
+   "istek": "[klasör yolu] klasöründeki fotoğraflar ve [müzik.mp3] ile SlaytFilm'de açıp düzenleyebileceğim bir taslak hazırla. Geçişler müziğe uysun, video üretme."
+  },
+  {
+   "kategori": "Müzikle",
+   "baslik": "Telifsiz müzik bul ve ekle",
+   "istek": "[video.mp4] için sakin, telifsiz bir müzik öner. Seçtiğimi indirip videonun altına, konuşmaları bastırmayacak düzeyde ekle."
+  },
+  {
+   "kategori": "Efekt ve geçiş",
+   "baslik": "Nostaljik",
+   "istek": "[klasör yolu] klasöründeki fotoğraflardan nostaljik filtrelerle, yumuşak geçişlerle video yap. Geçişler 1,5 saniye sürsün."
+  },
+  {
+   "kategori": "Efekt ve geçiş",
+   "baslik": "Hızlı ve hareketli",
+   "istek": "[klasör yolu] klasöründen spor stilinde, hareketli geçişlerle, geçişleri 0,3 saniye olan 30 saniyelik dikey (9:16) video yap."
+  },
+  {
+   "kategori": "Efekt ve geçiş",
+   "baslik": "Siyah beyaz sinema",
+   "istek": "[klasör yolu] klasöründen siyah-beyaz stilde video yap. Şekilli geçişler kullan, fotoğraf başına 4 saniye. Başına \"[başlık]\" yaz."
+  },
+  {
+   "kategori": "İnternetten görselle",
+   "baslik": "Bir kişinin fotoğraflarından",
+   "istek": "[kişinin adı] için açık lisanslı fotoğrafları bul, gençliğinden bugüne sırala ve müzikli video yap. Tarihini doğrulayamadığın fotoğrafı sıraya sokma, kaynakları sona yaz, kaç fotoğraf bulduğunu söyle."
+  },
+  {
+   "kategori": "Kesme ve ses",
+   "baslik": "Aralığı kes, başka yere ekle",
+   "istek": "[a.mp4] videosunun 0:05 ile 0:08 arasını [b.mp4] videosunun 20. saniyesine ekle."
+  },
+  {
+   "kategori": "Kesme ve ses",
+   "baslik": "Sesi ayır ve yazıya çevir",
+   "istek": "[video.mp4] videosunun sesini ayır, konuşmayı tanı ve zamanlı metin olarak ver."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "medya_bilgi",
+   "aciklama": "Video, ses veya resmin süresini, boyutunu, sesini okur. sahneler=true sahne değişim anlarını listeler.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "medya_bilgi",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "sahneler": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  },
+  {
+   "ad": "medya_kes",
+   "aciklama": "Videoda veya seste aralık siler (sil), yalnız verilen aralıkları verilen sırayla bırakır (tut) veya anlardan ayrı dosyalara böler (bol: yalnız bas).",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "medya_kes",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "araliklar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "bas": {
+         "type": "string",
+         "description": "Zaman: '1:23,5', '83', '1 dk 5 sn', 'sondan 5 sn', 'son'"
+        },
+        "son": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "islem": {
+      "type": "string",
+      "enum": [
+       "sil",
+       "tut",
+       "bol"
+      ]
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya",
+     "araliklar",
+     "islem"
+    ]
+   }
+  },
+  {
+   "ad": "medya_birlestir",
+   "aciklama": "Video, resim veya sesleri sırayla uç uca ekler.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "medya_birlestir",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosyalar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "gecis": {
+      "type": "string",
+      "enum": [
+       "yok",
+       "yumusak",
+       "siyah",
+       "beyaz",
+       "bulanik",
+       "yakinlas",
+       "sola",
+       "saga",
+       "yukari",
+       "asagi",
+       "ustune-sola",
+       "ustune-saga",
+       "acilarak",
+       "silme",
+       "capraz",
+       "daire",
+       "saat",
+       "kapi",
+       "jaluzi",
+       "parca",
+       "piksel",
+       "sikistir",
+       "ruzgar"
+      ]
+     },
+     "gecis_sn": {
+      "type": "number"
+     },
+     "oran": {
+      "type": "string",
+      "description": "16:9, 9:16, 1:1, 4:5, 4:3, 21:9, 2:3"
+     },
+     "resim_sn": {
+      "type": "number",
+      "description": "Resimlerin süresi, varsayılan 3"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosyalar"
+    ]
+   }
+  },
+  {
+   "ad": "video_ekle",
+   "aciklama": "Ana videoya başka video, resim veya SVG ekler. araya: o anda araya girer, süre uzar. ustune: o sırada tam ekran görünür, süre değişmez. kose: küçük pencere veya logo.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "video_ekle",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ana": {
+      "type": "string"
+     },
+     "eklenen": {
+      "type": "string"
+     },
+     "an": {
+      "type": "string",
+      "description": "Ana videoda ekleneceği an. Zaman: '1:23,5', '83', '1 dk 5 sn', 'sondan 5 sn', 'son'"
+     },
+     "mod": {
+      "type": "string",
+      "enum": [
+       "araya",
+       "ustune",
+       "kose"
+      ]
+     },
+     "bas": {
+      "type": "string",
+      "description": "Eklenen videonun kullanılacak başı"
+     },
+     "son": {
+      "type": "string",
+      "description": "Eklenen videonun kullanılacak sonu"
+     },
+     "sure": {
+      "type": "number",
+      "description": "Görünme süresi, saniye"
+     },
+     "ses": {
+      "type": "string",
+      "description": "ustune ve kose için, varsayılan ana",
+      "enum": [
+       "ana",
+       "eklenen",
+       "karistir"
+      ]
+     },
+     "konum": {
+      "type": "string",
+      "enum": [
+       "sol-ust",
+       "sag-ust",
+       "sol-alt",
+       "sag-alt",
+       "orta",
+       "ust",
+       "alt"
+      ]
+     },
+     "boyut": {
+      "type": "number",
+      "description": "kose genişliği, ana videonun yüzdesi"
+     },
+     "yesil_perde": {
+      "type": "string",
+      "description": "yesil, mavi veya #RRGGBB: bu rengi saydamlaştırır"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "ana",
+     "eklenen",
+     "mod"
+    ]
+   }
+  },
+  {
+   "ad": "video_ayarla",
+   "aciklama": "Hız, ters oynatma, filtre, renk, oran, döndürme, ses düzeyi, kararma. bas/son verilirse yalnız o aralığa uygulanır.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "video_ayarla",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "bas": {
+      "type": "string",
+      "description": "Zaman: '1:23,5', '83', '1 dk 5 sn', 'sondan 5 sn', 'son'"
+     },
+     "son": {
+      "type": "string"
+     },
+     "hiz": {
+      "type": "number",
+      "description": "0.5 ağır çekim, 2 iki kat hızlı"
+     },
+     "ters": {
+      "type": "boolean"
+     },
+     "filtre": {
+      "type": "string",
+      "enum": [
+       "yok",
+       "siyah-beyaz",
+       "kara-film",
+       "sepya",
+       "vintage",
+       "eski-film",
+       "vhs",
+       "mat",
+       "sicak",
+       "soguk",
+       "canli",
+       "sinematik",
+       "ruya",
+       "piksel",
+       "keskin"
+      ]
+     },
+     "oran": {
+      "type": "string",
+      "description": "16:9, 9:16, 1:1, 4:5, 4:3, 21:9, 2:3"
+     },
+     "yerlesim": {
+      "type": "string",
+      "description": "Oran değişince boş kalan yer",
+      "enum": [
+       "bulanik",
+       "doldur",
+       "sigdir"
+      ]
+     },
+     "dondur": {
+      "type": "integer",
+      "enum": [
+       90,
+       180,
+       270
+      ]
+     },
+     "ayna": {
+      "type": "boolean"
+     },
+     "parlaklik": {
+      "type": "number",
+      "description": "-100..100"
+     },
+     "kontrast": {
+      "type": "number",
+      "description": "-100..100"
+     },
+     "doygunluk": {
+      "type": "number",
+      "description": "-100..100"
+     },
+     "ses_duzeyi": {
+      "type": "number",
+      "description": "0 sessiz, 1 aynı, 2 iki kat"
+     },
+     "ses_dengele": {
+      "type": "boolean",
+      "description": "Ses yüksekliğini eşitler"
+     },
+     "kararma": {
+      "type": "number",
+      "description": "Açılış ve kapanış kararması, saniye"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  },
+  {
+   "ad": "yazi_ekle",
+   "aciklama": "Videonun üstüne zamanlı yazılar koyar.",
+   "dosya": "scripts/slayt.py",
+   "fonksiyon": "yazi_ekle",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "video": {
+      "type": "string"
+     },
+     "yazilar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "metin": {
+         "type": "string"
+        },
+        "bas": {
+         "type": "string",
+         "description": "Zaman: '1:23,5', '83', '1 dk 5 sn', 'sondan 5 sn', 'son'"
+        },
+        "son": {
+         "type": "string"
+        },
+        "konum": {
+         "type": "string",
+         "enum": [
+          "ust",
+          "orta",
+          "alt",
+          "sol-ust",
+          "sag-ust",
+          "sol-alt",
+          "sag-alt"
+         ]
+        },
+        "boyut": {
+         "type": "number",
+         "description": "Kısa kenarın yüzdesi, varsayılan 7"
+        },
+        "renk": {
+         "type": "string",
+         "description": "#RRGGBB"
+        },
+        "yazi": {
+         "type": "string",
+         "enum": [
+          "sade",
+          "ince",
+          "zarif",
+          "kalin",
+          "el-yazisi",
+          "daktilo"
+         ]
+        },
+        "efekt": {
+         "type": "string",
+         "enum": [
+          "golge",
+          "kontur",
+          "neon",
+          "yok"
+         ]
+        },
+        "kutu": {
+         "type": "boolean"
+        },
+        "hareket": {
+         "type": "string",
+         "enum": [
+          "belir",
+          "alttan",
+          "ustten",
+          "soldan",
+          "sagdan",
+          "yok"
+         ]
+        }
+       },
+       "required": [
+        "metin"
+       ]
+      }
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "video",
+     "yazilar"
+    ]
+   }
+  },
+  {
+   "ad": "kare_al",
+   "aciklama": "Verilen anlardaki kareleri PNG kaydeder.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "kare_al",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "zamanlar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya",
+     "zamanlar"
+    ]
+   }
+  },
+  {
+   "ad": "disa_aktar",
+   "aciklama": "Videoyu MP4, WebM veya GIF yapar, küçültür, istenen MB altına indirir.",
+   "dosya": "scripts/video.py",
+   "fonksiyon": "disa_aktar",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "bicim": {
+      "type": "string",
+      "enum": [
+       "mp4",
+       "webm",
+       "gif"
+      ]
+     },
+     "en_cok_mb": {
+      "type": "number"
+     },
+     "yukseklik": {
+      "type": "integer",
+      "description": "Kısa kenar: 1080, 720, 480"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  },
+  {
+   "ad": "ses_ayir",
+   "aciklama": "Videonun sesini ayrı dosyaya çıkarır. sessiz_video=true sesi çıkarılmış videoyu da verir.",
+   "dosya": "scripts/ses.py",
+   "fonksiyon": "ses_ayir",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "bicim": {
+      "type": "string",
+      "enum": [
+       "mp3",
+       "wav",
+       "m4a",
+       "flac",
+       "ogg"
+      ]
+     },
+     "bas": {
+      "type": "string",
+      "description": "Zaman: '1:23,5', '83', '1 dk 5 sn', 'sondan 5 sn', 'son'"
+     },
+     "son": {
+      "type": "string"
+     },
+     "sessiz_video": {
+      "type": "boolean"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  },
+  {
+   "ad": "ses_ekle",
+   "aciklama": "Videoya müzik veya konuşma ekler (karistir) ya da sesini değiştirir (degistir). Görüntü yeniden kodlanmaz.",
+   "dosya": "scripts/ses.py",
+   "fonksiyon": "ses_ekle",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "video": {
+      "type": "string"
+     },
+     "ses": {
+      "type": "string"
+     },
+     "mod": {
+      "type": "string",
+      "enum": [
+       "karistir",
+       "degistir"
+      ]
+     },
+     "an": {
+      "type": "string",
+      "description": "Videoda başlayacağı an"
+     },
+     "ses_bas": {
+      "type": "string",
+      "description": "Ses dosyasının neresinden başlanacağı"
+     },
+     "duzey": {
+      "type": "number",
+      "description": "Eklenen ses, varsayılan 0.35"
+     },
+     "asil_duzey": {
+      "type": "number",
+      "description": "Videonun kendi sesi, varsayılan 1"
+     },
+     "dongu": {
+      "type": "boolean",
+      "description": "Kısa müziği video boyunca yinele"
+     },
+     "kis": {
+      "type": "boolean",
+      "description": "Konuşma sırasında müziği kıs, varsayılan true"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "video",
+     "ses"
+    ]
+   }
+  },
+  {
+   "ad": "sessizlik_kes",
+   "aciklama": "Konuşmadaki uzun sessizlikleri çıkarır.",
+   "dosya": "scripts/ses.py",
+   "fonksiyon": "sessizlik_kes",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "en_az_sn": {
+      "type": "number",
+      "description": "Kesilecek en kısa sessizlik, varsayılan 0.6"
+     },
+     "pay": {
+      "type": "number",
+      "description": "Konuşmanın iki yanında bırakılan pay, varsayılan 0.15"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  },
+  {
+   "ad": "ses_tanima",
+   "aciklama": "Konuşmayı zamanlı metne çevirir (.txt, .srt). ara verilirse sözün geçtiği zamanları döndürür. Sonuç saklanır, ikinci çağrı beklemez.",
+   "dosya": "scripts/tanima.py",
+   "fonksiyon": "ses_tanima",
+   "sure": 14400,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string"
+     },
+     "dil": {
+      "type": "string",
+      "description": "tr, en, de... veya oto"
+     },
+     "ara": {
+      "type": "string"
+     },
+     "indir": {
+      "type": "boolean",
+      "description": "Kullanıcı model indirmeyi kabul ettiyse true"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  },
+  {
+   "ad": "altyazi_ekle",
+   "aciklama": "Videoya altyazı işler. altyazi verilmezse konuşmadan üretir. vurgulu: söylenen kelimeyi renklendirir.",
+   "dosya": "scripts/tanima.py",
+   "fonksiyon": "altyazi_ekle",
+   "sure": 14400,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "video": {
+      "type": "string"
+     },
+     "altyazi": {
+      "type": "string",
+      "description": ".srt veya .vtt"
+     },
+     "dil": {
+      "type": "string"
+     },
+     "stil": {
+      "type": "string",
+      "enum": [
+       "klasik",
+       "kutu",
+       "vurgulu"
+      ]
+     },
+     "konum": {
+      "type": "string",
+      "enum": [
+       "alt",
+       "orta",
+       "ust"
+      ]
+     },
+     "boyut": {
+      "type": "number",
+      "description": "Kısa kenarın yüzdesi, varsayılan 5.5"
+     },
+     "renk": {
+      "type": "string",
+      "description": "#RRGGBB"
+     },
+     "vurgu": {
+      "type": "string",
+      "description": "#RRGGBB"
+     },
+     "gom": {
+      "type": "boolean",
+      "description": "false: açılıp kapanabilen altyazı izi"
+     },
+     "indir": {
+      "type": "boolean",
+      "description": "Kullanıcı model indirmeyi kabul ettiyse true"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "video"
+    ]
+   }
+  },
+  {
+   "ad": "slayt_video",
+   "aciklama": "Fotoğraf, video, yazı sayfası ve jenerikten müzikli, geçişli video üretir (PowerPoint değil). dosya verilmeyen slayt yazı sayfasıdır.",
+   "dosya": "scripts/slayt.py",
+   "fonksiyon": "slayt_video",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "slaytlar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "dosya": {
+         "type": "string",
+         "description": "Fotoğraf, video veya SVG"
+        },
+        "baslik": {
+         "type": "string"
+        },
+        "metin": {
+         "type": "string",
+         "description": "jenerikte satır satır 'Görev: İsim'"
+        },
+        "jenerik": {
+         "type": "boolean",
+         "description": "Kayan jenerik"
+        },
+        "sure": {
+         "type": "number",
+         "description": "saniye"
+        },
+        "bas": {
+         "type": "string",
+         "description": "Videonun kullanılacak başı"
+        },
+        "son": {
+         "type": "string"
+        },
+        "ses": {
+         "type": "string",
+         "description": "Bu slaytta çalacak ses; süre buna uyar"
+        },
+        "kaynak": {
+         "type": "string",
+         "description": "Jeneriğe yazılacak atıf"
+        },
+        "klip_sesi": {
+         "type": "boolean",
+         "description": "Videonun kendi sesi, varsayılan true"
+        },
+        "arkaplan": {
+         "type": "string",
+         "description": "Yazı sayfası: gece, gunbatimi, bokeh, yildizli, neon, altin, okyanus, pastel, beyaz, siyah veya #RRGGBB"
+        },
+        "yerlesim": {
+         "type": "string",
+         "enum": [
+          "bulanik",
+          "doldur",
+          "sigdir"
+         ]
+        },
+        "hareket": {
+         "type": "string",
+         "description": "Fotoğrafta yavaş yakınlaşma",
+         "enum": [
+          "yakinlas",
+          "uzaklas",
+          "yok"
+         ]
+        },
+        "filtre": {
+         "type": "string",
+         "enum": [
+          "yok",
+          "siyah-beyaz",
+          "kara-film",
+          "sepya",
+          "vintage",
+          "eski-film",
+          "vhs",
+          "mat",
+          "sicak",
+          "soguk",
+          "canli",
+          "sinematik",
+          "ruya",
+          "piksel",
+          "keskin",
+          "nostaljik-filtreler",
+          "siyah-beyaz-filtreler",
+          "renk-filtreleri",
+          "sinema-filtreleri"
+         ]
+        },
+        "gecis": {
+         "type": "string",
+         "description": "Bu slayta geçiş",
+         "enum": [
+          "yok",
+          "stil",
+          "rastgele",
+          "yumusak",
+          "siyah",
+          "beyaz",
+          "bulanik",
+          "yakinlas",
+          "sola",
+          "saga",
+          "yukari",
+          "asagi",
+          "ustune-sola",
+          "ustune-saga",
+          "acilarak",
+          "silme",
+          "capraz",
+          "daire",
+          "saat",
+          "kapi",
+          "jaluzi",
+          "parca",
+          "piksel",
+          "sikistir",
+          "ruzgar",
+          "yumusak-gecisler",
+          "kayan-gecisler",
+          "sekilli-gecisler",
+          "hareketli-gecisler"
+         ]
+        },
+        "gecis_sn": {
+         "type": "number"
+        },
+        "gecis_yazisi": {
+         "type": "string",
+         "description": "Bu slayta geçerken görünecek yazı"
+        },
+        "boyut": {
+         "type": "number"
+        },
+        "konum": {
+         "type": "string",
+         "description": "ust, orta, alt, sol-alt..."
+        },
+        "renk": {
+         "type": "string",
+         "description": "#RRGGBB"
+        },
+        "yazi": {
+         "type": "string",
+         "enum": [
+          "sade",
+          "ince",
+          "zarif",
+          "kalin",
+          "el-yazisi",
+          "daktilo"
+         ]
+        },
+        "efekt": {
+         "type": "string",
+         "enum": [
+          "golge",
+          "kontur",
+          "neon",
+          "yok"
+         ]
+        },
+        "kutu": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "stil": {
+      "type": "string",
+      "enum": [
+       "sade",
+       "sinematik",
+       "eski-anilar",
+       "dugun",
+       "dogum-gunu",
+       "spor",
+       "seyahat",
+       "retro",
+       "aile",
+       "siyah-beyaz"
+      ]
+     },
+     "oran": {
+      "type": "string",
+      "description": "16:9, 9:16, 1:1, 4:5, 4:3, 21:9, 2:3"
+     },
+     "cozunurluk": {
+      "type": "integer",
+      "description": "Kısa kenar, varsayılan 1080"
+     },
+     "fps": {
+      "type": "integer"
+     },
+     "gecis": {
+      "type": "string",
+      "description": "stil: stile uygun karışık; rastgele: hepsinden karışık",
+      "enum": [
+       "yok",
+       "stil",
+       "rastgele",
+       "yumusak",
+       "siyah",
+       "beyaz",
+       "bulanik",
+       "yakinlas",
+       "sola",
+       "saga",
+       "yukari",
+       "asagi",
+       "ustune-sola",
+       "ustune-saga",
+       "acilarak",
+       "silme",
+       "capraz",
+       "daire",
+       "saat",
+       "kapi",
+       "jaluzi",
+       "parca",
+       "piksel",
+       "sikistir",
+       "ruzgar",
+       "yumusak-gecisler",
+       "kayan-gecisler",
+       "sekilli-gecisler",
+       "hareketli-gecisler"
+      ]
+     },
+     "gecis_sn": {
+      "type": "number"
+     },
+     "gecis_yazilari": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Geçiş anlarında ortada görünecek yazılar, sırayla; atlanacak geçişe boş yazı"
+     },
+     "yazi_ayari": {
+      "type": "object",
+      "properties": {
+       "konum": {
+        "type": "string",
+        "enum": [
+         "ust",
+         "orta",
+         "alt",
+         "sol-ust",
+         "sag-ust",
+         "sol-alt",
+         "sag-alt"
+        ]
+       },
+       "renk": {
+        "type": "string",
+        "description": "#RRGGBB"
+       },
+       "yazi": {
+        "type": "string",
+        "enum": [
+         "sade",
+         "ince",
+         "zarif",
+         "kalin",
+         "el-yazisi",
+         "daktilo"
+        ]
+       },
+       "boyut": {
+        "type": "number",
+        "description": "Kısa kenarın yüzdesi, varsayılan 6"
+       },
+       "efekt": {
+        "type": "string",
+        "enum": [
+         "golge",
+         "kontur",
+         "neon",
+         "yok"
+        ]
+       },
+       "kutu": {
+        "type": "boolean",
+        "description": "Koyu zemin, varsayılan true"
+       },
+       "yazi_hareketi": {
+        "type": "string",
+        "enum": [
+         "belir",
+         "alttan",
+         "ustten",
+         "soldan",
+         "sagdan",
+         "yok"
+        ]
+       }
+      }
+     },
+     "filtre": {
+      "type": "string",
+      "enum": [
+       "yok",
+       "siyah-beyaz",
+       "kara-film",
+       "sepya",
+       "vintage",
+       "eski-film",
+       "vhs",
+       "mat",
+       "sicak",
+       "soguk",
+       "canli",
+       "sinematik",
+       "ruya",
+       "piksel",
+       "keskin",
+       "nostaljik-filtreler",
+       "siyah-beyaz-filtreler",
+       "renk-filtreleri",
+       "sinema-filtreleri"
+      ]
+     },
+     "muzik": {
+      "type": "string"
+     },
+     "muzik_duzeyi": {
+      "type": "number",
+      "description": "0-2"
+     },
+     "muzige_uy": {
+      "type": "boolean",
+      "description": "Süreleri müziğe, geçişleri vuruşlara uydurur"
+     },
+     "toplam": {
+      "type": "string",
+      "description": "Videonun süresi: '1:30' veya 'muzik'"
+     },
+     "cikti": {
+      "type": "string",
+      "description": "taslak: SlaytFilm projesi, video üretmez",
+      "enum": [
+       "video",
+       "taslak",
+       "ikisi"
+      ]
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "slaytlar"
+    ]
+   }
+  },
+  {
+   "ad": "klasor_incele",
+   "aciklama": "Klasördeki veya belgedeki (docx, pptx, pdf, epub, zip) fotoğraf ve videoları boyut, tarih ve atıf bilgisiyle listeler.",
+   "dosya": "scripts/album.py",
+   "fonksiyon": "klasor_incele",
+   "sure": 900,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kaynak": {
+      "type": "string",
+      "description": "Klasör veya belge yolu"
+     }
+    },
+    "required": [
+     "kaynak"
+    ]
+   }
+  },
+  {
+   "ad": "klasor_video",
+   "aciklama": "Bir klasördeki veya belgedeki bütün görsellerden tek çağrıda stilli, geçişli, müzikli video ya da SlaytFilm taslağı yapar. Başına ve sonuna yazı koyar.",
+   "dosya": "scripts/album.py",
+   "fonksiyon": "klasor_video",
+   "sure": 7200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kaynak": {
+      "type": "string",
+      "description": "Klasör veya belge yolu"
+     },
+     "sablon": {
+      "type": "string",
+      "description": "Kayıtlı video şablonunun adı; verilen diğer alanlar şablonu geçer"
+     },
+     "stil": {
+      "type": "string",
+      "enum": [
+       "sade",
+       "sinematik",
+       "eski-anilar",
+       "dugun",
+       "dogum-gunu",
+       "spor",
+       "seyahat",
+       "retro",
+       "aile",
+       "siyah-beyaz"
+      ]
+     },
+     "baslik": {
+      "type": "string",
+      "description": "Başa konacak yazı"
+     },
+     "alt_baslik": {
+      "type": "string"
+     },
+     "kapanis": {
+      "type": "string",
+      "description": "Sona konacak yazı"
+     },
+     "sira": {
+      "type": "string",
+      "description": "tarih: tarihi bilinmeyen dosyalar sona konur",
+      "enum": [
+       "ad",
+       "tarih",
+       "verilen",
+       "rastgele"
+      ]
+     },
+     "etiket": {
+      "type": "string",
+      "description": "Fotoğraf altına yazılacak",
+      "enum": [
+       "yok",
+       "tarih",
+       "ad"
+      ]
+     },
+     "bilgiler": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "dosya": {
+         "type": "string",
+         "description": "Klasördeki dosya adı; boşsa tarih sırasına giren yazı sayfası"
+        },
+        "tarih": {
+         "type": "string",
+         "description": "1975 veya 1975-04-12; yalnız bilinen tarih"
+        },
+        "baslik": {
+         "type": "string"
+        },
+        "metin": {
+         "type": "string",
+         "description": "Fotoğraf altı yazısı"
+        },
+        "sure": {
+         "type": "number"
+        },
+        "gecis": {
+         "type": "string",
+         "description": "Bu slayta geçiş, genel seçeneklerle aynı"
+        },
+        "gecis_sn": {
+         "type": "number"
+        },
+        "gecis_yazisi": {
+         "type": "string",
+         "description": "Bu görsele geçerken görünecek yazı"
+        },
+        "filtre": {
+         "type": "string"
+        },
+        "konum": {
+         "type": "string",
+         "description": "Yazının yeri: ust, orta, alt, sol-alt..."
+        },
+        "renk": {
+         "type": "string"
+        },
+        "boyut": {
+         "type": "number"
+        },
+        "kaynak": {
+         "type": "string",
+         "description": "Jeneriğe yazılacak atıf"
+        }
+       }
+      },
+      "description": "İsteğe bağlı, dosya başına"
+     },
+     "foto_sn": {
+      "type": "number",
+      "description": "Fotoğraf başına saniye"
+     },
+     "toplam": {
+      "type": "string",
+      "description": "Videonun süresi: '1:30' veya 'muzik'"
+     },
+     "gecis": {
+      "type": "string",
+      "description": "stil: stile uygun karışık; rastgele: hepsinden karışık",
+      "enum": [
+       "yok",
+       "stil",
+       "rastgele",
+       "yumusak",
+       "siyah",
+       "beyaz",
+       "bulanik",
+       "yakinlas",
+       "sola",
+       "saga",
+       "yukari",
+       "asagi",
+       "ustune-sola",
+       "ustune-saga",
+       "acilarak",
+       "silme",
+       "capraz",
+       "daire",
+       "saat",
+       "kapi",
+       "jaluzi",
+       "parca",
+       "piksel",
+       "sikistir",
+       "ruzgar",
+       "yumusak-gecisler",
+       "kayan-gecisler",
+       "sekilli-gecisler",
+       "hareketli-gecisler"
+      ]
+     },
+     "gecis_sn": {
+      "type": "number",
+      "description": "Geçiş süresi, saniye"
+     },
+     "gecis_yazilari": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Geçiş anlarında ortada görünecek yazılar, sırayla; atlanacak geçişe boş yazı"
+     },
+     "yazi_ayari": {
+      "type": "object",
+      "properties": {
+       "konum": {
+        "type": "string",
+        "enum": [
+         "ust",
+         "orta",
+         "alt",
+         "sol-ust",
+         "sag-ust",
+         "sol-alt",
+         "sag-alt"
+        ]
+       },
+       "renk": {
+        "type": "string",
+        "description": "#RRGGBB"
+       },
+       "yazi": {
+        "type": "string",
+        "enum": [
+         "sade",
+         "ince",
+         "zarif",
+         "kalin",
+         "el-yazisi",
+         "daktilo"
+        ]
+       },
+       "boyut": {
+        "type": "number",
+        "description": "Kısa kenarın yüzdesi, varsayılan 6"
+       },
+       "efekt": {
+        "type": "string",
+        "enum": [
+         "golge",
+         "kontur",
+         "neon",
+         "yok"
+        ]
+       },
+       "kutu": {
+        "type": "boolean",
+        "description": "Koyu zemin, varsayılan true"
+       },
+       "yazi_hareketi": {
+        "type": "string",
+        "enum": [
+         "belir",
+         "alttan",
+         "ustten",
+         "soldan",
+         "sagdan",
+         "yok"
+        ]
+       }
+      }
+     },
+     "filtre": {
+      "type": "string",
+      "description": "Efekt; boşsa stilinki",
+      "enum": [
+       "yok",
+       "siyah-beyaz",
+       "kara-film",
+       "sepya",
+       "vintage",
+       "eski-film",
+       "vhs",
+       "mat",
+       "sicak",
+       "soguk",
+       "canli",
+       "sinematik",
+       "ruya",
+       "piksel",
+       "keskin",
+       "nostaljik-filtreler",
+       "siyah-beyaz-filtreler",
+       "renk-filtreleri",
+       "sinema-filtreleri"
+      ]
+     },
+     "muzik": {
+      "type": "string",
+      "description": "Müzik dosyası; şablonun müziği istenmezse 'yok'"
+     },
+     "muzige_uy": {
+      "type": "boolean",
+      "description": "Geçişleri vuruşlara oturtur, varsayılan true"
+     },
+     "oran": {
+      "type": "string",
+      "description": "16:9, 9:16, 1:1, 4:5, 4:3, 21:9, 2:3"
+     },
+     "cikti": {
+      "type": "string",
+      "description": "taslak: SlaytFilm'de düzenlenecek proje, video üretmez",
+      "enum": [
+       "video",
+       "taslak",
+       "ikisi"
+      ]
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": "Çıktı adı, isteğe bağlı"
+     }
+    },
+    "required": [
+     "kaynak"
+    ]
+   }
+  },
+  {
+   "ad": "video_sablonu",
+   "aciklama": "klasor_video veya slayt_video ile yapılmış videonun düzenini (süre, geçiş, efekt, yazı yeri, müzik) yeniden kullanılacak şablon olarak kaydeder ya da şablonları listeler.",
+   "dosya": "scripts/album.py",
+   "fonksiyon": "video_sablonu",
+   "sure": 60,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "islem": {
+      "type": "string",
+      "enum": [
+       "kaydet",
+       "listele"
+      ]
+     },
+     "ad": {
+      "type": "string",
+      "description": "Şablon adı"
+     },
+     "video": {
+      "type": "string",
+      "description": "Şablonu çıkarılacak video; boşsa son yapılan"
+     }
+    },
+    "required": [
+     "islem"
+    ]
+   }
+  },
+  {
+   "ad": "kutuphane",
+   "aciklama": "Telifsiz müzik, doğa sesi, arka plan videosu ve fotoğrafı arar; indir=kayıt numarası ile indirir.",
+   "dosya": "scripts/kutuphane.py",
+   "fonksiyon": "kutuphane",
+   "sure": 3600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "tur": {
+      "type": "string",
+      "enum": [
+       "muzik",
+       "doga",
+       "video",
+       "foto"
+      ]
+     },
+     "ara": {
+      "type": "string",
+      "description": "ör. mozart, türk, yağmur, orman"
+     },
+     "ruh": {
+      "type": "string",
+      "enum": [
+       "sakin",
+       "duygusal",
+       "neseli",
+       "coskulu",
+       "dramatik"
+      ]
+     },
+     "indir": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "tur"
+    ]
+   }
+  }
+ ]
+}

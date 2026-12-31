@@ -1,0 +1,15 @@
+.alan{background:var(--kart);border:1px solid var(--cizgi);border-radius:8px;overflow:hidden;position:relative}
+.alan svg,.alan canvas{display:block;width:100%;touch-action:none}
+.efsane{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 10px}
+.efsane button{display:flex;align-items:center;gap:7px;border-color:transparent;background:none;padding:3px 8px;overflow-wrap:anywhere;text-align:left}
+.efsane button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.efsane button[aria-pressed=true]{background:none;border-color:transparent}
+.kaydirici{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 20px;margin:0 0 12px}
+.kaydirici label{display:grid;grid-template-columns:auto 1fr 64px auto;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.kaydirici input{width:100%;accent-color:var(--vurgu)}
+.kaydirici button{padding:2px 8px;font-size:12px}
+.tablo{max-height:340px;overflow:auto;margin-top:12px;border:1px solid var(--cizgi);border-radius:8px;background:var(--kart)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 12px;border-bottom:1px solid var(--izgara)}
+th{position:sticky;top:0;background:var(--kart);font-weight:600}
+.not{margin:8px 2px 0;font-size:12.5px;color:var(--soluk)}

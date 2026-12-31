@@ -1,0 +1,51 @@
+@page "/{Yol}"
+@using Site.Tablolar
+@inject Veritabani Vt
+@inject NavigationManager Gezgin
+<PageTitle>@_t?.Bilgi.Cogul</PageTitle>
+<HeadContent><link rel="stylesheet" href="@Assets["panel.css"]"></HeadContent>
+
+@if (_t is not null)
+{
+  <h1>@_t.Bilgi.Cogul</h1>
+  <form class="ara" method="get" role="search"><input type="search" name="q" value="@Q" aria-label="@_t.Bilgi.Cogul içinde ara"><button class="dugme ikincil">Ara</button></form>
+  @if (_kayitlar.Count > 0)
+  {
+    <ul class="kartlar">
+      @foreach (var k in _kayitlar)
+      {
+        <li><h2><a href="/@Yol/@k.Id">@k</a></h2></li>
+      }
+    </ul>
+    @if (_adet > 1)
+    {
+      <nav class="sayfalar" aria-label="Sayfalar">
+        @if (_sayfa > 1) {<a href="@Adres(_sayfa - 1)">Önceki</a>}
+        <span>@_sayfa / @_adet</span>
+        @if (_sayfa < _adet) {<a href="@Adres(_sayfa + 1)">Sonraki</a>}
+      </nav>
+    }
+  }
+  else
+  {
+    <p class="bilgi">@(string.IsNullOrWhiteSpace(Q) ? "Henüz kayıt yok." : "Aramaya uyan kayıt yok.")</p>
+  }
+}
+
+@code {
+    [Parameter] public string Yol { get; set; } = "";
+    [SupplyParameterFromQuery] string? Q { get; set; }
+    [SupplyParameterFromQuery] int? Sayfa { get; set; }
+    Tablo? _t;
+    List<Kayit> _kayitlar = [];
+    int _sayfa, _adet;
+
+    string Adres(int n) => $"/{Yol}?q={Uri.EscapeDataString(Q ?? "")}&sayfa={n}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _t = Tablo.Bul(Yol, acik: true);
+        if (_t is null) Gezgin.NotFound();
+        else (_kayitlar, _sayfa, _adet) = await Vt.Dilim(_t, Q, Sayfa ?? 1);
+    }
+}

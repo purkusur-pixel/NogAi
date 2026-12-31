@@ -1,0 +1,5 @@
+# Alan adı bu sunucuya yönlendirildiğinde Caddy HTTPS sertifikasını kendisi alır ve yeniler.
+@@ALAN@@ {
+	encode zstd gzip
+	reverse_proxy @@UST@@:@@PORT@@
+}

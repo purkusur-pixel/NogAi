@@ -1,0 +1,755 @@
+{
+  "surum": "1.0.0",
+  "baslik": "PDF araçları",
+  "yazar": "NogAi",
+  "simge": "file-pdf",
+  "gereksinimler": [
+    "pikepdf>=10",
+    "pypdfium2>=5",
+    "pdfplumber>=0.11.11",
+    "Pillow",
+    "reportlab",
+    "python-docx",
+    "python-pptx",
+    "openpyxl",
+    "defusedxml",
+    "xlrd",
+    "resvg_py"
+  ],
+  "izinler": [],
+  "ayarlar": [
+    {
+      "ad": "PDF_PAROLA",
+      "etiket": "PDF parolası",
+      "gizli": true,
+      "yardim": "İsteğe bağlı. Parolayı sohbete (ve modele) yazmadan parolalı PDF açmak veya PDF'e parola koymak için"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "pdf_bilgi",
+      "aciklama": "PDF'in sayfa sayısı, sayfa boyutu, taranmış sayfaları, yer imleri, form ve koruma durumu.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_bilgi",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_sayfa_birlestir",
+      "aciklama": "PDF'leri veya seçilen sayfalarını sırayla tek PDF'te birleştirir; yer imi ekler, form alanlarını korur.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_sayfa_birlestir",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kaynaklar": {
+            "type": "array",
+            "description": "Sırayla kaynaklar",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dosya": {
+                  "type": "string",
+                  "description": "PDF yolu"
+                },
+                "sayfalar": {
+                  "type": "string",
+                  "description": "Ör. 1-3, 7. Boşsa tümü"
+                },
+                "parola": {
+                  "type": "string",
+                  "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+                }
+              },
+              "required": [
+                "dosya"
+              ]
+            }
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          }
+        },
+        "required": [
+          "kaynaklar"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_bol",
+      "aciklama": "PDF'i ayrı dosyalara böler.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_bol",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "yontem": {
+            "type": "string",
+            "description": "Varsayılan her_sayfa",
+            "enum": [
+              "her_sayfa",
+              "aralik",
+              "her_n",
+              "yer_imi"
+            ]
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "aralik için: 1-3, 4-6, 7- üç dosya verir"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "her_n için sayfa sayısı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_sayfa_duzenle",
+      "aciklama": "PDF sayfalarını çıkarır (yalnızca seçilenlerden yeni PDF), siler, sıralar, döndürür veya kenarlarını kırpar.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_sayfa_duzenle",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "islem": {
+            "type": "string",
+            "description": "cikar: seçilenler kalır; sil: seçilenler gider",
+            "enum": [
+              "cikar",
+              "sil",
+              "sirala",
+              "dondur",
+              "kirp"
+            ]
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Ör. 1-3, 5, 8-, son. sirala için yeni sıra: 3,1,2 veya son-1. dondur ve kirp için boşsa tümü"
+          },
+          "derece": {
+            "type": "integer",
+            "description": "dondur: saat yönünde 90, 180, 270"
+          },
+          "ust": {
+            "type": "number",
+            "description": "kirp: mm"
+          },
+          "alt": {
+            "type": "number",
+            "description": "kirp: mm"
+          },
+          "sol": {
+            "type": "number",
+            "description": "kirp: mm"
+          },
+          "sag": {
+            "type": "number",
+            "description": "kirp: mm"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya",
+          "islem"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_donustur",
+      "aciklama": "PDF'i düzenlenebilir Word veya PowerPoint'e, metne ya da sayfa görsellerine çevirir.",
+      "dosya": "scripts/donustur.py",
+      "fonksiyon": "pdf_donustur",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "hedef": {
+            "type": "string",
+            "description": "Çıktı türü",
+            "enum": [
+              "word",
+              "powerpoint",
+              "metin",
+              "png",
+              "jpg"
+            ]
+          },
+          "kip": {
+            "type": "string",
+            "description": "Word için. akan: düzenlemeye uygun paragraf ve tablolar (varsayılan). duzen: sayfa görünümü aynı kalır, düzenlemesi zor",
+            "enum": [
+              "akan",
+              "duzen"
+            ]
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Ör. 1-3, 5, 8-, son, tek, cift. Boşsa tümü"
+          },
+          "dpi": {
+            "type": "integer",
+            "description": "Görsel çözünürlüğü, varsayılan 150; baskı için 300"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya",
+          "hedef"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_yap",
+      "aciklama": "Word, Excel, PowerPoint, CSV veya görsellerden PDF üretir. Birden çok dosyayı tek PDF yapar.",
+      "dosya": "scripts/yap.py",
+      "fonksiyon": "pdf_yap",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosyalar": {
+            "type": "array",
+            "description": "Dosya yolları, sırayla",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ayri": {
+            "type": "boolean",
+            "description": "Her dosya için ayrı PDF"
+          },
+          "sayfa_boyutu": {
+            "type": "string",
+            "description": "Görseller için",
+            "enum": [
+              "a4",
+              "letter",
+              "gorsel"
+            ]
+          },
+          "yon": {
+            "type": "string",
+            "description": "Görsel ve Excel için",
+            "enum": [
+              "otomatik",
+              "dikey",
+              "yatay"
+            ]
+          },
+          "kenar_mm": {
+            "type": "number",
+            "description": "Görsellerde kenar boşluğu, varsayılan 10"
+          },
+          "yontem": {
+            "type": "string",
+            "description": "otomatik: Office, yoksa LibreOffice, yoksa yalın",
+            "enum": [
+              "otomatik",
+              "yalin"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          }
+        },
+        "required": [
+          "dosyalar"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_filigran",
+      "aciklama": "Sayfalara yazı (GİZLİDİR, TASLAK) veya görsel filigranı basar.",
+      "dosya": "scripts/damga.py",
+      "fonksiyon": "pdf_filigran",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "metin": {
+            "type": "string",
+            "description": "Filigran yazısı"
+          },
+          "gorsel": {
+            "type": "string",
+            "description": "Yazı yerine PNG, JPG veya SVG yolu"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Ör. 1-3, 5, 8-, son, tek, cift. Boşsa tümü"
+          },
+          "renk": {
+            "type": "string",
+            "description": "#RRGGBB"
+          },
+          "saydamlik": {
+            "type": "number",
+            "description": "0.03-1, varsayılan 0.18"
+          },
+          "aci": {
+            "type": "number",
+            "description": "Derece, varsayılan 45; yatay için 0"
+          },
+          "buyukluk": {
+            "type": "number",
+            "description": "0.1-1, varsayılan 0.7"
+          },
+          "dose": {
+            "type": "boolean",
+            "description": "Sayfa boyunca yinele"
+          },
+          "alta": {
+            "type": "boolean",
+            "description": "İçeriğin arkasına koy"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_sayfa_no",
+      "aciklama": "PDF'e sayfa numarası ekler.",
+      "dosya": "scripts/damga.py",
+      "fonksiyon": "pdf_sayfa_no",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "konum": {
+            "type": "string",
+            "description": "Varsayılan alt-orta",
+            "enum": [
+              "alt-orta",
+              "alt-sag",
+              "alt-sol",
+              "ust-orta",
+              "ust-sag",
+              "ust-sol"
+            ]
+          },
+          "bicim": {
+            "type": "string",
+            "description": "{no} ve {toplam} kullan. Ör. Sayfa {no} / {toplam}"
+          },
+          "ilk_numara": {
+            "type": "integer",
+            "description": "İlk yazılacak numara"
+          },
+          "ilk_sayfa": {
+            "type": "integer",
+            "description": "Numaralamanın başlayacağı PDF sayfası; kapağı atlamak için 2"
+          },
+          "punto": {
+            "type": "number",
+            "description": "Varsayılan 10"
+          },
+          "renk": {
+            "type": "string",
+            "description": "#RRGGBB"
+          },
+          "kenar_mm": {
+            "type": "number",
+            "description": "Varsayılan 10"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_imza_ekle",
+      "aciklama": "İmza veya kaşe fotoğrafını kâğıt beyazını silerek PDF'e yerleştirir ve önizleme verir. E-imza değildir.",
+      "dosya": "scripts/damga.py",
+      "fonksiyon": "pdf_imza_ekle",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "imza_gorseli": {
+            "type": "string",
+            "description": "PNG veya JPG yolu"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Varsayılan son"
+          },
+          "yakin_metin": {
+            "type": "string",
+            "description": "İmza bu yazının altına konur, ör. kişinin adı"
+          },
+          "konum": {
+            "type": "string",
+            "description": "yakin_metin yoksa",
+            "enum": [
+              "sag-alt",
+              "orta-alt",
+              "sol-alt",
+              "sag-ust",
+              "orta-ust",
+              "sol-ust",
+              "orta-orta"
+            ]
+          },
+          "x": {
+            "type": "number",
+            "description": "Sol kenarın sayfa genişliğine yüzdesi"
+          },
+          "y": {
+            "type": "number",
+            "description": "Üst kenarın sayfa yüksekliğine yüzdesi"
+          },
+          "genislik_mm": {
+            "type": "number",
+            "description": "Varsayılan 45"
+          },
+          "beyazi_sil": {
+            "type": "boolean",
+            "description": "Varsayılan true"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya",
+          "imza_gorseli"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_karart",
+      "aciklama": "Yazıyı veya alanı PDF'ten kalıcı siler (altında metin kalmaz), sonucu denetler. Kişisel veri kalıplarını bulur.",
+      "dosya": "scripts/karart.py",
+      "fonksiyon": "pdf_karart",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "metinler": {
+            "type": "array",
+            "description": "Silinecek yazılar, belgede geçtiği gibi",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kaliplar": {
+            "type": "array",
+            "description": "Hazır kalıplar",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tc_kimlik",
+                "iban",
+                "telefon",
+                "eposta",
+                "kart_no"
+              ]
+            }
+          },
+          "alanlar": {
+            "type": "array",
+            "description": "Sayfanın yüzdesiyle dikdörtgenler; imza, fotoğraf ve taranmış sayfa için",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sayfa": {
+                  "type": "string",
+                  "description": "Ör. 1 veya 2-5"
+                },
+                "x": {
+                  "type": "number",
+                  "description": "Sol, 0-100"
+                },
+                "y": {
+                  "type": "number",
+                  "description": "Üst, 0-100"
+                },
+                "genislik": {
+                  "type": "number",
+                  "description": "Yüzde"
+                },
+                "yukseklik": {
+                  "type": "number",
+                  "description": "Yüzde"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "genislik",
+                "yukseklik"
+              ]
+            }
+          },
+          "tum_sayfa": {
+            "type": "string",
+            "description": "Tamamı kapatılacak sayfalar"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Yalnızca bu sayfalarda ara; boşsa tümü"
+          },
+          "kelime_ici": {
+            "type": "boolean",
+            "description": "Daha uzun kelimenin içindeki geçişleri de sil"
+          },
+          "onizle": {
+            "type": "boolean",
+            "description": "Silmeden önce yerleri gösteren görsel üret"
+          },
+          "renk": {
+            "type": "string",
+            "description": "Kutu rengi",
+            "enum": [
+              "siyah",
+              "beyaz",
+              "gri"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_kucult",
+      "aciklama": "PDF dosya boyutunu küçültür; metin seçilebilir kalır.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_kucult",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "duzey": {
+            "type": "string",
+            "description": "Varsayılan dengeli",
+            "enum": [
+              "hafif",
+              "dengeli",
+              "guclu"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_sifrele",
+      "aciklama": "PDF'e açılış parolası koyar (AES-256); metin seçilebilir kalır.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_sifrele",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "yeni_parola": {
+            "type": "string",
+            "description": "Kullanıcının yazdığı parola; boşsa skill ayarındaki"
+          },
+          "sahip_parolasi": {
+            "type": "string",
+            "description": "Kısıt konacaksa gerekli, farklı olmalı"
+          },
+          "yazdirma": {
+            "type": "boolean",
+            "description": "Varsayılan true"
+          },
+          "kopyalama": {
+            "type": "boolean",
+            "description": "Varsayılan true"
+          },
+          "degistirme": {
+            "type": "boolean",
+            "description": "Varsayılan true"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Dosya zaten parolalıysa şimdiki parola"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_parola_kaldir",
+      "aciklama": "Kullanıcının verdiği parolayla PDF'in parolasız kopyasını kaydeder. Parola tahmin etmez.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_parola_kaldir",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "pdf_onar",
+      "aciklama": "Açılmayan veya hatalı PDF'i yeniden yazarak kurtarmayı dener.",
+      "dosya": "scripts/sayfa.py",
+      "fonksiyon": "pdf_onar",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "PDF yolu"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Çıktının uzantısız adı"
+          },
+          "parola": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı yazdıysa; boşsa skill ayarındaki parola kullanılır"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+:root{color-scheme:light;--zemin:#f7f8fa;--kart:#fff;--metin:#191919;--soluk:#5f6673;--cizgi:#dfe2e8;--izgara:#e9ebef;--eksen:#9a9a9a;--vurgu:#2b63c9;--vurgu-zemin:#e6eefb;--uyari:#b42318;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root:not([data-tema=acik]){color-scheme:dark;--zemin:#121316;--kart:#1a1b1f;--metin:#efefef;--soluk:#a2a8b4;--cizgi:#30333b;--izgara:#282b31;--eksen:#6d727d;--vurgu:#7fb0ff;--vurgu-zemin:#223250;--uyari:#ff8f85;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+:root[data-tema=koyu]{color-scheme:dark;--zemin:#121316;--kart:#1a1b1f;--metin:#efefef;--soluk:#a2a8b4;--cizgi:#30333b;--izgara:#282b31;--eksen:#6d727d;--vurgu:#7fb0ff;--vurgu-zemin:#223250;--uyari:#ff8f85;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--zemin);color:var(--metin);font:14px/1.45 "Segoe UI",system-ui,-apple-system,"Liberation Sans",sans-serif}
+#kok{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:18px;font-weight:600;margin:0}
+.ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ust h1{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+button{font:inherit;color:var(--metin);background:var(--kart);border:1px solid var(--cizgi);border-radius:6px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--vurgu)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--vurgu);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--vurgu-zemin);border-color:var(--vurgu)}
+.ipucu{position:fixed;pointer-events:none;z-index:9;background:var(--kart);border:1px solid var(--cizgi);border-radius:6px;padding:6px 9px;font-size:12.5px;box-shadow:0 3px 12px #0003;max-width:300px;font-variant-numeric:tabular-nums}
+.ipucu[hidden]{display:none}
+.ipucu .s{display:flex;align-items:center;gap:6px}
+.ipucu i,.efsane i{width:14px;height:3px;border-radius:2px;flex:none;display:inline-block}
+.hata{border:1px solid var(--uyari);color:var(--uyari);background:var(--kart);border-radius:6px;padding:10px 12px;margin:10px 0;white-space:pre-wrap}
+.soluk{color:var(--soluk)}

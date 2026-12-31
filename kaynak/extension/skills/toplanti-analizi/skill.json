@@ -1,0 +1,44 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Toplantı analizi (meeting-insights)",
+ "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+ "simge": "organization",
+ "gereksinimler": [
+  "python-docx"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Toplantı",
+   "baslik": "Kararlar ve yapılacaklar",
+   "istek": "[döküm dosyası] toplantısından kararları, yapılacakları (kim, ne, ne zaman) ve açık kalan konuları çıkar."
+  },
+  {
+   "kategori": "Toplantı",
+   "baslik": "İletişimimi değerlendir",
+   "istek": "[döküm dosyası] içindeki adım [ad]. Ne kadar konuşmuşum, nerede çekingen kalmışım, neyi daha iyi söyleyebilirdim?"
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "toplanti_olc",
+   "aciklama": "Dökümden konuşma payı, söz alma, soru ve dolgu sözcüğü sayılarını çıkarır.",
+   "dosya": "scripts/toplanti.py",
+   "fonksiyon": "toplanti_olc",
+   "sure": 120,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string",
+      "description": "Döküm dosyası: txt, md, vtt, srt, docx"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  }
+ ]
+}

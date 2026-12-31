@@ -1,0 +1,14 @@
+{% extends "panel/taban.html" %}
+{% block baslik %}{{ v.ad }}{% endblock %}
+{% block panel %}
+<h1>{{ baslik }}</h1>
+<form class="form" method="post">
+  @@CSRF@@
+  {{ form.non_field_errors }}
+  {% for alan in form %}<div>
+    <label for="{{ alan.id_for_label }}">{{ alan.label }}{% if alan.field.required %} *{% endif %}</label>
+    {{ alan }}{{ alan.errors }}
+  </div>{% endfor %}
+  <div><button class="dugme">Kaydet</button> <a class="dugme ikincil" href="/panel/{{ v.yol }}">Vazgeç</a></div>
+</form>
+{% endblock %}

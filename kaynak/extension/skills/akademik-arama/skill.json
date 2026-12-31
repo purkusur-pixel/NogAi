@@ -1,0 +1,327 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Akademik arama",
+  "yazar": "NogAi",
+  "simge": "mortar-board",
+  "gereksinimler": [
+    "pypdf",
+    "python-docx"
+  ],
+  "izinler": [
+    "ag"
+  ],
+  "ayarlar": [
+    {
+      "ad": "OPENALEX_KEY",
+      "etiket": "OpenAlex anahtarı",
+      "gizli": true,
+      "yardim": "İsteğe bağlı ve ücretsiz. Anahtarsız günlük arama sayısı düşüktür. openalex.org/settings/api"
+    },
+    {
+      "ad": "SEMANTIC_SCHOLAR_KEY",
+      "etiket": "Semantic Scholar anahtarı",
+      "gizli": true,
+      "yardim": "İsteğe bağlı. Anahtarsız istekler ortak sınırı paylaşır."
+    },
+    {
+      "ad": "CORE_KEY",
+      "etiket": "CORE anahtarı",
+      "gizli": true,
+      "yardim": "Ücretsiz. core.ac.uk/services/api"
+    },
+    {
+      "ad": "SCOPUS_KEY",
+      "etiket": "Scopus (Elsevier) anahtarı",
+      "gizli": true,
+      "yardim": "dev.elsevier.com adresinden alınır. Üniversite ağındayken aboneliğiniz IP adresinizden tanınır, anahtar yine de gerekir."
+    },
+    {
+      "ad": "SCOPUS_INSTTOKEN",
+      "etiket": "Scopus kurum belirteci",
+      "gizli": true,
+      "yardim": "Yalnızca kampüs dışından çalışmak için; kütüphaneniz Elsevier'den ister."
+    },
+    {
+      "ad": "WOS_KEY",
+      "etiket": "Web of Science Starter anahtarı",
+      "gizli": true,
+      "yardim": "developer.clarivate.com adresinden alınır. Abone kurum üyelerinin kotası daha yüksektir."
+    },
+    {
+      "ad": "IEEE_KEY",
+      "etiket": "IEEE Xplore anahtarı",
+      "gizli": true,
+      "yardim": "developer.ieee.org"
+    },
+    {
+      "ad": "SPRINGER_KEY",
+      "etiket": "Springer Nature anahtarı",
+      "gizli": true,
+      "yardim": "dev.springernature.com"
+    },
+    {
+      "ad": "KUTUPHANE_VEKIL",
+      "etiket": "Kütüphane vekil adresi",
+      "gizli": false,
+      "yardim": "İsteğe bağlı, kampüs dışı içindir. Tam metin bağlantılarının önüne eklenir. ör. https://vekil.ornek.edu.tr/login?url="
+    },
+    {
+      "ad": "ILETISIM_EPOSTA",
+      "etiket": "İletişim e-postası",
+      "gizli": false,
+      "yardim": "İsteğe bağlı. Yazarsanız Crossref'e gönderilir ve istek sınırınız artar. Boşsa hiçbir kişisel bilgi gönderilmez."
+    },
+    {
+      "ad": "EK_VERITABANLARI",
+      "etiket": "Ek veritabanları (JSON)",
+      "gizli": true,
+      "yardim": "Kurumunuzun API erişimi olan başka kaynaklar (ör. Wanfang, CNKI) için. Tanım biçimi BENIOKU dosyasında; ajandan da yazmasını isteyebilirsiniz."
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "yayin_ara",
+      "aciklama": "Akademik veritabanlarını aynı anda arar, aynı yayınları birleştirir. Gerçek kayıtları künye, öz ve DOI ile döndürür.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "yayin_ara",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sorgu": {
+            "type": "string",
+            "description": "Arama sözcükleri"
+          },
+          "veritabanlari": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Boş: erişilebilen hepsi. Seçenekler: openalex, crossref, semanticscholar, trdizin, pubmed, arxiv, eric, doaj, europepmc, openaire, hal, cin, scopus, wos, ieee, springer, core"
+          },
+          "yil_bas": {
+            "type": "integer",
+            "description": "İlk yıl"
+          },
+          "yil_son": {
+            "type": "integer",
+            "description": "Son yıl"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Veritabanı başına, en çok 50. Varsayılan 10"
+          },
+          "siralama": {
+            "type": "string",
+            "enum": [
+              "ilgi",
+              "atif",
+              "yeni"
+            ]
+          },
+          "acik_erisim": {
+            "type": "boolean",
+            "description": "Yalnızca açık erişim"
+          }
+        },
+        "required": [
+          "sorgu"
+        ]
+      }
+    },
+    {
+      "ad": "yayin_ayrinti",
+      "aciklama": "Bir yayının tam künyesini, özünü ve tam metin bağlantısını getirir.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "yayin_ayrinti",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlik": {
+            "type": "string",
+            "description": "Aramada köşeli ayraç içinde verilen kimlik veya DOI"
+          }
+        },
+        "required": [
+          "kimlik"
+        ]
+      }
+    },
+    {
+      "ad": "atif_tara",
+      "aciklama": "Bir yayına atıf yapanları veya o yayının kaynakçasını listeler.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "atif_tara",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlik": {
+            "type": "string",
+            "description": "Aramada köşeli ayraç içinde verilen kimlik veya DOI"
+          },
+          "yon": {
+            "type": "string",
+            "enum": [
+              "atif_yapan",
+              "kaynakca"
+            ]
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Varsayılan 20"
+          }
+        },
+        "required": [
+          "kimlik"
+        ]
+      }
+    },
+    {
+      "ad": "makale_indir",
+      "aciklama": "Bir yayının açık erişimli PDF'ini indirir. Tek tek kullanılır.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "makale_indir",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlik": {
+            "type": "string",
+            "description": "Aramada köşeli ayraç içinde verilen kimlik veya DOI"
+          }
+        },
+        "required": [
+          "kimlik"
+        ]
+      }
+    },
+    {
+      "ad": "kaynakca_ekle",
+      "aciklama": "Yayınları projenin kaynakçasına ekler, künyeyi Crossref'ten tamamlar.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "kaynakca_ekle",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kimlik veya DOI listesi"
+          }
+        },
+        "required": [
+          "kimlikler"
+        ]
+      }
+    },
+    {
+      "ad": "kaynakca_cikar",
+      "aciklama": "Yayınları projenin kaynakçasından çıkarır.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "kaynakca_cikar",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kimlikler"
+          }
+        },
+        "required": [
+          "kimlikler"
+        ]
+      }
+    },
+    {
+      "ad": "kaynak_dogrula",
+      "aciklama": "Kaynakların gerçek ve künyelerinin doğru olup olmadığını Crossref kaydıyla karşılaştırır. Word veya PDF belgesinin kaynakçası ya da tek tek kaynak satırları verilir; projeye bir şey eklemez.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "kaynak_dogrula",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Kaynakçası denetlenecek .docx veya .pdf"
+          },
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dosya yerine kaynak satırları"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "kaynakca_ice_aktar",
+      "aciklama": "BibTeX (.bib), RIS (.ris) dosyasındaki veya bir makalenin (.docx, .pdf) kaynakça bölümündeki kaynakları projeye alır. Makaleden alınanlar Crossref ile doğrulanır.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "kaynakca_ice_aktar",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "kaynakca_yaz",
+      "aciklama": "Kaynakçayı APA, IEEE, Vancouver, Chicago, MLA veya Harvard stilinde listeler; metin, BibTeX veya RIS dosyası olarak kaydeder.",
+      "dosya": "scripts/akademik.py",
+      "fonksiyon": "kaynakca_yaz",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "bicim": {
+            "type": "string",
+            "enum": [
+              "liste",
+              "metin",
+              "bibtex",
+              "ris"
+            ]
+          },
+          "stil": {
+            "type": "string",
+            "description": "Varsayılan apa",
+            "enum": [
+              "apa",
+              "ieee",
+              "vancouver",
+              "chicago",
+              "mla",
+              "harvard"
+            ]
+          },
+          "dil": {
+            "type": "string",
+            "description": "Kaynakça dili",
+            "enum": [
+              "tr",
+              "en"
+            ]
+          },
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Boş: hepsi"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Alan adı bu sunucuya yönlendirildiğinde Caddy HTTPS sertifikasını kendisi alır ve yeniler.
+@@ALAN@@ {
+	encode zstd gzip
+	root * "@@KOK@@"
+	header X-Content-Type-Options nosniff
+	file_server
+}

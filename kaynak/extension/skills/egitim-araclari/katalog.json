@@ -1,0 +1,319 @@
+{
+ "tarih": "29.12.2026",
+ "araclar": [
+  {
+   "ad": "GeoGebra",
+   "tur": "Matematik ve fen",
+   "ucret": "tam",
+   "ne": "Geometri, grafik, 3B ve hesap; kaydırıcılı etkinlikler.",
+   "adres": "https://www.geogebra.org",
+   "es": "matematik fonksiyon grafik geometri cebir",
+   "sinir": "Ticari kullanım ayrı izin ister.",
+   "uret": "arac_dosyasi geogebra: etkileşimli sayfa, komut listesi, sayfadan .ggb",
+   "yol": "geogebra.org menüsünden Aç"
+  },
+  {
+   "ad": "Desmos",
+   "tur": "Matematik ve fen",
+   "ucret": "tam",
+   "ne": "Grafik, bilimsel, matris, 3B ve geometri hesap makineleri.",
+   "adres": "https://www.desmos.com/calculator",
+   "es": "matematik fonksiyon grafik parabol",
+   "uret": "arac_dosyasi desmos: yapıştırılacak ifadeler",
+   "yol": "Boş ifade satırına yapıştır",
+   "kaynak": "https://www.albert.io/compare/albert-vs-desmos"
+  },
+  {
+   "ad": "Amplify Classroom",
+   "tur": "Matematik ve fen",
+   "ucret": "tam",
+   "ne": "Hazır etkileşimli matematik dersleri (eski Desmos Classroom).",
+   "adres": "https://classroom.amplify.com",
+   "es": "matematik ders etkinlik",
+   "sinir": "Ağırlıkla İngilizce.",
+   "kaynak": "https://amplify.com/blog/problem-based-learning/introducing-amplify-classroom/"
+  },
+  {
+   "ad": "PhET",
+   "tur": "Matematik ve fen",
+   "ucret": "tam",
+   "ne": "Fizik, kimya, biyoloji ve matematik simülasyonları; Türkçe çevirileri var.",
+   "adres": "https://phet.colorado.edu/tr/",
+   "es": "fizik kimya biyoloji fen deney laboratuvar simülasyon",
+   "kaynak": "https://phet.colorado.edu/en/about"
+  },
+  {
+   "ad": "Polypad",
+   "tur": "Matematik ve fen",
+   "ucret": "tam",
+   "ne": "Kesir çubukları, cebir karoları, geometrik şekiller; Türkçe.",
+   "adres": "https://polypad.amplify.com/tr",
+   "es": "matematik kesir geometri ilkokul manipülatif",
+   "sinir": "Ticari olmayan kullanım için ücretsiz.",
+   "kaynak": "https://polypad.amplify.com/faqs"
+  },
+  {
+   "ad": "Stellarium",
+   "tur": "Matematik ve fen",
+   "ucret": "tam",
+   "ne": "Gökyüzü ve astronomi.",
+   "adres": "https://stellarium.org",
+   "es": "astronomi gezegen yıldız fen uzay"
+  },
+  {
+   "ad": "Tinkercad",
+   "tur": "Matematik ve fen",
+   "ucret": "sinirli",
+   "ne": "3B tasarım, devre ve Arduino simülasyonu.",
+   "adres": "https://www.tinkercad.com",
+   "es": "fizik elektrik devre arduino 3b tasarım robotik teknoloji",
+   "uret": "python-araclari skill'i STL üretir",
+   "yol": "Tinkercad'de Import (İçe aktar) düğmesi"
+  },
+  {
+   "ad": "Wolfram Alpha",
+   "tur": "Matematik ve fen",
+   "ucret": "sinirli",
+   "ne": "Hesaplama ve bilgi motoru.",
+   "adres": "https://www.wolframalpha.com",
+   "es": "matematik denklem hesap integral",
+   "sinir": "Adım adım çözümler ücretli."
+  },
+  {
+   "ad": "EBA",
+   "tur": "Ders içeriği",
+   "ucret": "tam",
+   "ne": "MEB'in ders içerikleri; Ekim 2026'da yenilendi.",
+   "adres": "https://www.eba.gov.tr",
+   "es": "meb video konu ders",
+   "kaynak": "https://ntv.com.tr/egitim/mebden-yapay-zeka-destekli-yeni-eba-1748366"
+  },
+  {
+   "ad": "MEBİ",
+   "tur": "Ders içeriği",
+   "ucret": "tam",
+   "ne": "Konu videoları, denemeler, çalışma planı.",
+   "adres": "https://mebi.eba.gov.tr",
+   "es": "yks lgs sınav deneme meb"
+  },
+  {
+   "ad": "Khan Academy",
+   "tur": "Ders içeriği",
+   "ucret": "tam",
+   "ne": "Türkçe konu videoları ve alıştırmalar.",
+   "adres": "https://tr.khanacademy.org",
+   "es": "matematik fen video konu alıştırma"
+  },
+  {
+   "ad": "Scratch",
+   "tur": "Kodlama",
+   "ucret": "tam",
+   "ne": "Çocuklar için blok kodlama ve animasyon.",
+   "adres": "https://scratch.mit.edu",
+   "es": "kodlama oyun animasyon ilkokul ortaokul bilişim",
+   "uret": "soru_dosyalari scratch: soru sorup puanlayan oyun (.sb3)",
+   "yol": "Oluştur, sonra Dosya > Bilgisayarından yükle"
+  },
+  {
+   "ad": "Code.org",
+   "tur": "Kodlama",
+   "ucret": "tam",
+   "ne": "Hazır kodlama dersleri.",
+   "adres": "https://code.org",
+   "es": "kodlama bilişim algoritma ilkokul"
+  },
+  {
+   "ad": "Google Colab",
+   "tur": "Kodlama",
+   "ucret": "sinirli",
+   "ne": "Tarayıcıda Python.",
+   "adres": "https://colab.research.google.com",
+   "es": "python veri programlama yapay zeka",
+   "sinir": "Ücretsiz planda süre ve GPU sınırlı.",
+   "uret": "arac_dosyasi colab: .ipynb not defteri",
+   "yol": "Dosya > Not defteri yükle"
+  },
+  {
+   "ad": "Google Forms",
+   "tur": "Sınav, oyun, sınıf",
+   "ucret": "tam",
+   "ne": "Anket ve kendiliğinden puanlanan test.",
+   "adres": "https://forms.google.com",
+   "es": "anket sınav test ölçme form değerlendirme",
+   "uret": "google_form_betigi: tek seferde formu kuran kod",
+   "yol": "script.new sayfasına yapıştır, Çalıştır"
+  },
+  {
+   "ad": "Google Classroom",
+   "tur": "Sınav, oyun, sınıf",
+   "ucret": "tam",
+   "ne": "Ödev ve sınıf takibi.",
+   "adres": "https://classroom.google.com",
+   "es": "ödev sınıf takip",
+   "sinir": "Okul dışı hesapta bazı sınırlar var.",
+   "uret": "Word, PDF ve web dosyaları ödeve eklenir",
+   "yol": "Sınıf çalışmaları > Oluştur > Ödev > Yükle"
+  },
+  {
+   "ad": "Plickers",
+   "tur": "Sınav, oyun, sınıf",
+   "ucret": "sinirli",
+   "ne": "Öğrencide telefon gerekmez, karekodlu kart yeter.",
+   "adres": "https://www.plickers.com",
+   "es": "quiz sınav yarışma telefonsuz kart ölçme",
+   "sinir": "Ücretsiz planda bir sette en çok 5 soru; set sayısı sınırsız.",
+   "kaynak": "https://help.plickers.com/hc/en-us/articles/360009518353-Is-Plickers-Free-"
+  },
+  {
+   "ad": "Kahoot",
+   "tur": "Sınav, oyun, sınıf",
+   "ucret": "sinirli",
+   "ne": "Yarışma biçiminde canlı test.",
+   "adres": "https://kahoot.com",
+   "es": "quiz oyun yarışma test ölçme",
+   "sinir": "Ücretsiz planda okul öğretmeni 40, yükseköğretim hesabı 10 oyuncu; yalnızca test ve doğru/yanlış. Tablodan içe aktarmanın hangi planda açık olduğu doğrulanamadı.",
+   "uret": "soru_dosyalari kahoot: .xlsx",
+   "yol": "Create > Add question > Import > Import spreadsheet",
+   "kaynak": "https://playquizzo.com/en/kahoot-pricing"
+  },
+  {
+   "ad": "Wayground",
+   "tur": "Sınav, oyun, sınıf",
+   "ucret": "sinirli",
+   "ne": "Canlı veya ödev olarak test (eski Quizizz).",
+   "adres": "https://wayground.com",
+   "es": "quiz quizizz oyun yarışma test ödev ölçme",
+   "sinir": "Ücretsiz planın sınırları doğrulanamadı.",
+   "uret": "soru_dosyalari wayground: .xlsx",
+   "yol": "Test oluştururken Import from spreadsheet"
+  },
+  {
+   "ad": "Moodle",
+   "tur": "Sınav, oyun, sınıf",
+   "ucret": "tam",
+   "ne": "Açık kaynak ders yönetim sistemi; birçok üniversite kullanır.",
+   "adres": "https://moodle.org",
+   "es": "üniversite lms soru bankası sınav",
+   "uret": "soru_dosyalari moodle: GIFT dosyası",
+   "yol": "Soru bankası > İçe aktar > GIFT biçimi"
+  },
+  {
+   "ad": "Canva Education",
+   "tur": "Materyal",
+   "ucret": "tam",
+   "ne": "Afiş, sunu, çalışma kâğıdı.",
+   "adres": "https://www.canva.com/education",
+   "es": "afiş sunu tasarım poster görsel materyal",
+   "sinir": "İlk ve ortaöğretim öğretmenlerine; üniversiteler ve özel ders verenler kapsam dışı.",
+   "kaynak": "https://www.canva.com/en_in/education/eligibility-guidelines/"
+  },
+  {
+   "ad": "OBS Studio",
+   "tur": "Materyal",
+   "ucret": "tam",
+   "ne": "Ders videosu ve ekran kaydı.",
+   "adres": "https://obsproject.com",
+   "es": "video kayıt ekran ders çekim"
+  },
+  {
+   "ad": "Excalidraw",
+   "tur": "Materyal",
+   "ucret": "tam",
+   "ne": "Hızlı beyaz tahta ve şema.",
+   "adres": "https://excalidraw.com",
+   "es": "şema tahta çizim akış kavram haritası",
+   "uret": "arac_dosyasi excalidraw: .excalidraw şema",
+   "yol": "Menü > Aç veya sürükleyip bırak"
+  },
+  {
+   "ad": "H5P",
+   "tur": "Materyal",
+   "ucret": "tam",
+   "ne": "Etkileşimli video ve alıştırma, açık kaynak.",
+   "adres": "https://h5p.org",
+   "es": "etkileşimli video alıştırma moodle",
+   "sinir": "Program ücretsiz; Moodle, WordPress gibi bir site gerekir.",
+   "uret": "soru_dosyalari h5p: yapıştırılacak metin",
+   "yol": "Single Choice Set > Textual"
+  },
+  {
+   "ad": "Bitwarden",
+   "tur": "Herkes için",
+   "ucret": "sinirli",
+   "ne": "Şifre yöneticisi; ücretsiz planı çoğu kişiye yeter.",
+   "adres": "https://bitwarden.com",
+   "es": "parola şifre güvenlik"
+  },
+  {
+   "ad": "LibreOffice",
+   "tur": "Herkes için",
+   "ucret": "tam",
+   "ne": "Word, Excel, PowerPoint yerine.",
+   "adres": "https://tr.libreoffice.org",
+   "es": "ofis belge tablo sunu word excel",
+   "uret": "soru_dosyalari word",
+   "yol": "Çift tıkla"
+  },
+  {
+   "ad": "Anki",
+   "tur": "Herkes için",
+   "ucret": "tam",
+   "ne": "Aralıklı tekrarla ezber.",
+   "adres": "https://apps.ankiweb.net",
+   "es": "kart ezber kelime dil flashcard",
+   "sinir": "iPhone uygulaması ücretli.",
+   "uret": "soru_dosyalari anki: içe aktarma dosyası",
+   "yol": "Dosya > İçe Aktar"
+  },
+  {
+   "ad": "Zotero",
+   "tur": "Herkes için",
+   "ucret": "tam",
+   "ne": "Tez ve makale kaynakçası.",
+   "adres": "https://www.zotero.org",
+   "es": "kaynakça atıf tez makale akademik",
+   "uret": "akademik-arama skill'i kaynakça dosyası üretir",
+   "yol": "Dosya > İçe Aktar"
+  },
+  {
+   "ad": "NAPS2",
+   "tur": "Herkes için",
+   "ucret": "tam",
+   "ne": "Belge tarama ve PDF yapma.",
+   "adres": "https://www.naps2.com",
+   "es": "tarayıcı tarama pdf belge"
+  },
+  {
+   "ad": "VLC, 7-Zip, GIMP",
+   "tur": "Herkes için",
+   "ucret": "tam",
+   "ne": "Video oynatma, arşiv açma, fotoğraf düzenleme.",
+   "adres": "https://www.videolan.org | https://www.7-zip.org | https://www.gimp.org",
+   "es": "video zip fotoğraf resim"
+  },
+  {
+   "ad": "112 Acil Yardım Butonu",
+   "tur": "Hayati",
+   "ucret": "tam",
+   "ne": "Konumla acil çağrı.",
+   "adres": "Telefonun uygulama mağazası",
+   "es": "acil deprem sağlık yangın"
+  },
+  {
+   "ad": "AFAD Acil",
+   "tur": "Hayati",
+   "ucret": "tam",
+   "ne": "Deprem bilgisi ve toplanma alanı.",
+   "adres": "Telefonun uygulama mağazası",
+   "es": "acil deprem afet toplanma"
+  },
+  {
+   "ad": "e-Nabız",
+   "tur": "Hayati",
+   "ucret": "tam",
+   "ne": "Tahlil ve sağlık kayıtları.",
+   "adres": "https://enabiz.gov.tr",
+   "es": "sağlık tahlil hastane"
+  }
+ ]
+}

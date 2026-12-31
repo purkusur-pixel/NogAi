@@ -1,0 +1,1 @@
+yuz.jpg (NASA, Eileen Collins), manzara.jpg ve nesne.png scikit-image kütüphanesinin örnek resimleridir. Diğer dosyaların hepsi bu paket için üretilmiş kurgusal örneklerdir.

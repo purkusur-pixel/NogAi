@@ -1,0 +1,1 @@
+{"private":true,"dependencies":{"hyperframes":"0.10.84"},"optionalDependencies":{"@ffprobe-installer/darwin-arm64":"5.0.1","@ffprobe-installer/darwin-x64":"5.1.0","@ffprobe-installer/linux-arm64":"5.2.0","@ffprobe-installer/linux-x64":"5.2.0","@ffprobe-installer/win32-x64":"5.1.0"}}

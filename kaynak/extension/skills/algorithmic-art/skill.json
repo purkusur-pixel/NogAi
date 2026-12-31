@@ -1,0 +1,74 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Kodla desen üret (algorithmic-art)",
+ "yazar": "anthropics/skills, NogAi uyarlaması",
+ "simge": "sparkle",
+ "gereksinimler": [
+  "numpy",
+  "Pillow"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "desen_uret",
+   "aciklama": "Tohumlu desen çizer, PNG kaydeder. Aynı tohum aynı deseni verir; varyasyon ile seçenekler numaralı tek sayfada görünür.",
+   "dosya": "scripts/desen.py",
+   "fonksiyon": "desen_uret",
+   "sure": 300,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "tur": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "akis",
+       "daireler",
+       "hucreler",
+       "dalgalar",
+       "agac",
+       "cekici",
+       "dokuma"
+      ]
+     },
+     "tohum": {
+      "type": "integer",
+      "description": "Desenin numarası"
+     },
+     "palet": {
+      "type": "string",
+      "description": "gece, mercan, cini, orman, murekkep, bozkir veya virgülle #RRGGBB listesi; ilk renk zemin"
+     },
+     "genislik": {
+      "type": "integer",
+      "description": "Piksel, varsayılan 1600, en çok 5000"
+     },
+     "yukseklik": {
+      "type": "integer",
+      "description": "Piksel"
+     },
+     "yogunluk": {
+      "type": "number",
+      "description": "0.2-4, varsayılan 1"
+     },
+     "olcek": {
+      "type": "number",
+      "description": "0.3-3, varsayılan 1"
+     },
+     "varyasyon": {
+      "type": "integer",
+      "description": "Kaç farklı tohum denensin, en çok 16"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "tur"
+    ]
+   }
+  }
+ ]
+}

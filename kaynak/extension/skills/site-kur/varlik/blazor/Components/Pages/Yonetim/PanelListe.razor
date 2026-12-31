@@ -1,0 +1,96 @@
+@page "/panel/{Yol}"
+@rendermode InteractiveServer
+<PageTitle>@_t?.Bilgi.Cogul</PageTitle>
+
+@if (_t is not null)
+{
+  <div class="panel-ust"><h1>@_t.Bilgi.Cogul</h1><a class="dugme" href="/panel/@Yol/yeni">Yeni @_t.Bilgi.Ad</a></div>
+  <div class="ara"><input type="search" placeholder="Ara" aria-label="@_t.Bilgi.Cogul içinde ara" @bind="_q" @bind:event="oninput" @bind:after="Ara"></div>
+  @if (_hata != "")
+  {
+    <p class="uyari" role="alert">@_hata</p>
+  }
+  @if (_kayitlar.Count > 0)
+  {
+    <div class="tablo"><table>
+      <thead><tr>@foreach (var a in Kolonlar) {<th>@a.Etiket</th>}<th><span hidden>İşlem</span></th></tr></thead>
+      <tbody>
+        @foreach (var k in _kayitlar)
+        {
+          <tr @key="k.Id">
+            @foreach (var a in Kolonlar) {<td>@a.Goster(k)</td>}
+            <td class="islem">
+              @if (_silinecek == k.Id)
+              {
+                <button class="dugme sil" @onclick="() => Sil(k.Id)">Kalıcı olarak sil</button>
+                <button class="dugme ikincil" @onclick="() => _silinecek = 0">Vazgeç</button>
+              }
+              else
+              {
+                <a class="dugme ikincil" href="/panel/@Yol/@k.Id">Düzenle</a>
+                <button class="dugme ikincil" @onclick="() => _silinecek = k.Id">Sil</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table></div>
+    @if (_adet > 1)
+    {
+      <nav class="sayfalar" aria-label="Sayfalar">
+        <button class="dugme ikincil" disabled="@(_sayfa <= 1)" @onclick="() => Yukle(_sayfa - 1)">Önceki</button>
+        <span>@_sayfa / @_adet</span>
+        <button class="dugme ikincil" disabled="@(_sayfa >= _adet)" @onclick="() => Yukle(_sayfa + 1)">Sonraki</button>
+      </nav>
+    }
+  }
+  else
+  {
+    <p class="bilgi">@(_q == "" ? "Henüz kayıt yok." : "Aramaya uyan kayıt yok.")</p>
+  }
+}
+
+@code {
+    [Parameter] public string Yol { get; set; } = "";
+    Tablo? _t;
+    List<Kayit> _kayitlar = [];
+    string _q = "", _hata = "";
+    int _sayfa = 1, _adet = 1, _istek;
+    long _silinecek;
+
+    IEnumerable<Alan> Kolonlar => _t!.Alanlar.Where(a => a.Tur != AlanTuru.UzunMetin).Take(6);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _t = Tablo.Bul(Yol);
+        if (_t is null) Gezgin.NotFound();
+        else await Yukle(1);
+    }
+
+    async Task Yukle(int sayfa)
+    {
+        await using var vt = await Fabrika.CreateDbContextAsync();
+        (_kayitlar, _sayfa, _adet) = await vt.Dilim(_t!, _q, sayfa);
+        _silinecek = 0;
+    }
+
+    async Task Ara()
+    {
+        var istek = ++_istek;
+        await Task.Delay(250);
+        if (istek == _istek) await Yukle(1);
+    }
+
+    async Task Sil(long no)
+    {
+        _hata = "";
+        await using var vt = await Fabrika.CreateDbContextAsync();
+        if (await vt.Kayitlar(_t!).FirstOrDefaultAsync(k => k.Id == no) is { } kayit)
+        {
+            vt.Remove(kayit);
+            try { await vt.SaveChangesAsync(); }
+            catch (DbUpdateException) { _hata = "Başka kayıtlar bunu kullanıyor. Önce onları değiştirin."; }
+        }
+        await Yukle(_sayfa);
+    }
+}

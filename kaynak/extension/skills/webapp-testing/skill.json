@@ -1,0 +1,87 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Site deneme (webapp-testing)",
+ "yazar": "anthropics/skills, NogAi uyarlaması",
+ "simge": "beaker",
+ "gereksinimler": [
+  "playwright"
+ ],
+ "izinler": [
+  "ag"
+ ],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "site_dene",
+   "aciklama": "Yerel siteyi gerçek tarayıcıda açar, verilen adımları dener; hataları, telefonda taşmayı ve erişilebilirlik eksiklerini bildirir, ekran görüntüsü alır.",
+   "dosya": "scripts/dene.py",
+   "fonksiyon": "site_dene",
+   "sure": 300,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "http://localhost:PORT/... veya .html dosyası"
+     },
+     "adimlar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "eylem": {
+         "type": "string",
+         "description": "Adım türü",
+         "enum": [
+          "tikla",
+          "doldur",
+          "sec",
+          "isaretle",
+          "tus",
+          "dosya_yukle",
+          "bekle",
+          "git",
+          "gorunur",
+          "gizli",
+          "metin_var",
+          "metin_yok",
+          "adres",
+          "sayi",
+          "ekran"
+         ]
+        },
+        "secici": {
+         "type": "string",
+         "description": "CSS veya text=Kaydet, role=button[name=\"Kaydet\"]"
+        },
+        "deger": {
+         "type": "string",
+         "description": "Yazılacak, beklenen veya gidilecek değer"
+        }
+       },
+       "required": [
+        "eylem"
+       ]
+      },
+      "description": "Sırayla yapılacak işlemler ve beklentiler"
+     },
+     "telefon": {
+      "type": "boolean",
+      "description": "390 piksel genişlikte de bak; varsayılan true"
+     },
+     "baglantilar": {
+      "type": "boolean",
+      "description": "İç bağlantıları da dene"
+     },
+     "ad": {
+      "type": "string",
+      "description": "Görüntü dosyalarının ön adı"
+     }
+    },
+    "required": [
+     "url"
+    ]
+   }
+  }
+ ]
+}

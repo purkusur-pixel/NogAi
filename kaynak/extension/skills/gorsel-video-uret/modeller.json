@@ -1,0 +1,415 @@
+{
+ "fiyat_tarihi": "2026-12-22",
+ "aciklama": "Fiyatlar USD. Servis fiyat değiştirirse yalnızca bu dosya güncellenir. sure: iş başına kaba süre tahmini, dakika.",
+ "secenekler": [
+  {
+   "kimlik": "cloudflare-hizli",
+   "servis": "cloudflare",
+   "ad": "Cloudflare FLUX.2 klein 4B",
+   "model": "@cf/black-forest-labs/flux-2-klein-4b",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3",
+    "4:3",
+    "3:4",
+    "16:9",
+    "9:16"
+   ],
+   "olcu": [256, 1920, 16],
+   "boylar": [
+    "1K"
+   ],
+   "girdi": 4,
+   "sure": "1 dakikadan az",
+   "karo": {
+    "cikti": 0.000287,
+    "girdi": 5.9e-05
+   },
+   "not": "Cloudflare her gün 10.000 birim ücretsiz verir (yaklaşık 95 kare görsel); kota içindeyse ücret çıkmaz"
+  },
+  {
+   "kimlik": "cloudflare-detayli",
+   "servis": "cloudflare",
+   "ad": "Cloudflare FLUX.2 dev",
+   "model": "@cf/black-forest-labs/flux-2-dev",
+   "adim": 12,
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3",
+    "4:3",
+    "3:4",
+    "16:9",
+    "9:16"
+   ],
+   "olcu": [256, 1920, 16],
+   "boylar": [
+    "1K"
+   ],
+   "girdi": 4,
+   "sure": "1-2 dakika",
+   "karo": {
+    "cikti": 0.00041,
+    "girdi": 0.00021
+   },
+   "not": "Günlük ücretsiz kota yaklaşık 5 görsele yeter"
+  },
+  {
+   "kimlik": "flux-klein",
+   "servis": "bfl",
+   "ad": "FLUX 3 Image Klein",
+   "model": "flux-3-image-klein",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3",
+    "4:3",
+    "3:4",
+    "16:9",
+    "9:16",
+    "21:9"
+   ],
+   "boylar": [
+    "1K",
+    "2K",
+    "4K"
+   ],
+   "girdi": 10,
+   "sure": "1 dakikadan az",
+   "fiyat": {
+    "1K": 0.009,
+    "2K": 0.014,
+    "4K": 0.036
+   }
+  },
+  {
+   "kimlik": "flux",
+   "servis": "bfl",
+   "ad": "FLUX 3 Image",
+   "model": "flux-3-image",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3",
+    "4:3",
+    "3:4",
+    "16:9",
+    "9:16",
+    "21:9"
+   ],
+   "boylar": [
+    "1K",
+    "2K",
+    "4K"
+   ],
+   "girdi": 10,
+   "sure": "1-2 dakika",
+   "fiyat": {
+    "1K": 0.048,
+    "2K": 0.1,
+    "4K": 0.607
+   },
+   "girdi_notu": "girdi görseli ek ücret çıkarabilir"
+  },
+  {
+   "kimlik": "chatgpt-abonelik",
+   "servis": "codex",
+   "ad": "ChatGPT aboneliği (Codex programı)",
+   "model": "gpt-image-2",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3"
+   ],
+   "boylar": [
+    "1K"
+   ],
+   "girdi": 4,
+   "bolgesiz": true,
+   "sure": "1-5 dakika",
+   "fiyat": {
+    "1K": 0
+   },
+   "ucret_yazisi": "API ücreti yok; ChatGPT planınızdaki Codex kullanım sınırından düşer, görsel yazıya göre sınırı daha hızlı tüketir",
+   "not": "API ücreti çıkmaz, ChatGPT planınızdaki Codex sınırından düşer"
+  },
+  {
+   "kimlik": "openai-hizli",
+   "servis": "openai",
+   "ad": "OpenAI GPT Image 2.6 Flare",
+   "model": "gpt-image-2.6-flare",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3"
+   ],
+   "boylar": [
+    "1K"
+   ],
+   "kaliteler": [
+    "dusuk",
+    "orta",
+    "yuksek"
+   ],
+   "girdi": 8,
+   "sure": "1-2 dakika",
+   "fiyat": {
+    "dusuk": [
+     0.025,
+     0.02
+    ],
+    "orta": [
+     0.044,
+     0.034
+    ],
+    "yuksek": [
+     0.053,
+     0.041
+    ]
+   },
+   "girdi_notu": "girdi görseli ek ücret çıkarır"
+  },
+  {
+   "kimlik": "openai-detayli",
+   "servis": "openai",
+   "ad": "OpenAI GPT Image 2.6 Sunburst",
+   "model": "gpt-image-2.6-sunburst",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3"
+   ],
+   "boylar": [
+    "1K"
+   ],
+   "kaliteler": [
+    "dusuk",
+    "orta",
+    "yuksek"
+   ],
+   "girdi": 8,
+   "sure": "1-2 dakika",
+   "fiyat": {
+    "dusuk": [
+     0.025,
+     0.02
+    ],
+    "orta": [
+     0.044,
+     0.034
+    ],
+    "yuksek": [
+     0.053,
+     0.041
+    ]
+   },
+   "girdi_notu": "girdi görseli ek ücret çıkarır"
+  },
+  {
+   "kimlik": "google-gorsel",
+   "servis": "google",
+   "ad": "Google Nano Banana 3",
+   "model": "gemini-nano-banana-3",
+   "tur": "gorsel",
+   "oranlar": [
+    "1:1",
+    "3:2",
+    "2:3",
+    "4:3",
+    "3:4",
+    "16:9",
+    "9:16",
+    "21:9"
+   ],
+   "boylar": [
+    "1K",
+    "2K",
+    "4K"
+   ],
+   "girdi": 10,
+   "sure": "1 dakikadan az",
+   "fiyat": {
+    "1K": 0.0336,
+    "2K": 0.0504,
+    "4K": 0.113
+   },
+   "girdi_notu": "girdi görseli küçük bir ek ücret çıkarır"
+  },
+  {
+   "kimlik": "google-video",
+   "servis": "google",
+   "ad": "Google Gemini Omni 1.2 Flash",
+   "model": "gemini-omni-1.2-flash",
+   "tur": "video",
+   "oranlar": [
+    "16:9",
+    "9:16"
+   ],
+   "boylar": [
+    "720p",
+    "360p",
+    "1080p",
+    "4k"
+   ],
+   "saniye": [
+    3,
+    10
+   ],
+   "girdi": 1,
+   "duzenler": true,
+   "sure": "1-5 dakika",
+   "saniye_fiyati": {
+    "360p": 0.023,
+    "720p": 0.07,
+    "1080p": 0.104,
+    "4k": 0.209
+   }
+  },
+  {
+   "kimlik": "runway",
+   "servis": "runway",
+   "ad": "Runway Gen-4.5",
+   "model": "gen4.5",
+   "tur": "video",
+   "oranlar": [
+    "16:9",
+    "9:16"
+   ],
+   "gorselden_oranlar": [
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4",
+    "1:1",
+    "21:9"
+   ],
+   "boylar": [
+    "720p"
+   ],
+   "saniye": [
+    2,
+    10
+   ],
+   "girdi": 1,
+   "sure": "1-5 dakika",
+   "saniye_fiyati": {
+    "720p": 0.12
+   }
+  },
+  {
+   "kimlik": "runway-hizli",
+   "servis": "runway",
+   "ad": "Runway Gen-4 Turbo",
+   "model": "gen4_turbo",
+   "tur": "video",
+   "girdi_sart": true,
+   "oranlar": [
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4",
+    "1:1",
+    "21:9"
+   ],
+   "boylar": [
+    "720p"
+   ],
+   "saniye": [
+    2,
+    10
+   ],
+   "girdi": 1,
+   "sure": "1-3 dakika",
+   "saniye_fiyati": {
+    "720p": 0.05
+   }
+  },
+  {
+   "kimlik": "hf-gorsel",
+   "servis": "hf",
+   "ad": "Hugging Face",
+   "model": "",
+   "tur": "gorsel",
+   "oranlar": [],
+   "boylar": [],
+   "girdi": 1,
+   "sure": "1-5 dakika, model ilk kez yükleniyorsa daha uzun"
+  },
+  {
+   "kimlik": "hf-video",
+   "servis": "hf",
+   "ad": "Hugging Face",
+   "model": "",
+   "tur": "video",
+   "oranlar": [],
+   "boylar": [],
+   "girdi": 1,
+   "sure": "1-5 dakika, model ilk kez yükleniyorsa daha uzun"
+  }
+ ],
+ "servisler": {
+  "cloudflare": {
+   "ad": "Cloudflare Workers AI",
+   "ayarlar": [
+    "CF_ACCOUNT_ID",
+    "CF_API_TOKEN"
+   ],
+   "anahtar_adresi": "https://dash.cloudflare.com"
+  },
+  "bfl": {
+   "ad": "Black Forest Labs (FLUX)",
+   "ayarlar": [
+    "BFL_API_KEY"
+   ],
+   "anahtar_adresi": "https://dashboard.bfl.ai"
+  },
+  "codex": {
+   "ad": "ChatGPT aboneliği (Codex)",
+   "ayarlar": [
+    "CODEX_GORSEL"
+   ],
+   "anahtar_adresi": "https://learn.chatgpt.com/docs/codex/cli"
+  },
+  "openai": {
+   "ad": "OpenAI",
+   "ayarlar": [
+    "OPENAI_API_KEY"
+   ],
+   "anahtar_adresi": "https://platform.openai.com/api-keys"
+  },
+  "google": {
+   "ad": "Google Gemini API",
+   "ayarlar": [
+    "GEMINI_API_KEY"
+   ],
+   "anahtar_adresi": "https://aistudio.google.com/apikey"
+  },
+  "runway": {
+   "ad": "Runway",
+   "ayarlar": [
+    "RUNWAY_API_KEY"
+   ],
+   "anahtar_adresi": "https://dev.runwayml.com"
+  },
+  "hf": {
+   "ad": "Hugging Face",
+   "ayarlar": [
+    "HF_TOKEN"
+   ],
+   "anahtar_adresi": "https://huggingface.co/settings/tokens"
+  }
+ },
+ "baglanmayanlar": [
+  "Sora: OpenAI, Sora modellerini ve video API'sini 24 Eylül 2026'da kapattı. Yerine geçen bir API yok. Benzeri: google-video, runway",
+  "Midjourney: herkese açık resmi API'si yok, kullanım koşulları otomatik araçları yasaklıyor. Benzeri: flux, openai-detayli, google-gorsel",
+  "Evren API: belgelerinde görsel veya video üretme ucu yok. Ucuz seçenek: cloudflare-hizli"
+ ]
+}

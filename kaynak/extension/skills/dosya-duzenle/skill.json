@@ -1,0 +1,147 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Dosya düzenle (file-organizer)",
+ "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+ "simge": "folder-library",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Dosyalar",
+   "baslik": "İndirilenler klasörünü topla",
+   "istek": "[klasör yolu] klasöründeki dosyaları konularına göre düzenle. Önce planı göster."
+  },
+  {
+   "kategori": "Dosyalar",
+   "baslik": "Aynı dosyaları bul",
+   "istek": "[klasör yolu] içinde birebir aynı olan dosyaları bul, ne kadar yer kapladıklarını yaz."
+  },
+  {
+   "kategori": "Dosyalar",
+   "baslik": "Faturaları adlandır ve listele",
+   "istek": "[klasör yolu] içindeki faturaları tarih, satıcı ve numarayla adlandır, tutarlarıyla Excel listesi yap."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "dosya_tara",
+   "aciklama": "Klasördeki dosyaları türüne göre sayar, içeriği aynı olanları bulur. Bir şey değiştirmez.",
+   "dosya": "scripts/duzenle.py",
+   "fonksiyon": "dosya_tara",
+   "sure": 900,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "klasor": {
+      "type": "string",
+      "description": "Klasör yolu, varsayılan çalışma klasörü"
+     },
+     "alt_klasorler": {
+      "type": "boolean",
+      "description": "Varsayılan true"
+     },
+     "yinelenen": {
+      "type": "boolean",
+      "description": "Aynı dosyaları ara, varsayılan true"
+     },
+     "en_cok": {
+      "type": "integer",
+      "description": "Listelenecek dosya, varsayılan 200"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "dosya_plan",
+   "aciklama": "Taşıma planı hazırlar, dosyalara dokunmaz.",
+   "dosya": "scripts/duzenle.py",
+   "fonksiyon": "dosya_plan",
+   "sure": 300,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "klasor": {
+      "type": "string",
+      "description": "Klasör yolu"
+     },
+     "kural": {
+      "type": "string",
+      "description": "Hazır düzen",
+      "enum": [
+       "tur",
+       "ay",
+       "yil"
+      ]
+     },
+     "tasimalar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "kaynak": {
+         "type": "string",
+         "description": "Klasöre göre şimdiki yol"
+        },
+        "hedef": {
+         "type": "string",
+         "description": "Klasöre göre yeni yol ve ad"
+        }
+       },
+       "required": [
+        "kaynak",
+        "hedef"
+       ]
+      },
+      "description": "Kural yerine tek tek taşımalar"
+     },
+     "alt_klasorler": {
+      "type": "boolean",
+      "description": "Kural alt klasörlere de uygulansın, varsayılan false"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "dosya_uygula",
+   "aciklama": "Hazırlanan planı uygular: dosyaları taşır ve adlandırır. Geri alınabilir.",
+   "dosya": "scripts/duzenle.py",
+   "fonksiyon": "dosya_uygula",
+   "sure": 900,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string",
+      "description": "Plan numarası"
+     }
+    },
+    "required": [
+     "plan"
+    ]
+   }
+  },
+  {
+   "ad": "dosya_geri_al",
+   "aciklama": "Uygulanan planı geri alır.",
+   "dosya": "scripts/duzenle.py",
+   "fonksiyon": "dosya_geri_al",
+   "sure": 900,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string",
+      "description": "Plan numarası"
+     }
+    },
+    "required": [
+     "plan"
+    ]
+   }
+  }
+ ]
+}

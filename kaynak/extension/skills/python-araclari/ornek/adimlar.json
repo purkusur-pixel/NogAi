@@ -1,0 +1,23 @@
+{
+ "baslik": "Örnek Uygulama Kılavuzu",
+ "adimlar": [
+  {
+   "resim": "ornek/ekran.png",
+   "x": 150,
+   "y": 137,
+   "aciklama": "Dosya aç düğmesine tıklayın."
+  },
+  {
+   "resim": "ornek/ekran.png",
+   "x": 150,
+   "y": 227,
+   "aciklama": "Değişiklikleri Kaydet düğmesiyle saklayın."
+  },
+  {
+   "resim": "ornek/ekran.png",
+   "x": 150,
+   "y": 317,
+   "aciklama": "Paylaş düğmesiyle gönderin."
+  }
+ ]
+}

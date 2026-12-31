@@ -1,0 +1,17 @@
+# NogAi Studio istem şablonu: aynı karakterin duyguları
+#
+# Karakterin görselini Üret sayfasında "Görsel ekle" ile ekleyin, "Ne çizilsin?" kutusuna
+# karakteri kısaca yazın (örnek: referans görseldeki veteriner kız). {konu} yerine o metin gelir.
+# Bu dosyadan 4 görsel çıkar.
+
+istem: {konu}. Aynı yüz, saç, kıyafet ve çizim tarzı korunur. İfade: {ifade}. Tek karakter,
+  belden yukarısı, düz beyaz arka plan, yazı yok
+
+ad: {duygu}
+
+duygu: karşılama | üzgün | düşünceli | mutlu
+ifade: sıcak gülümseme ve el sallama | hafif çatık kaşlar ve aşağı bakan gözler
+  | eli çenesinde, yukarı bakıyor | gözleri kapalı, kocaman gülümseme
+
+# İlk duygu ilk ifadeyle, ikinci duygu ikinci ifadeyle eşleşir.
+birleştir: sırayla

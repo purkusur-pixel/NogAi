@@ -1,0 +1,21 @@
+{
+ "magaza": "Örnek",
+ "siparisler": [
+  {
+   "no": 1,
+   "musteri": {
+    "ad": "Ayşe",
+    "sehir": "Ankara"
+   },
+   "tutar": 120
+  },
+  {
+   "no": 2,
+   "musteri": {
+    "ad": "Mehmet",
+    "sehir": "İzmir"
+   },
+   "tutar": 80
+  }
+ ]
+}

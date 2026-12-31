@@ -1,0 +1,403 @@
+{
+  "surum": "1.0.2",
+  "baslik": "Kitap tara, çevir, dinle",
+  "yazar": "NogAi",
+  "simge": "book",
+  "gereksinimler": [
+    "pypdfium2",
+    "Pillow",
+    "lxml",
+    "python-docx",
+    "lameenc",
+    "winrt-runtime",
+    "winrt-Windows.Foundation",
+    "winrt-Windows.Foundation.Collections",
+    "winrt-Windows.Globalization",
+    "winrt-Windows.Graphics.Imaging",
+    "winrt-Windows.Media.Ocr",
+    "winrt-Windows.Media.SpeechSynthesis",
+    "winrt-Windows.Storage.Streams"
+  ],
+  "izinler": [
+    "llm"
+  ],
+  "ayarlar": [
+    {
+      "ad": "HEDEF_DIL",
+      "etiket": "Çeviri dili",
+      "gizli": false,
+      "varsayilan": "Türkçe",
+      "yardim": "Başka dil istenmediğinde kullanılır"
+    },
+    {
+      "ad": "OCR",
+      "etiket": "Taranmış sayfa okuma",
+      "gizli": false,
+      "varsayilan": "otomatik",
+      "yardim": "otomatik: ücretsiz yerel OCR, yoksa sorar. yerel: yalnızca ücretsiz. evren: sormadan ücretli Evren OCR"
+    },
+    {
+      "ad": "SES_MOTORU",
+      "etiket": "Ses",
+      "gizli": false,
+      "varsayilan": "otomatik",
+      "yardim": "otomatik: bilgisayarın ücretsiz sesi, yoksa sorar. yerel: yalnızca ücretsiz. evren: sormadan ücretli Evren sesi"
+    },
+    {
+      "ad": "SES",
+      "etiket": "Ses adı",
+      "gizli": false,
+      "yardim": "Boş bırakılabilir. Kurulu sesleri kitap_durum aracı listeler"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "kitap_tara",
+      "aciklama": "Kitaplarda bir konuyu arar. Hangi kitabın hangi sayfasında olduğunu birebir alıntıyla döndürür.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "kitap_tara",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kitap dosyaları veya klasör yolu"
+          },
+          "konu": {
+            "type": "string",
+            "description": "Aranan konu, bir cümle"
+          },
+          "terimler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Konunun Türkçe ve kitap dillerindeki karşılıkları, eş anlamlıları (5-15)"
+          },
+          "en_fazla": {
+            "type": "integer",
+            "description": "Listelenecek bulgu, varsayılan 15"
+          },
+          "ocr": {
+            "type": "string",
+            "description": "Taranmış sayfa. otomatik: önce ücretsiz yerel OCR; yerel: yalnızca o; evren: ücretli; yok",
+            "enum": [
+              "otomatik",
+              "yerel",
+              "evren",
+              "yok"
+            ]
+          },
+          "ucretli_onay": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı ücretli Evren OCR veya sesine izin verdiyse",
+            "enum": [
+              "bir_kez",
+              "her_zaman"
+            ]
+          }
+        },
+        "required": [
+          "kaynaklar",
+          "konu"
+        ]
+      }
+    },
+    {
+      "ad": "kitap_cevir",
+      "aciklama": "Son taramada bulunan yerlerden seçilenleri çevirir, Word dosyası yazar; istenirse sesli dinleme sayfası hazırlar.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "kitap_cevir",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "secim": {
+            "type": "string",
+            "description": "Bulgu numaraları: 1,3,5-7 veya hepsi"
+          },
+          "tarama": {
+            "type": "string",
+            "description": "Tarama kimliği; boşsa son tarama"
+          },
+          "hedef_dil": {
+            "type": "string",
+            "description": "Varsayılan Türkçe"
+          },
+          "genislik": {
+            "type": "string",
+            "description": "parca: bulunan bölüm; sayfa: tüm sayfa; komsu: önceki ve sonraki sayfayla",
+            "enum": [
+              "parca",
+              "sayfa",
+              "komsu"
+            ]
+          },
+          "kalite": {
+            "type": "string",
+            "description": "ucuz: ek iş modeli (varsayılan). guclu: ana model, daha pahalı",
+            "enum": [
+              "ucuz",
+              "guclu"
+            ]
+          },
+          "terimce": {
+            "type": "string",
+            "description": "Zorunlu terim karşılıkları, her satır: kaynak = karşılık"
+          },
+          "seslendir": {
+            "type": "boolean",
+            "description": "Çeviriyi sesli dinleme sayfası olarak da hazırla"
+          },
+          "ses_motoru": {
+            "type": "string",
+            "description": "otomatik: önce bilgisayarın ücretsiz sesi",
+            "enum": [
+              "otomatik",
+              "yerel",
+              "evren"
+            ]
+          },
+          "ses": {
+            "type": "string",
+            "description": "Ses adı, ör. Tolga"
+          },
+          "hiz": {
+            "type": "number",
+            "description": "0.5-2, varsayılan 1"
+          },
+          "ucretli_onay": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı ücretli Evren OCR veya sesine izin verdiyse",
+            "enum": [
+              "bir_kez",
+              "her_zaman"
+            ]
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "metin_cevir",
+      "aciklama": "Verilen metni çevirir.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "metin_cevir",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "metin": {
+            "type": "string",
+            "description": "Çevrilecek metin"
+          },
+          "hedef_dil": {
+            "type": "string",
+            "description": "Varsayılan Türkçe"
+          },
+          "terimce": {
+            "type": "string",
+            "description": "Zorunlu terim karşılıkları, her satır: kaynak = karşılık"
+          },
+          "kalite": {
+            "type": "string",
+            "description": "ucuz: ek iş modeli (varsayılan). guclu: ana model, daha pahalı",
+            "enum": [
+              "ucuz",
+              "guclu"
+            ]
+          }
+        },
+        "required": [
+          "metin"
+        ]
+      }
+    },
+    {
+      "ad": "belge_cevir",
+      "aciklama": "PDF, EPUB, Word veya metin dosyasını çevirip Word olarak kaydeder. Word dosyasında biçim korunur.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "belge_cevir",
+      "sure": 7200,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Belge yolu"
+          },
+          "hedef_dil": {
+            "type": "string",
+            "description": "Varsayılan Türkçe"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Ör. 10-25; boşsa tümü"
+          },
+          "terimce": {
+            "type": "string",
+            "description": "Zorunlu terim karşılıkları, her satır: kaynak = karşılık"
+          },
+          "kalite": {
+            "type": "string",
+            "description": "ucuz: ek iş modeli (varsayılan). guclu: ana model, daha pahalı",
+            "enum": [
+              "ucuz",
+              "guclu"
+            ]
+          },
+          "ocr": {
+            "type": "string",
+            "description": "Taranmış sayfa. otomatik: önce ücretsiz yerel OCR; yerel: yalnızca o; evren: ücretli; yok",
+            "enum": [
+              "otomatik",
+              "yerel",
+              "evren",
+              "yok"
+            ]
+          },
+          "onay": {
+            "type": "boolean",
+            "description": "Kullanıcı büyük çeviriyi onayladıysa true"
+          },
+          "ucretli_onay": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı ücretli Evren OCR veya sesine izin verdiyse",
+            "enum": [
+              "bir_kez",
+              "her_zaman"
+            ]
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "sayfa_oku",
+      "aciklama": "Kitabın istenen sayfalarının gerçek metnini döndürür.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "sayfa_oku",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Kitap yolu"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "PDF sayfa sırası, ör. 45-46"
+          },
+          "ocr": {
+            "type": "string",
+            "description": "Taranmış sayfa. otomatik: önce ücretsiz yerel OCR; yerel: yalnızca o; evren: ücretli; yok",
+            "enum": [
+              "otomatik",
+              "yerel",
+              "evren",
+              "yok"
+            ]
+          },
+          "ucretli_onay": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı ücretli Evren OCR veya sesine izin verdiyse",
+            "enum": [
+              "bir_kez",
+              "her_zaman"
+            ]
+          }
+        },
+        "required": [
+          "dosya",
+          "sayfalar"
+        ]
+      }
+    },
+    {
+      "ad": "seslendir",
+      "aciklama": "Metni veya belge sayfalarını MP3 olarak seslendirir.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "seslendir",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "metin": {
+            "type": "string",
+            "description": "Okunacak metin"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "Metin yerine belge yolu"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "Ör. 3-5; boşsa tümü"
+          },
+          "dil": {
+            "type": "string",
+            "description": "Metnin dili; boşsa bulunur"
+          },
+          "ses_motoru": {
+            "type": "string",
+            "description": "otomatik: önce bilgisayarın ücretsiz sesi",
+            "enum": [
+              "otomatik",
+              "yerel",
+              "evren"
+            ]
+          },
+          "ses": {
+            "type": "string",
+            "description": "Ses adı, ör. Tolga"
+          },
+          "hiz": {
+            "type": "number",
+            "description": "0.5-2, varsayılan 1"
+          },
+          "dosya_adi": {
+            "type": "string",
+            "description": "Uzantısız"
+          },
+          "ucretli_onay": {
+            "type": "string",
+            "description": "Yalnızca kullanıcı ücretli Evren OCR veya sesine izin verdiyse",
+            "enum": [
+              "bir_kez",
+              "her_zaman"
+            ]
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "kitap_durum",
+      "aciklama": "Kurulu OCR dillerini, sesleri ve önbelleği gösterir.",
+      "dosya": "scripts/araclar.py",
+      "fonksiyon": "kitap_durum",
+      "sure": 900,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "onbellek_temizle": {
+            "type": "boolean",
+            "description": "Saklanan okuma, çeviri ve sesleri sil"
+          },
+          "izinleri_kaldir": {
+            "type": "boolean",
+            "description": "Verilmiş sürekli ücretli kullanım izinlerini kaldır"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

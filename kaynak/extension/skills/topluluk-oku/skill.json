@@ -1,0 +1,130 @@
+{
+ "surum": "1.0.0",
+ "baslik": "GitHub ve V2EX oku (Agent-Reach)",
+ "yazar": "Panniantong/Agent-Reach, NogAi uyarlaması",
+ "simge": "comment-discussion",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "GitHub",
+   "baslik": "Hazır proje bul",
+   "istek": "[yapmak istediğim iş] için GitHub'da bakımı süren, lisansı uygun açık kaynak projeler bul. Karşılaştırıp birini öner."
+  },
+  {
+   "kategori": "GitHub",
+   "baslik": "Depoyu tanı",
+   "istek": "[GitHub adresi] deposu ne yapıyor, nasıl kurulur, lisansı ne? Kısaca anlat."
+  },
+  {
+   "kategori": "GitHub",
+   "baslik": "Bu hatayı nasıl çözmüşler?",
+   "istek": "[hata iletisi] hatasını GitHub konularında ara, çözenlerin ne yaptığını adresleriyle yaz."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "github_ara",
+   "aciklama": "GitHub'da açık depo veya konu (issue) arar.",
+   "dosya": "scripts/topluluk.py",
+   "fonksiyon": "github_ara",
+   "sure": 60,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "sorgu": {
+      "type": "string",
+      "description": "Arama, İngilizce; GitHub süzgeçleri yazılabilir"
+     },
+     "tur": {
+      "type": "string",
+      "description": "Varsayılan depo",
+      "enum": [
+       "depo",
+       "konu"
+      ]
+     },
+     "adet": {
+      "type": "integer",
+      "description": "En çok 30, varsayılan 10"
+     }
+    },
+    "required": [
+     "sorgu"
+    ]
+   }
+  },
+  {
+   "ad": "github_depo",
+   "aciklama": "Deponun özetini ve README'sini ya da içindeki bir dosya veya klasörü okur.",
+   "dosya": "scripts/topluluk.py",
+   "fonksiyon": "github_depo",
+   "sure": 90,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "depo": {
+      "type": "string",
+      "description": "sahip/ad veya GitHub adresi"
+     },
+     "dosya": {
+      "type": "string",
+      "description": "Depodaki dosya veya klasör yolu (isteğe bağlı)"
+     }
+    },
+    "required": [
+     "depo"
+    ]
+   }
+  },
+  {
+   "ad": "github_konu",
+   "aciklama": "Bir GitHub konusunu veya pull request'i yorumlarıyla okur.",
+   "dosya": "scripts/topluluk.py",
+   "fonksiyon": "github_konu",
+   "sure": 90,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "adres": {
+      "type": "string",
+      "description": "Konu adresi veya sahip/ad#numara"
+     },
+     "en_cok_yorum": {
+      "type": "integer",
+      "description": "Varsayılan 20, en çok 100"
+     }
+    },
+    "required": [
+     "adres"
+    ]
+   }
+  },
+  {
+   "ad": "v2ex_oku",
+   "aciklama": "V2EX forumunun gündemini veya bir konusunu okur.",
+   "dosya": "scripts/topluluk.py",
+   "fonksiyon": "v2ex_oku",
+   "sure": 90,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "konu": {
+      "type": "string",
+      "description": "Konu adresi veya numarası; boşsa liste gelir"
+     },
+     "liste": {
+      "type": "string",
+      "description": "Varsayılan gundem",
+      "enum": [
+       "gundem",
+       "yeni"
+      ]
+     }
+    },
+    "required": []
+   }
+  }
+ ]
+}

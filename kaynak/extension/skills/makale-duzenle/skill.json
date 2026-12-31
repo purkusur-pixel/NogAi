@@ -1,0 +1,264 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Makale düzenle",
+  "yazar": "NogAi",
+  "simge": "edit",
+  "gereksinimler": [
+    "python-docx"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "makale_oku",
+      "aciklama": "Word belgesinin paragraflarını numaralarıyla ve yorumlarını okur.",
+      "dosya": "scripts/makale.py",
+      "fonksiyon": "makale_oku",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": ".docx yolu"
+          },
+          "bas": {
+            "type": "integer"
+          },
+          "son": {
+            "type": "integer",
+            "description": "0: sona kadar"
+          },
+          "ara": {
+            "type": "string",
+            "description": "Yalnızca bunu içeren paragraflar"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "makale_duzelt",
+      "aciklama": "Düzeltmeleri Word'de kabul/ret edilebilen izlenen değişiklik olarak yeni dosyaya işler.",
+      "dosya": "scripts/makale.py",
+      "fonksiyon": "makale_duzelt",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": ".docx yolu"
+          },
+          "duzeltmeler": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paragraf": {
+                  "type": "integer",
+                  "description": "makale_oku'daki numara"
+                },
+                "eski": {
+                  "type": "string",
+                  "description": "Değişecek bölüm, birebir. Boş: paragrafın sonuna ekler"
+                },
+                "yeni": {
+                  "type": "string",
+                  "description": "Yeni metin. Boş: siler"
+                },
+                "yeni_paragraf": {
+                  "type": "boolean",
+                  "description": "yeni metni bu paragraftan sonra ayrı paragraf olarak ekler"
+                },
+                "neden": {
+                  "type": "string",
+                  "description": "Yorum olarak eklenecek gerekçe"
+                }
+              },
+              "required": [
+                "paragraf",
+                "yeni"
+              ]
+            }
+          },
+          "yazar": {
+            "type": "string",
+            "description": "Değişikliklerde görünecek ad"
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosya",
+          "duzeltmeler"
+        ]
+      }
+    },
+    {
+      "ad": "makale_yorum",
+      "aciklama": "Metni değiştirmeden yorum ekler.",
+      "dosya": "scripts/makale.py",
+      "fonksiyon": "makale_yorum",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string"
+          },
+          "yorumlar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paragraf": {
+                  "type": "integer"
+                },
+                "metin": {
+                  "type": "string",
+                  "description": "Yorumun bağlanacağı bölüm; boş: bütün paragraf"
+                },
+                "yorum": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "paragraf",
+                "yorum"
+              ]
+            }
+          },
+          "yazar": {
+            "type": "string"
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosya",
+          "yorumlar"
+        ]
+      }
+    },
+    {
+      "ad": "makale_denetle",
+      "aciklama": "Bölüm uzunluklarını, şekil ve tablo göndermelerini, metin içi atıfların kaynakçayla uyumunu denetler.",
+      "dosya": "scripts/makale.py",
+      "fonksiyon": "makale_denetle",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "degisiklikleri_sonuclandir",
+      "aciklama": "Bütün izlenen değişiklikleri kabul veya reddederek temiz kopya kaydeder.",
+      "dosya": "scripts/makale.py",
+      "fonksiyon": "degisiklikleri_sonuclandir",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string"
+          },
+          "islem": {
+            "type": "string",
+            "enum": [
+              "kabul",
+              "ret"
+            ]
+          },
+          "yorumlari_sil": {
+            "type": "boolean"
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosya",
+          "islem"
+        ]
+      }
+    },
+    {
+      "ad": "hakem_yaniti",
+      "aciklama": "Hakem yorumlarına madde madde yanıt mektubunu Word olarak hazırlar.",
+      "dosya": "scripts/makale.py",
+      "fonksiyon": "hakem_yaniti",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "yanitlar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hakem": {
+                  "type": "string",
+                  "description": "Hakem 1, Editör ..."
+                },
+                "yorum": {
+                  "type": "string",
+                  "description": "Hakemin yorumu, birebir"
+                },
+                "yanit": {
+                  "type": "string",
+                  "description": "Boş bırakılırsa yanıtsız olarak işaretlenir"
+                },
+                "degisiklik": {
+                  "type": "string",
+                  "description": "Metne giren yeni ifade"
+                },
+                "yer": {
+                  "type": "string",
+                  "description": "Bölüm, sayfa, paragraf"
+                }
+              },
+              "required": [
+                "yorum"
+              ]
+            }
+          },
+          "makale_basligi": {
+            "type": "string"
+          },
+          "dergi": {
+            "type": "string"
+          },
+          "makale_no": {
+            "type": "string"
+          },
+          "giris": {
+            "type": "string"
+          },
+          "kapanis": {
+            "type": "string"
+          },
+          "dil": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "yanitlar"
+        ]
+      }
+    }
+  ]
+}

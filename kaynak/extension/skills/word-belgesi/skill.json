@@ -1,0 +1,123 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Word belgesi",
+  "yazar": "NogAi",
+  "simge": "file-text",
+  "gereksinimler": [
+    "python-docx",
+    "resvg_py"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "word_olustur",
+      "aciklama": "Markdown içerikten başlıklı, sayfa numaralı Word belgesi üretir. [@kimlik] atıflarını kaynakca.json kayıtlarından seçilen stile çevirir, atıfla kaynak arasında tıklanır bağlantı kurar.",
+      "dosya": "scripts/word.py",
+      "fonksiyon": "word_olustur",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "baslik": {
+            "type": "string"
+          },
+          "icerik": {
+            "type": "string",
+            "description": "Markdown gövde. Tablo, liste, ![açıklama](dosya.svg) desteklenir"
+          },
+          "yazar": {
+            "type": "string"
+          },
+          "kurum": {
+            "type": "string"
+          },
+          "ozet": {
+            "type": "string"
+          },
+          "anahtar_kelimeler": {
+            "type": "string"
+          },
+          "icindekiler": {
+            "type": "boolean"
+          },
+          "yazi_tipi": {
+            "type": "string",
+            "description": "Varsayılan Times New Roman"
+          },
+          "punto": {
+            "type": "integer",
+            "description": "Varsayılan 12"
+          },
+          "satir_araligi": {
+            "type": "number",
+            "description": "Varsayılan 1.5"
+          },
+          "stil": {
+            "type": "string",
+            "description": "Kaynakça stili, varsayılan apa",
+            "enum": [
+              "apa",
+              "ieee",
+              "vancouver",
+              "chicago",
+              "mla",
+              "harvard"
+            ]
+          },
+          "dil": {
+            "type": "string",
+            "description": "Belge dili",
+            "enum": [
+              "tr",
+              "en"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "baslik",
+          "icerik"
+        ]
+      }
+    },
+    {
+      "ad": "atif_stili_degistir",
+      "aciklama": "word_olustur ile üretilmiş Word belgesindeki bütün atıfları ve kaynakçayı başka stile çevirip yeni dosya olarak kaydeder.",
+      "dosya": "scripts/word.py",
+      "fonksiyon": "atif_stili_degistir",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Word dosyası"
+          },
+          "stil": {
+            "type": "string",
+            "enum": [
+              "apa",
+              "ieee",
+              "vancouver",
+              "chicago",
+              "mla",
+              "harvard"
+            ]
+          },
+          "dil": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ]
+          }
+        },
+        "required": [
+          "dosya",
+          "stil"
+        ]
+      }
+    }
+  ]
+}

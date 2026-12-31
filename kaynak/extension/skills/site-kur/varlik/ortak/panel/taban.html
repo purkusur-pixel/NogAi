@@ -1,0 +1,12 @@
+{% extends "taban.html" %}
+{% block icerik %}
+<link rel="stylesheet" href="/static/panel.css">
+{% if giris_yapildi %}
+<nav class="panel-menu" aria-label="Yönetim menüsü">
+  <a href="/panel">Yönetim</a>
+  {% for m in menu %}<a href="/panel/{{ m.yol }}">{{ m.cogul }}</a>{% endfor %}
+  <form method="post" action="/cikis">@@CSRF@@<button class="dugme ikincil">Çıkış</button></form>
+</nav>
+{% endif %}
+{% block panel %}{% endblock %}
+{% endblock %}

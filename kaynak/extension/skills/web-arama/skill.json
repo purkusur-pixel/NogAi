@@ -1,0 +1,76 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Web'de ara",
+  "yazar": "NogAi",
+  "simge": "globe",
+  "gereksinimler": [
+    "ddgs",
+    "beautifulsoup4"
+  ],
+  "izinler": [
+    "ag"
+  ],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "web_ara",
+      "aciklama": "İnternette arama yapar, başlık, adres ve özet döndürür.",
+      "dosya": "scripts/web.py",
+      "fonksiyon": "web_search",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Arama sorgusu"
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Varsayılan 8"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "ad": "sayfa_oku",
+      "aciklama": "Bir web sayfasının metnini getirir.",
+      "dosya": "scripts/web.py",
+      "fonksiyon": "fetch_webpage",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "ad": "derin_arastirma",
+      "aciklama": "Arar, ilk sayfaları okur ve kaynaklı özet çıkarır.",
+      "dosya": "scripts/web.py",
+      "fonksiyon": "deep_search",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "max_pages": {
+            "type": "integer",
+            "description": "1-5"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

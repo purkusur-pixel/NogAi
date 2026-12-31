@@ -1,0 +1,9 @@
+FROM python:@@PYV@@-slim
+WORKDIR /uygulama
+ENV PYTHONUNBUFFERED=1 VERI_KLASORU=/veri
+COPY requirements.txt requirements.lock.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -c requirements.lock.txt
+COPY . .
+RUN useradd --system site && mkdir /veri && chown site /veri
+@@ONCE@@USER site
+CMD @@KOMUT@@

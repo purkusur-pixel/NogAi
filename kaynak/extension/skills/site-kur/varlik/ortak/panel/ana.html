@@ -1,0 +1,8 @@
+{% extends "panel/taban.html" %}
+{% block baslik %}Yönetim{% endblock %}
+{% block panel %}
+<h1>Yönetim</h1>
+<ul class="kartlar">
+  {% for m in menu %}<li><h2><a href="/panel/{{ m.yol }}">{{ m.cogul }}</a></h2><p class="bilgi">{{ m.adet }} kayıt</p></li>{% endfor %}
+</ul>
+{% endblock %}

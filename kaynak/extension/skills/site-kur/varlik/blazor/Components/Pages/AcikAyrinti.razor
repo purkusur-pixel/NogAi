@@ -1,0 +1,34 @@
+@page "/{Yol}/{No:long}"
+@using Microsoft.EntityFrameworkCore
+@using Site.Tablolar
+@inject Veritabani Vt
+@inject NavigationManager Gezgin
+<PageTitle>@_k</PageTitle>
+<HeadContent><link rel="stylesheet" href="@Assets["panel.css"]"></HeadContent>
+
+@if (_t is not null && _k is not null)
+{
+  <p><a href="/@Yol">@_t.Bilgi.Cogul</a></p>
+  <h1>@_k</h1>
+  <dl class="ayrinti">
+    @foreach (var a in _t.Alanlar.Where(a => a.Goster(_k) != ""))
+    {
+      <dt>@a.Etiket</dt>
+      <dd>@a.Goster(_k)</dd>
+    }
+  </dl>
+}
+
+@code {
+    [Parameter] public string Yol { get; set; } = "";
+    [Parameter] public long No { get; set; }
+    Tablo? _t;
+    Kayit? _k;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _t = Tablo.Bul(Yol, acik: true);
+        if (_t is not null) _k = await Vt.Kayitlar(_t).AsNoTracking().FirstOrDefaultAsync(k => k.Id == No);
+        if (_k is null) Gezgin.NotFound();
+    }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Video</title>
+<style>
+  /* Renkleri ve yazı tipini işin konusuna göre değiştirin. */
+  :root { --zemin: #10231f; --yazi: #f4f1e8; --vurgu: #f2b441; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--zemin); }
+  #kok { position: relative; width: 1920px; height: 1080px; color: var(--yazi); font-family: "Segoe UI", "Helvetica Neue", "DejaVu Sans", sans-serif; }
+  .sahne { position: absolute; inset: 0; padding: 140px 160px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  h1 { font-size: 132px; line-height: 1.05; letter-spacing: -0.02em; }
+  h2 { font-size: 84px; line-height: 1.1; }
+  p, li { font-size: 46px; line-height: 1.4; }
+  ul { list-style: none; display: grid; gap: 28px; }
+  li { border-left: 10px solid var(--vurgu); padding-left: 32px; }
+  /* Gecikme, öğenin içinde durduğu sahnenin başından sayılır. */
+  .gir { animation: gir 0.7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes gir { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div id="kok" data-composition-id="ana" data-start="0" data-duration="8" data-width="1920" data-height="1080" data-no-timeline>
+  <section id="s1" class="sahne clip" data-start="0" data-duration="4" data-track-index="0">
+    <h1 id="baslik">Başlık buraya</h1>
+    <p id="alt" class="gir" style="animation-delay: 0.6s">Tek cümlelik açıklama</p>
+  </section>
+  <section id="s2" class="sahne clip" data-start="4" data-duration="4" data-track-index="0">
+    <h2 id="b2">Üç önemli nokta</h2>
+    <ul id="liste">
+      <li id="m1" class="gir" style="animation-delay: 0.3s">Birinci nokta</li>
+      <li id="m2" class="gir" style="animation-delay: 0.8s">İkinci nokta</li>
+      <li id="m3" class="gir" style="animation-delay: 1.3s">Üçüncü nokta</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

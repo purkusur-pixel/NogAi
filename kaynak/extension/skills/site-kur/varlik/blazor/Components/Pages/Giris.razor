@@ -1,0 +1,39 @@
+@page "/giris"
+@using Microsoft.AspNetCore.Authentication
+@using Site.Tablolar
+@inject NavigationManager Gezgin
+<PageTitle>Giriş</PageTitle>
+<HeadContent><link rel="stylesheet" href="@Assets["panel.css"]"></HeadContent>
+
+<h1>Giriş</h1>
+<form class="form" method="post" @onsubmit="GirisYap" @formname="giris">
+  <AntiforgeryToken />
+  @if (_hata)
+  {
+    <p class="uyari" role="alert">Kullanıcı adı veya parola yanlış.</p>
+  }
+  <div><label for="ad">Kullanıcı adı</label><input id="ad" name="Ad" autocomplete="username" required></div>
+  <div><label for="parola">Parola</label><input id="parola" name="Parola" type="password" autocomplete="current-password" required></div>
+  <div><button class="dugme">Giriş yap</button></div>
+</form>
+
+@code {
+    [CascadingParameter] HttpContext Baglam { get; set; } = default!;
+    [SupplyParameterFromForm] string? Ad { get; set; }
+    [SupplyParameterFromForm] string? Parola { get; set; }
+    [SupplyParameterFromQuery] string? Sonra { get; set; }
+    bool _hata;
+
+    async Task GirisYap()
+    {
+        if (!Panel.ParolaDogru(Ad, Parola))
+        {
+            _hata = true;
+            Baglam.Response.StatusCode = 401;
+            return;
+        }
+        await Baglam.SignInAsync(Panel.Yonetici());
+        // Yalnızca bu sitenin içine döner.
+        Gezgin.NavigateTo(Sonra?.StartsWith("/panel") == true ? Sonra : "/panel");
+    }
+}

@@ -1,0 +1,39 @@
+{
+ "surum": "1.0.0",
+ "baslik": "MCP sunucusu yaz (mcp-builder)",
+ "yazar": "anthropics/skills, NogAi uyarlaması",
+ "simge": "plug",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "mcp_dene",
+   "aciklama": "Python MCP sunucusunu açar, araç listesini ve eksiklerini gösterir; istenirse bir aracı çağırır. Sunucunun kodunu çalıştırır.",
+   "dosya": "scripts/mcp_dene.py",
+   "fonksiyon": "mcp_dene",
+   "sure": 200,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string",
+      "description": "Sunucu dosyası, .py"
+     },
+     "arac": {
+      "type": "string",
+      "description": "Çağrılacak araç; boşsa yalnızca listeler"
+     },
+     "girdi": {
+      "type": "object",
+      "description": "Aracın parametreleri"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  }
+ ]
+}

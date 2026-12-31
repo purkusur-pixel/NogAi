@@ -1,0 +1,13 @@
+{% extends "panel/taban.html" %}
+{% block baslik %}Giriş{% endblock %}
+{% block panel %}
+<h1>Giriş</h1>
+<form class="form" method="post" action="/giris">
+  @@CSRF@@
+  <input type="hidden" name="sonra" value="{{ sonra }}">
+  {% if hata %}<p class="uyari" role="alert">{{ hata }}</p>{% endif %}
+  <div><label for="ad">Kullanıcı adı</label><input id="ad" name="ad" autocomplete="username" required></div>
+  <div><label for="parola">Parola</label><input id="parola" name="parola" type="password" autocomplete="current-password" required></div>
+  <div><button class="dugme">Giriş yap</button></div>
+</form>
+{% endblock %}

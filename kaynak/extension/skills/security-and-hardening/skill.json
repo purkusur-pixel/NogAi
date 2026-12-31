@@ -1,0 +1,28 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Güvenlik sağlamlaştırma (security-and-hardening)",
+ "yazar": "addyosmani/agent-skills, NogAi uyarlaması",
+ "simge": "shield",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "araclar": [
+  {
+   "ad": "guvenlik_tara",
+   "aciklama": "Kodda açık anahtar, SQL birleştirme, eval, kabuk komutu, ham HTML, kapalı sertifika denetimi gibi adayları bulur. Bulduğu gizli değeri yazmaz.",
+   "dosya": "scripts/tara.py",
+   "fonksiyon": "guvenlik_tara",
+   "sure": 180,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "klasor": {
+      "type": "string",
+      "description": "Klasör veya dosya; varsayılan ."
+     }
+    },
+    "required": []
+   }
+  }
+ ]
+}

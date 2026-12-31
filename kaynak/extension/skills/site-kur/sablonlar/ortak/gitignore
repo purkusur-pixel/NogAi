@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.evren/
+.venv/
+venv/
+veri/
+node_modules/
+bin/
+obj/
+__pycache__/
+*.pyc
+*.log
+statik-toplu/

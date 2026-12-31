@@ -1,0 +1,586 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Matematik ve grafik",
+ "yazar": "NogAi",
+ "simge": "graph-line",
+ "gereksinimler": [
+  "sympy",
+  "numpy",
+  "scipy",
+  "matplotlib",
+  "pint"
+ ],
+ "izinler": [
+  "ag"
+ ],
+ "ayarlar": [
+  {
+   "ad": "SURE_SINIRI",
+   "etiket": "Hesap süre sınırı (saniye)",
+   "varsayilan": "60",
+   "yardim": "Uzun süren hesap bu süreden sonra durdurulur."
+  },
+  {
+   "ad": "WOLFRAM_APPID",
+   "etiket": "Wolfram|Alpha AppID (isteğe bağlı)",
+   "gizli": true,
+   "yardim": "developer.wolframalpha.com adresinden alınır. Boşsa her şey bilgisayarınızda hesaplanır."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "hesapla",
+   "aciklama": "Sembolik matematik: denklem ve sistem çözme, eşitsizlik, türev, integral, limit, seri, toplam, matris, diferansiyel denklem, Laplace, fonksiyon incelemesi. Bilgisayarda hesaplar, sonucu doğrular, istenirse adımları verir.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "hesapla",
+   "sure": 1000,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "islem": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "coz",
+       "turev",
+       "integral",
+       "limit",
+       "seri",
+       "toplam",
+       "carpim",
+       "sadelestir",
+       "genislet",
+       "carpanlara_ayir",
+       "degerlendir",
+       "matris",
+       "diferansiyel",
+       "laplace",
+       "ters_laplace",
+       "incele"
+      ]
+     },
+     "ifade": {
+      "description": "İfade veya denklem, ör. \"x^2 - 5x + 6 = 0\"; sistemde liste",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {}
+       }
+      ]
+     },
+     "degisken": {
+      "type": "string",
+      "description": "ör. x veya x,y"
+     },
+     "aralik": {
+      "type": "array",
+      "items": {},
+      "description": "integral, toplam veya kök aralığı: [\"0\", \"pi\"]"
+     },
+     "nokta": {
+      "type": "string",
+      "description": "limit, teğet veya seri noktası; sonsuz için oo"
+     },
+     "yon": {
+      "type": "string",
+      "description": "limit yönü",
+      "enum": [
+       "sag",
+       "sol"
+      ]
+     },
+     "mertebe": {
+      "type": "integer",
+      "description": "türev mertebesi veya seri derecesi"
+     },
+     "adimlar": {
+      "type": "boolean",
+      "description": "Adım adım çözüm"
+     },
+     "degerler": {
+      "type": "object",
+      "description": "degerlendir için: {\"a\": \"3\"}"
+     },
+     "kosullar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "diferansiyel için: [\"y(0)=1\"]"
+     },
+     "bilinmeyen": {
+      "type": "string",
+      "description": "diferansiyel denklemdeki fonksiyon, varsayılan y"
+     },
+     "ikinci": {
+      "type": "string",
+      "description": "ikinci matris veya sağ taraf vektörü"
+     },
+     "matris_islemi": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "hepsi",
+       "determinant",
+       "ters",
+       "rank",
+       "indirge",
+       "ozdeger",
+       "carp",
+       "topla",
+       "coz"
+      ]
+     }
+    },
+    "required": [
+     "islem",
+     "ifade"
+    ]
+   }
+  },
+  {
+   "ad": "istatistik_hesapla",
+   "aciklama": "Elle verilen kısa sayı listesinde betimsel istatistik, t testi, korelasyon, regresyon; olasılık dağılımlarında olasılık ve kritik değer. Dosyadaki veri için veri-analizi skill'i kullanılır.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "istatistik_hesapla",
+   "sure": 1000,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "islem": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "betimsel",
+       "dagilim",
+       "tek_t",
+       "bagimsiz_t",
+       "bagimli_t",
+       "korelasyon",
+       "regresyon"
+      ]
+     },
+     "veri": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "description": ""
+     },
+     "veri2": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "description": "ikinci grup veya y değerleri"
+     },
+     "dagilim": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "normal",
+       "t",
+       "kikare",
+       "f",
+       "binom",
+       "poisson",
+       "ustel",
+       "duzgun",
+       "geometrik",
+       "hipergeometrik"
+      ]
+     },
+     "parametreler": {
+      "type": "object",
+      "description": "normal: ortalama, ss; t, kikare: sd; f: sd1, sd2; binom: n, p; poisson, ustel: lambda; duzgun: alt, ust; geometrik: p; hipergeometrik: evren, basari, cekilis"
+     },
+     "alt": {
+      "type": "number",
+      "description": "P(X ≥ alt)"
+     },
+     "ust": {
+      "type": "number",
+      "description": "P(X ≤ ust)"
+     },
+     "deger": {
+      "type": "number",
+      "description": "P(X = deger), karşılaştırma değeri veya kestirilecek x"
+     },
+     "olasilik": {
+      "type": "number",
+      "description": "ters dağılım: P(X ≤ k) = olasilik"
+     },
+     "derece": {
+      "type": "integer",
+      "description": "regresyon derecesi"
+     }
+    },
+    "required": [
+     "islem"
+    ]
+   }
+  },
+  {
+   "ad": "birim_cevir",
+   "aciklama": "Birim dönüşümü: uzunluk, alan, hacim, kütle, sıcaklık, hız, basınç, enerji, güç. Para birimi çevirmez.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "birim_cevir",
+   "sure": 1000,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "deger": {
+      "type": "number",
+      "description": ""
+     },
+     "kaynak": {
+      "type": "string",
+      "description": "ör. km/h, dönüm, °F"
+     },
+     "hedef": {
+      "type": "string",
+      "description": "ör. m/s, m^2, °C"
+     }
+    },
+    "required": [
+     "deger",
+     "kaynak",
+     "hedef"
+    ]
+   }
+  },
+  {
+   "ad": "grafik_olustur",
+   "aciklama": "Fonksiyon, parametrik, kutupsal, kapalı eğri, kontur, vektör alanı, 3B yüzey ve eğri; elle verilen az veriden çizgi, saçılım, çubuk. Hızlı durağan grafik (Matplotlib) ile etkileşimli sayfa (D3, Three.js) arasında kendisi seçer.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "grafik_olustur",
+   "sure": 1000,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "tur": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "fonksiyon",
+       "parametrik",
+       "kutupsal",
+       "kapali",
+       "kontur",
+       "vektor",
+       "yuzey",
+       "egri3b",
+       "cizgi",
+       "sacilim",
+       "cubuk",
+       "nokta3b"
+      ]
+     },
+     "ifadeler": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "ör. [\"sin(x)\"]; bileşenler ';' ile"
+     },
+     "veri": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "[{\"ad\", \"x\", \"y\", \"z\"}]"
+     },
+     "aralik_x": {
+      "type": "array",
+      "items": {},
+      "description": "[alt, üst], ör. [\"0\", \"2pi\"]"
+     },
+     "aralik_y": {
+      "type": "array",
+      "items": {},
+      "description": "[alt, üst], ör. [\"0\", \"2pi\"]"
+     },
+     "aralik_t": {
+      "type": "array",
+      "items": {},
+      "description": "[alt, üst], ör. [\"0\", \"2pi\"]"
+     },
+     "kaydiricilar": {
+      "type": "object",
+      "description": "{\"a\": [en az, en çok, başlangıç]}"
+     },
+     "cikti": {
+      "type": "string",
+      "description": "Kullanıcı istemedikçe boş bırak",
+      "enum": [
+       "otomatik",
+       "duragan",
+       "etkilesimli",
+       "ikisi"
+      ]
+     },
+     "baslik": {
+      "type": "string",
+      "description": ""
+     },
+     "x_adi": {
+      "type": "string",
+      "description": ""
+     },
+     "y_adi": {
+      "type": "string",
+      "description": ""
+     },
+     "z_adi": {
+      "type": "string",
+      "description": ""
+     },
+     "noktalar": {
+      "type": "array",
+      "items": {},
+      "description": "[[x, y, \"etiket\"]]"
+     },
+     "alan": {
+      "type": "array",
+      "items": {},
+      "description": "altı boyanacak x aralığı"
+     },
+     "bicim": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "png",
+       "svg",
+       "pdf"
+      ]
+     },
+     "genislik": {
+      "type": "number",
+      "description": "inç"
+     },
+     "yukseklik": {
+      "type": "number",
+      "description": "inç"
+     },
+     "dil": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "tr",
+       "en"
+      ]
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "tur"
+    ]
+   }
+  },
+  {
+   "ad": "python_ciz",
+   "aciklama": "Hazır türlere sığmayan durağan şekli Matplotlib koduyla çizer. Kod ayrı süreçte ve süre sınırıyla çalışır, kullanıcı her seferinde onaylar; kod ve şekil kaydedilir.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "python_ciz",
+   "sure": 1000,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kod": {
+      "type": "string",
+      "description": "Tam Python kodu; plt ile şekli çiz, savefig yazma"
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     },
+     "bicim": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "png",
+       "svg",
+       "pdf"
+      ]
+     }
+    },
+    "required": [
+     "kod"
+    ]
+   }
+  },
+  {
+   "ad": "ag_ciz",
+   "aciklama": "Düğüm ve bağlantıları Graphviz ile kendiliğinden yerleştirir: durum makinesi, bağımlılık, ağaç, büyük ağ. Aranabilir ve gezilebilir sayfa ile SVG üretir.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "ag_ciz",
+   "sure": 1000,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kenarlar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Kolay yol: [\"A -> B: etiket\", \"B -> C\"]; yönsüz için --"
+     },
+     "dot": {
+      "type": "string",
+      "description": "Ayrıntılı yol: DOT metni"
+     },
+     "yerlesim": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "dot",
+       "neato",
+       "fdp",
+       "sfdp",
+       "circo",
+       "twopi"
+      ]
+     },
+     "yon": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "TB",
+       "LR",
+       "BT",
+       "RL"
+      ]
+     },
+     "baslik": {
+      "type": "string",
+      "description": ""
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "ozel_gorsel",
+   "aciklama": "D3 veya Three.js ile yazdığın etkileşimli görseli internetsiz açılan tek sayfaya koyar. Yalnızca hazır araçlar yetmediğinde.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "ozel_gorsel",
+   "sure": 120,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kod": {
+      "type": "string",
+      "description": "SKILL.md'deki kurallara uyan JavaScript gövdesi"
+     },
+     "kutuphane": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "d3",
+       "three"
+      ]
+     },
+     "veri": {
+      "description": "Sayfada 'veri' değişkeni olur"
+     },
+     "baslik": {
+      "type": "string",
+      "description": ""
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "kod",
+     "kutuphane"
+    ]
+   }
+  },
+  {
+   "ad": "kod_adimla",
+   "aciklama": "Python veya JavaScript kodunu adım adım çalıştırır; çağrı yığını, değişkenler, konsol, Promise ve zamanlayıcı kuyruklarını gösteren sayfa üretir. Kullanıcı her seferinde onaylar.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "kod_adimla",
+   "sure": 120,
+   "onay": true,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kod": {
+      "type": "string",
+      "description": ""
+     },
+     "dil": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "python",
+       "javascript"
+      ]
+     },
+     "girdiler": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Python input() yanıtları"
+     },
+     "en_cok_adim": {
+      "type": "integer",
+      "description": "varsayılan 600, en çok 2000"
+     },
+     "baslik": {
+      "type": "string",
+      "description": ""
+     },
+     "dosya_adi": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "kod",
+     "dil"
+    ]
+   }
+  },
+  {
+   "ad": "wolfram_sor",
+   "aciklama": "Kullanıcının kendi AppID'siyle resmi Wolfram|Alpha API'sine sorar. Soru internete gider.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "wolfram_sor",
+   "sure": 120,
+   "etki": [
+    "gonder"
+   ],
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "soru": {
+      "type": "string",
+      "description": "Kısa, İngilizce soru"
+     },
+     "en_cok_karakter": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "soru"
+    ]
+   }
+  }
+ ]
+}

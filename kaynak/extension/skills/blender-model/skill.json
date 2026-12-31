@@ -1,0 +1,993 @@
+{
+ "surum": "1.2.0",
+ "baslik": "Blender modeli",
+ "yazar": "NogAi",
+ "simge": "person",
+ "gereksinimler": [],
+ "izinler": [
+  "llm"
+ ],
+ "ayarlar": [
+  {
+   "ad": "BLENDER_YOLU",
+   "etiket": "Blender yolu",
+   "yardim": "Boş bırakın; bulunamazsa Blender klasörünü yazın."
+  },
+  {
+   "ad": "SURE_SINIRI",
+   "etiket": "Süre sınırı (saniye)",
+   "varsayilan": "900",
+   "yardim": "Yavaş bilgisayarda video buna sığacak biçimde küçültülür."
+  },
+  {
+   "ad": "CIZIM_MOTORU",
+   "etiket": "Çizim motoru",
+   "varsayilan": "CYCLES",
+   "yardim": "CYCLES her bilgisayarda çalışır. Ekran kartınız iyiyse GPU (aynı görüntü) veya EEVEE (en hızlısı) yazın."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "blender_durumu",
+   "aciklama": "Blender kurulu mu, hangi sürüm olduğunu söyler; kurulu değilse kurulum adımlarını verir.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "blender_durumu",
+   "parametreler": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "ad": "insan_modelle",
+   "aciklama": "Tariften giyimli, iskeletli insan modeli kurar: yürüyen, koşan veya duran. .blend, GLB, resim ve video üretir. Önceki insanı değiştirmek için dosya ve yalnızca değişen değerler yeterlidir. Söylenmeyeni boş bırak.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "insan_modelle",
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ad": {
+      "type": "string",
+      "description": "Modelin ve dosyanın adı"
+     },
+     "cinsiyet": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "erkek",
+       "kadin"
+      ]
+     },
+     "yas": {
+      "type": "number",
+      "description": "3-90"
+     },
+     "boy_cm": {
+      "type": "number",
+      "description": "80-230; boşsa yaşa göre"
+     },
+     "kilo": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "zayif",
+       "normal",
+       "kilolu",
+       "cok_kilolu"
+      ]
+     },
+     "kas": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "az",
+       "normal",
+       "kasli"
+      ]
+     },
+     "hareket": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "yuru",
+       "kos",
+       "dur"
+      ]
+     },
+     "hiz": {
+      "type": "number",
+      "description": "m/sn; olağan yürüyüş 1.3, koşu 3"
+     },
+     "ust": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "tisort",
+       "uzun_kollu",
+       "kolsuz"
+      ]
+     },
+     "alt": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "pantolon",
+       "sort",
+       "etek"
+      ]
+     },
+     "sac": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "kisa",
+       "uzun",
+       "topuz",
+       "kel"
+      ]
+     },
+     "ust_renk": {
+      "type": "string",
+      "description": "\"#rrggbb\""
+     },
+     "alt_renk": {
+      "type": "string",
+      "description": "\"#rrggbb\""
+     },
+     "ayakkabi_renk": {
+      "type": "string",
+      "description": "\"#rrggbb\""
+     },
+     "sac_rengi": {
+      "type": "string",
+      "description": "\"#rrggbb\""
+     },
+     "ten": {
+      "type": "string",
+      "description": "\"#rrggbb\""
+     },
+     "goz": {
+      "type": "string",
+      "description": "\"#rrggbb\""
+     },
+     "sure": {
+      "type": "number",
+      "description": "Video süresi, saniye (1-20)"
+     },
+     "video": {
+      "type": "boolean",
+      "description": "Hareketin videosu da çizilsin mi"
+     },
+     "dosya": {
+      "type": "string",
+      "description": "Değiştirilecek önceki insanın .blend veya .json yolu"
+     }
+    }
+   }
+  },
+  {
+   "ad": "sahne_kur",
+   "aciklama": "Birden çok kişinin aynı yerde ayrı ayrı hareket ettiği sahne kurar: oturan, çay içen, zıplayan, alkışlayan, el sallayan. Köy kahvesi hazır mekândır. .blend, GLB, resim ve video üretir. Önceki sahneyi değiştirmek için dosya ve değişen kişiler yeterlidir.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "sahne_kur",
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kisiler": {
+      "type": "array",
+      "description": "1-8 kişi. Söylenmeyen alanları boş bırak, araç çeşitlendirir",
+      "items": {
+       "type": "object",
+       "properties": {
+        "ad": {
+         "type": "string",
+         "description": "Kişinin adı"
+        },
+        "cinsiyet": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "erkek",
+          "kadin"
+         ]
+        },
+        "yas": {
+         "type": "number",
+         "description": "3-90"
+        },
+        "boy_cm": {
+         "type": "number",
+         "description": "80-230; boşsa yaşa göre"
+        },
+        "kilo": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "zayif",
+          "normal",
+          "kilolu",
+          "cok_kilolu"
+         ]
+        },
+        "kas": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "az",
+          "normal",
+          "kasli"
+         ]
+        },
+        "hiz": {
+         "type": "number",
+         "description": "m/sn; olağan yürüyüş 1.3, koşu 3"
+        },
+        "ust": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "tisort",
+          "uzun_kollu",
+          "kolsuz"
+         ]
+        },
+        "alt": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "pantolon",
+          "sort",
+          "etek"
+         ]
+        },
+        "sac": {
+         "type": "string",
+         "description": "",
+         "enum": [
+          "kisa",
+          "uzun",
+          "topuz",
+          "kel"
+         ]
+        },
+        "ust_renk": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "alt_renk": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "ayakkabi_renk": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "sac_rengi": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "ten": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "goz": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "biyik": {
+         "type": "boolean",
+         "description": ""
+        },
+        "yelek": {
+         "type": "boolean",
+         "description": ""
+        },
+        "sapka": {
+         "type": "string",
+         "enum": [
+          "kasket",
+          "yok"
+         ]
+        },
+        "cay": {
+         "type": "boolean",
+         "description": "Elinde çay bardağı, ara ara içer"
+        },
+        "konum": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "description": "[x, y] metre; boşsa masa çevresine dizilir"
+        },
+        "yon": {
+         "type": "number",
+         "description": "Derece; 0 kameraya bakar"
+        },
+        "hareketler": {
+         "type": "array",
+         "description": "Zaman çizelgesi, ör. [{\"saniye\":0,\"hareket\":\"otur\"},{\"saniye\":2,\"hareket\":\"zipla\"}]",
+         "items": {
+          "type": "object",
+          "properties": {
+           "saniye": {
+            "type": "number"
+           },
+           "hareket": {
+            "type": "string",
+            "enum": [
+             "otur",
+             "dur",
+             "zipla",
+             "alkisla",
+             "el_salla",
+             "yuru",
+             "kos"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "mekan": {
+      "type": "string",
+      "enum": [
+       "koy_kahvesi",
+       "bos"
+      ],
+      "description": ""
+     },
+     "ad": {
+      "type": "string",
+      "description": "Sahnenin adı"
+     },
+     "sure": {
+      "type": "number",
+      "description": "Saniye, 1-20"
+     },
+     "tepki": {
+      "type": "boolean",
+      "description": "Biri zıplayınca ötekiler dönüp baksın (varsayılan evet)"
+     },
+     "video": {
+      "type": "boolean",
+      "description": ""
+     },
+     "dosya": {
+      "type": "string",
+      "description": "Değiştirilecek önceki sahnenin .blend veya .json yolu"
+     }
+    }
+   }
+  },
+  {
+   "ad": "cizgi_film",
+   "aciklama": "Tariften dikey (Shorts/Reels), kare veya yatay çizgi film ve masal animasyonu üretir: karakterler, mekân, hareket, konuşma, kelime kelime Türkçe altyazı. Tarzlar: konturlu çizgi film, koyu anlatım, parşömen, tüylü 3B hayvan masalı. MP4, .blend ve sahne resimleri verir. Önceki filmi değiştirmek için dosya ve degisiklik yeterlidir.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "cizgi_film",
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "tarz": {
+      "type": "string",
+      "description": "cizgi: kalın konturlu 2B; koyu: gece mavisi, parlayan anlatım; parsomen: mürekkep çizimi; masal: kürklü 3B hayvanlar",
+      "enum": [
+       "cizgi",
+       "koyu",
+       "parsomen",
+       "masal"
+      ]
+     },
+     "kadro": {
+      "type": "array",
+      "description": "Karakterlerin görünüşü bir kez yazılır, sahneler adla kullanır",
+      "items": {
+       "type": "object",
+       "properties": {
+        "ad": {
+         "type": "string"
+        },
+        "tur": {
+         "type": "string",
+         "description": "insan veya hayvan; liste SKILL.md'de"
+        },
+        "cinsiyet": {
+         "type": "string",
+         "enum": [
+          "erkek",
+          "kadin"
+         ]
+        },
+        "yas": {
+         "type": "string",
+         "enum": [
+          "bebek",
+          "cocuk",
+          "yetiskin",
+          "yasli"
+         ]
+        },
+        "kilo": {
+         "type": "string",
+         "enum": [
+          "zayif",
+          "normal",
+          "kilolu"
+         ]
+        },
+        "sac": {
+         "type": "string",
+         "enum": [
+          "kisa",
+          "uzun",
+          "topuz",
+          "kivircik",
+          "orgu",
+          "kel"
+         ]
+        },
+        "sapka": {
+         "type": "string",
+         "enum": [
+          "yok",
+          "kasket",
+          "postaci",
+          "asci",
+          "basortusu",
+          "hasir",
+          "takke",
+          "bere",
+          "tac",
+          "kavuk"
+         ]
+        },
+        "kiyafet": {
+         "type": "string",
+         "enum": [
+          "gomlek",
+          "tisort",
+          "kazak",
+          "hirka",
+          "elbise",
+          "ceket",
+          "cubbe",
+          "ciplak"
+         ]
+        },
+        "alt": {
+         "type": "string",
+         "enum": [
+          "pantolon",
+          "sort",
+          "etek"
+         ]
+        },
+        "biyik": {
+         "type": "boolean"
+        },
+        "sakal": {
+         "type": "boolean"
+        },
+        "gozluk": {
+         "type": "boolean"
+        },
+        "onluk": {
+         "type": "boolean"
+        },
+        "canta": {
+         "type": "boolean"
+        },
+        "ust_renk": {
+         "type": "string",
+         "description": "\"#rrggbb\""
+        },
+        "alt_renk": {
+         "type": "string"
+        },
+        "sac_renk": {
+         "type": "string"
+        },
+        "sapka_renk": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "ad",
+        "tur"
+       ]
+      }
+     },
+     "sahneler": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "mekan": {
+         "type": "string",
+         "description": "liste SKILL.md'de"
+        },
+        "zaman": {
+         "type": "string",
+         "enum": [
+          "gunduz",
+          "aksam",
+          "gece"
+         ]
+        },
+        "hava": {
+         "type": "string",
+         "enum": [
+          "yaprak",
+          "kar",
+          "yagmur"
+         ]
+        },
+        "kamera": {
+         "type": "object",
+         "properties": {
+          "hareket": {
+           "type": "string",
+           "enum": [
+            "yavas",
+            "sabit",
+            "yaklas",
+            "uzaklas",
+            "yakin",
+            "saga",
+            "sola",
+            "yukari",
+            "asagi",
+            "sarsinti"
+           ]
+          },
+          "odak": {
+           "type": "string",
+           "description": "Yaklaşılacak karakter"
+          }
+         }
+        },
+        "karakterler": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "ad": {
+            "type": "string",
+            "description": "kadrodaki ad"
+           },
+           "x": {
+            "type": "number",
+            "description": "-1 sol, 0 orta, 1 sağ"
+           },
+           "y": {
+            "type": "number",
+            "description": "Düz tarzlarda ayağın yüksekliği; ekran -8..8, olağan -5.8"
+           },
+           "boyut": {
+            "type": "number",
+            "description": "1 olağan"
+           },
+           "bakis": {
+            "type": "string",
+            "enum": [
+             "sol",
+             "sag",
+             "on"
+            ]
+           },
+           "duygu": {
+            "type": "string",
+            "enum": [
+             "notr",
+             "mutlu",
+             "uzgun",
+             "kizgin",
+             "saskin",
+             "korkmus",
+             "dusunceli",
+             "uykulu"
+            ]
+           },
+           "elde": {
+            "type": "string",
+            "description": "Elinde (kuşta gagasında) tuttuğu nesnenin türü"
+           },
+           "hareketler": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "ne": {
+               "type": "string",
+               "enum": [
+                "konus",
+                "yuru",
+                "kos",
+                "zipla",
+                "el_salla",
+                "sasir",
+                "sevin",
+                "uzul",
+                "agla",
+                "dusun",
+                "isaret",
+                "goster",
+                "uzat",
+                "kork",
+                "kiz",
+                "bas_salla",
+                "hayir",
+                "ye",
+                "alkisla",
+                "uyu",
+                "egil",
+                "don",
+                "dus",
+                "yaz",
+                "dans",
+                "cik",
+                "uc",
+                "kanat"
+               ]
+              },
+              "saniye": {
+               "type": "number"
+              },
+              "sure": {
+               "type": "number"
+              },
+              "x": {
+               "type": "number",
+               "description": "yuru, kos, uc için varış yeri, -1..1"
+              },
+              "duygu": {
+               "type": "string",
+               "enum": [
+                "notr",
+                "mutlu",
+                "uzgun",
+                "kizgin",
+                "saskin",
+                "korkmus",
+                "dusunceli",
+                "uykulu"
+               ]
+              }
+             },
+             "required": [
+              "ne"
+             ]
+            }
+           }
+          },
+          "required": [
+           "ad"
+          ]
+         }
+        },
+        "nesneler": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "tur": {
+            "type": "string",
+            "description": "liste SKILL.md'de; listede olmayan için ciz"
+           },
+           "x": {
+            "type": "number"
+           },
+           "y": {
+            "type": "number"
+           },
+           "boyut": {
+            "type": "number"
+           },
+           "saniye": {
+            "type": "number",
+            "description": "Belirdiği an"
+           },
+           "bitis": {
+            "type": "number"
+           },
+           "hareket": {
+            "type": "string",
+            "enum": [
+             "sallan",
+             "suz",
+             "don",
+             "nabiz",
+             "titre"
+            ]
+           },
+           "giris": {
+            "type": "string",
+            "enum": [
+             "zipla",
+             "sol",
+             "sag",
+             "ust",
+             "alt",
+             "yok"
+            ]
+           },
+           "git": {
+            "type": "object",
+            "properties": {
+             "x": {
+              "type": "number"
+             },
+             "y": {
+              "type": "number"
+             },
+             "saniye": {
+              "type": "number"
+             },
+             "sure": {
+              "type": "number"
+             },
+             "yay": {
+              "type": "number"
+             }
+            }
+           },
+           "katman": {
+            "type": "number",
+            "description": "Büyük olan öndedir"
+           },
+           "renk": {
+            "type": "string"
+           },
+           "metin": {
+            "type": "string"
+           },
+           "simge": {
+            "type": "string"
+           },
+           "parcalar": {
+            "type": "array",
+            "description": "ciz için SVG parçaları",
+            "items": {
+             "type": "object",
+             "properties": {}
+            }
+           },
+           "derinlik": {
+            "type": "number",
+            "description": "masal: metre, artı geride"
+           },
+           "yukseklik": {
+            "type": "number",
+            "description": "masal: metre"
+           }
+          },
+          "required": [
+           "tur"
+          ]
+         }
+        },
+        "metin": {
+         "type": "array",
+         "description": "Sırayla söylenir, altyazı olur; sahne süresini belirler",
+         "items": {
+          "type": "object",
+          "properties": {
+           "kim": {
+            "type": "string",
+            "description": "Konuşan; anlatıcı için boş"
+           },
+           "soz": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "soz"
+          ]
+         }
+        },
+        "sure": {
+         "type": "number",
+         "description": "Boşsa sözlere göre"
+        },
+        "tarz": {
+         "type": "string",
+         "description": "Yalnız bu sahne için",
+         "enum": [
+          "cizgi",
+          "koyu",
+          "parsomen",
+          "masal"
+         ]
+        }
+       }
+      }
+     },
+     "ad": {
+      "type": "string",
+      "description": "Filmin adı"
+     },
+     "bicim": {
+      "type": "string",
+      "enum": [
+       "dikey",
+       "kare",
+       "yatay"
+      ]
+     },
+     "altyazi": {
+      "type": "boolean"
+     },
+     "altyazi_yeri": {
+      "type": "string",
+      "enum": [
+       "ust",
+       "orta",
+       "alt"
+      ]
+     },
+     "seslendir": {
+      "type": "boolean",
+      "description": "Sözler Evren'in konuşma modeliyle okunsun"
+     },
+     "ses": {
+      "type": "string",
+      "description": "Konuşma modelinin ses adı"
+     },
+     "muzik": {
+      "type": "string",
+      "description": "Arka plan müziği dosyası"
+     },
+     "video": {
+      "type": "boolean",
+      "description": "false: yalnız sahne resimleri, hızlı ön izleme"
+     },
+     "dosya": {
+      "type": "string",
+      "description": "Değiştirilecek önceki filmin .blend veya .json yolu"
+     },
+     "degisiklik": {
+      "type": "array",
+      "description": "Ör. [{\"sahne\":2,\"zaman\":\"gece\"}]; verilen alanlar o sahnede yenilenir",
+      "items": {
+       "type": "object",
+       "properties": {
+        "sahne": {
+         "type": "number",
+         "description": "1'den başlar"
+        }
+       },
+       "required": [
+        "sahne"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "ad": "model_hazirla",
+   "aciklama": "Yazılan Blender Python kodunu denetler ve kaydeder, çalıştırmaz; onay_kodu verir. dosya verilirse kod o .blend üzerinde çalışır, aslı korunur.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "model_hazirla",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kod": {
+      "type": "string",
+      "description": "SKILL.md'deki kurallara uyan Python kodu"
+     },
+     "ad": {
+      "type": "string",
+      "description": "Modelin adı"
+     },
+     "dosya": {
+      "type": "string",
+      "description": "Değiştirilecek .blend dosyası"
+     }
+    },
+    "required": [
+     "kod"
+    ]
+   }
+  },
+  {
+   "ad": "model_calistir",
+   "aciklama": "Hazırlanan kodu Blender'da çalıştırır; .blend, GLB ve resim, istenirse video üretir. Kullanıcı her çalıştırmayı onaylar.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "model_calistir",
+   "onay": true,
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string",
+      "description": "model_hazirla sonucundaki .py yolu"
+     },
+     "onay_kodu": {
+      "type": "string",
+      "description": "model_hazirla sonucundaki onay_kodu"
+     },
+     "video": {
+      "type": "boolean",
+      "description": "Hareketin videosu da çizilsin mi"
+     }
+    },
+    "required": [
+     "dosya",
+     "onay_kodu"
+    ]
+   }
+  },
+  {
+   "ad": "sahne_bilgisi",
+   "aciklama": "Bir .blend dosyasındaki nesneleri, ölçüleri, malzemeleri, kemikleri ve animasyonları listeler. Dosyayı değiştirmez.",
+   "dosya": "scripts/blender.py",
+   "fonksiyon": "sahne_bilgisi",
+   "sure": 240,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "dosya": {
+      "type": "string",
+      "description": ".blend yolu"
+     }
+    },
+    "required": [
+     "dosya"
+    ]
+   }
+  }
+ ],
+ "ornekler": [
+  {
+   "kategori": "3B model",
+   "baslik": "Yürüyen insan",
+   "istek": "Yürüyen birini modelle: [30] yaşında [erkek], [mavi tişört], [koyu pantolon], [kısa saç]. Blender dosyasını ve videosunu ver."
+  },
+  {
+   "kategori": "3B model",
+   "baslik": "Köy kahvesi sahnesi",
+   "istek": "Köy kahvesinde oturan [4] adamdan biri bir anda [zıplamaya] başlasın. Blender dosyasını ve videosunu ver."
+  },
+  {
+   "kategori": "3B model",
+   "baslik": "İnsanı değiştir",
+   "istek": "Son yaptığın insan modelinde [tişörtü kırmızı yap, saçı uzat, daha yavaş yürüsün]."
+  },
+  {
+   "kategori": "3B model",
+   "baslik": "Eşya modelle",
+   "istek": "Blender'da [yuvarlak ahşap masa ve dört sandalye] modelle. Ölçüler: [masa çapı 110 cm, yükseklik 75 cm]."
+  },
+  {
+   "kategori": "3B model",
+   "baslik": "Kendi dosyamı değiştir",
+   "istek": "[dosya.blend] dosyasındaki nesneleri listele, sonra [şu değişikliği] yap. Asıl dosyam kalsın."
+  },
+  {
+   "kategori": "Çizgi film",
+   "baslik": "Kayıp şapka",
+   "istek": "Dikey çizgi film yap: köyde [dede] kaybolan şapkasını arıyor, şapka [eşeğin] başından çıkıyor. Komik olsun."
+  },
+  {
+   "kategori": "Çizgi film",
+   "baslik": "Hayvan masalı",
+   "istek": "Tüylü 3B masal yap: karlı ormanda üşüyen [serçe], [ayının] kapısını çalıyor, ayı onu içeri alıyor."
+  },
+  {
+   "kategori": "Çizgi film",
+   "baslik": "Bilgi videosu",
+   "istek": "Koyu, parlayan tarzda [15] saniyelik dikey video yap: [odak nedir, neden dağılır]?"
+  },
+  {
+   "kategori": "Çizgi film",
+   "baslik": "Parşömen öğüt",
+   "istek": "Parşömen üstüne çizilen tarzda dikey video yap: [sabır] üzerine kısa bir öğüt."
+  }
+ ]
+}

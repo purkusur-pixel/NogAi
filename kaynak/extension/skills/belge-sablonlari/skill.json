@@ -1,0 +1,415 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Belge şablonları",
+  "yazar": "NogAi",
+  "simge": "files",
+  "gereksinimler": [
+    "python-docx",
+    "python-pptx",
+    "Pillow",
+    "matplotlib",
+    "resvg_py"
+  ],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "rapor_uret",
+      "aciklama": "Hazır görünümle Word raporu üretir: kılavuz, literatür taraması, değerlendirme veya kısa özet. İçerik Markdown'dır; tablo, kutu, kod, grafik, akış şeması ve [@kimlik] atıfları desteklenir.",
+      "dosya": "scripts/rapor.py",
+      "fonksiyon": "rapor_uret",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sablon": {
+            "type": "string",
+            "enum": [
+              "kilavuz",
+              "literatur",
+              "degerlendirme",
+              "ozet"
+            ]
+          },
+          "baslik": {
+            "type": "string",
+            "description": "Kapaktaki başlık"
+          },
+          "icerik": {
+            "type": "string",
+            "description": "Markdown gövde"
+          },
+          "dosyalar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Uzun raporda bölümlerin .md dosyaları, sırayla"
+          },
+          "alt_baslik": {
+            "type": "string"
+          },
+          "etiket": {
+            "type": "string",
+            "description": "Başlığın üstündeki kısa satır, ör. LİTERATÜR TARAMASI"
+          },
+          "yazar": {
+            "type": "string",
+            "description": "Kullanıcı söylemediyse boş bırak"
+          },
+          "kunye": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kapaktaki öteki bilgiler: öğrenci no, ders, danışman"
+          },
+          "tarih": {
+            "type": "string",
+            "description": "Boşsa bugün; tarih istenmiyorsa -"
+          },
+          "kapak": {
+            "type": "boolean",
+            "description": "Şablonun kapak kararını değiştirir"
+          },
+          "icindekiler": {
+            "type": "boolean",
+            "description": "Şablonun içindekiler kararını değiştirir"
+          },
+          "sayfa": {
+            "type": "string",
+            "enum": [
+              "a4",
+              "letter"
+            ]
+          },
+          "stil": {
+            "type": "string",
+            "description": "Kaynakça stili, varsayılan apa",
+            "enum": [
+              "apa",
+              "ieee",
+              "vancouver",
+              "chicago",
+              "mla",
+              "harvard"
+            ]
+          },
+          "dil": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ]
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sablon",
+          "baslik"
+        ]
+      }
+    },
+    {
+      "ad": "rapor_iskeleti",
+      "aciklama": "Seçilen rapor şablonunun bölüm düzenini doldurulacak Markdown taslağı olarak verir. Dosya yazmaz.",
+      "dosya": "scripts/rapor.py",
+      "fonksiyon": "rapor_iskeleti",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sablon": {
+            "type": "string",
+            "enum": [
+              "kilavuz",
+              "literatur",
+              "degerlendirme",
+              "ozet"
+            ]
+          }
+        },
+        "required": [
+          "sablon"
+        ]
+      }
+    },
+    {
+      "ad": "sunum_uret",
+      "aciklama": "Hazır görünümle düzenlenebilir PowerPoint sunusu üretir. Slaytlar kart, büyük sayı, adım, zaman çizelgesi, tablo, grafik, kod gibi bloklardan oluşur; yerleşimi araç hesaplar.",
+      "dosya": "scripts/sunum.py",
+      "fonksiyon": "sunum_uret",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sablon": {
+            "type": "string",
+            "description": "proje: mavi, ders ve araştırma. olay: kırmızı, sorun incelemesi",
+            "enum": [
+              "proje",
+              "olay"
+            ]
+          },
+          "baslik": {
+            "type": "string",
+            "description": "Kapak başlığı"
+          },
+          "alt_baslik": {
+            "type": "string"
+          },
+          "etiket": {
+            "type": "string",
+            "description": "Kapakta en üstteki kısa satır, ör. ders adı"
+          },
+          "kunye": {
+            "type": "string",
+            "description": "Kapağın altı: ad, numara, tarih"
+          },
+          "kisa_ad": {
+            "type": "string",
+            "description": "olay: alt bilgide görünen kısa ad"
+          },
+          "slaytlar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "etiket": {
+                  "type": "string",
+                  "description": "Bölüm adı"
+                },
+                "baslik": {
+                  "type": "string",
+                  "description": "Slaytın tek fikri"
+                },
+                "bloklar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "tur": {
+                        "type": "string",
+                        "enum": [
+                          "kartlar",
+                          "sayilar",
+                          "adimlar",
+                          "zaman",
+                          "maddeler",
+                          "tablo",
+                          "grafik",
+                          "gorsel",
+                          "serit",
+                          "cipler",
+                          "kod",
+                          "yan_yana",
+                          "sonuc",
+                          "metin",
+                          "dipnot",
+                          "kaynaklar"
+                        ]
+                      },
+                      "ogeler": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "baslik": {
+                              "type": "string"
+                            },
+                            "metin": {
+                              "type": "string"
+                            },
+                            "deger": {
+                              "type": "string",
+                              "description": "sayilar: büyük sayı. zaman: tarih"
+                            },
+                            "etiket": {
+                              "type": "string",
+                              "description": "Kart üstündeki küçük etiket"
+                            },
+                            "maddeler": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "vurgu": {
+                              "type": "string",
+                              "description": "true, ikinci, dolu veya #RRGGBB"
+                            },
+                            "oran": {
+                              "type": "number",
+                              "description": "serit: genişlik payı"
+                            }
+                          }
+                        }
+                      },
+                      "maddeler": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "metin": {
+                        "type": "string"
+                      },
+                      "baslik": {
+                        "type": "string",
+                        "description": "grafik başlığı"
+                      },
+                      "sutun": {
+                        "type": "integer",
+                        "description": "Sütun sayısı"
+                      },
+                      "yon": {
+                        "type": "string",
+                        "enum": [
+                          "yatay",
+                          "dikey"
+                        ]
+                      },
+                      "basliklar": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "satirlar": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "vurgu_satir": {
+                        "type": "integer",
+                        "description": "tablo: öne çıkan satır, 1'den başlar"
+                      },
+                      "grafik": {
+                        "type": "string",
+                        "enum": [
+                          "sutun",
+                          "cubuk",
+                          "cizgi",
+                          "halka",
+                          "pasta"
+                        ]
+                      },
+                      "etiketler": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "degerler": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "seriler": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ad": {
+                              "type": "string"
+                            },
+                            "degerler": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "birim": {
+                        "type": "string",
+                        "description": "ör. %"
+                      },
+                      "vurgu": {
+                        "type": "string",
+                        "description": "grafik: öne çıkan etiket"
+                      },
+                      "dosya": {
+                        "type": "string",
+                        "description": "gorsel: PNG, JPG veya SVG yolu"
+                      },
+                      "kod": {
+                        "type": "string"
+                      },
+                      "etiket": {
+                        "type": "string"
+                      },
+                      "dipnot": {
+                        "type": "string"
+                      },
+                      "sol": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        },
+                        "description": "yan_yana: soldaki bloklar"
+                      },
+                      "sag": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        },
+                        "description": "yan_yana: sağdaki bloklar"
+                      },
+                      "oran": {
+                        "type": "number",
+                        "description": "yan_yana: sol tarafın payı"
+                      }
+                    },
+                    "required": [
+                      "tur"
+                    ]
+                  }
+                },
+                "duzen": {
+                  "type": "string",
+                  "description": "Yalnız renkli tek cümle ve son slayt için",
+                  "enum": [
+                    "bolum",
+                    "kapanis"
+                  ]
+                },
+                "metin": {
+                  "type": "string",
+                  "description": "bolum ve kapanis için"
+                },
+                "kaynak": {
+                  "type": "string"
+                },
+                "konusmaci_notu": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "baslik"
+              ]
+            },
+            "description": "Kapaktan sonraki slaytlar"
+          },
+          "yazi_tipi": {
+            "type": "string",
+            "description": "Varsayılan Segoe UI"
+          },
+          "dosya_adi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sablon",
+          "baslik",
+          "slaytlar"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Eğitim araçları",
+ "yazar": "NogAi",
+ "simge": "mortar-board",
+ "gereksinimler": [
+  "python-docx",
+  "openpyxl",
+  "reportlab"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Eğitim araçları",
+   "baslik": "Google anketi kur",
+   "istek": "[konu] hakkında [10] soruluk bir Google Forms anketi hazırla. Kodunu ver, nereye yapıştıracağımı tarayıcıda göster."
+  },
+  {
+   "kategori": "Eğitim araçları",
+   "baslik": "Google'da puanlı test",
+   "istek": "[sınıf ve konu] için [15] soruluk, puanlı bir Google Forms testi hazırla. Doğru yanıtları ve kısa açıklamalarını da ekle."
+  },
+  {
+   "kategori": "Eğitim araçları",
+   "baslik": "Tek soru listesi, bütün dosyalar",
+   "istek": "[konu] için [10] soru yaz. Word sınav kâğıdı, PDF, Kahoot, Wayground, Anki ve web testi olarak ver."
+  },
+  {
+   "kategori": "Eğitim araçları",
+   "baslik": "GeoGebra etkinliği",
+   "istek": "[konu] için kaydırıcılı bir GeoGebra etkinliği hazırla."
+  },
+  {
+   "kategori": "Eğitim araçları",
+   "baslik": "Scratch bilgi oyunu",
+   "istek": "[konu] hakkında [8] soruluk bir Scratch oyunu yap."
+  },
+  {
+   "kategori": "Eğitim araçları",
+   "baslik": "Bana uygun ücretsiz araçlar",
+   "istek": "[branş ve sınıf düzeyi] için en uygun 5 ücretsiz aracı ve birer ders örneğini yaz."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "egitim_araci_bul",
+   "aciklama": "Ücretsiz eğitim araçları ile çok işe yarayan öteki ücretsiz araçların rehberi: ücret sınırı, adres, NogAi'nin o araç için ne ürettiği, nereye yüklendiği.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "egitim_araci_bul",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "ihtiyac": {
+      "type": "string",
+      "description": "Branş, düzey veya iş: 'fizik deney', 'telefonsuz test'. Boşsa bütün liste"
+     },
+     "yalniz_ucretsiz": {
+      "type": "boolean",
+      "description": "Yalnızca tamamen ücretsiz olanlar"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "ad": "google_form_betigi",
+   "aciklama": "Google Forms anketini veya puanlı testini tek çalıştırmada kuran Apps Script kodunu, kopyala düğmeli kurulum sayfasını ve adım tarifini üretir.",
+   "dosya": "scripts/form.py",
+   "fonksiyon": "google_form_betigi",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "baslik": {
+      "type": "string",
+      "description": "Form başlığı"
+     },
+     "sorular": {
+      "type": "array",
+      "description": "Soru listesi, sırayla",
+      "items": {
+       "type": "object",
+       "required": [
+        "soru"
+       ],
+       "properties": {
+        "tur": {
+         "type": "string",
+         "description": "Yazılmazsa seçenek varsa coktan_secmeli, yoksa kisa",
+         "enum": [
+          "coktan_secmeli",
+          "onay_kutusu",
+          "acilir",
+          "dogru_yanlis",
+          "kisa",
+          "paragraf",
+          "olcek",
+          "yildiz",
+          "izgara",
+          "onay_izgara",
+          "tarih",
+          "saat",
+          "bolum",
+          "aciklama"
+         ]
+        },
+        "soru": {
+         "type": "string",
+         "description": "Soru metni; bolum ve aciklama türünde başlık"
+        },
+        "secenekler": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "dogru": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Doğru yanıtlar: seçenek metni veya harfi. kisa türünde kabul edilen yanıtlar"
+        },
+        "puan": {
+         "type": "integer"
+        },
+        "aciklama": {
+         "type": "string",
+         "description": "Yanıtın nedeni; bolum ve aciklama türünde alt metin"
+        },
+        "yardim": {
+         "type": "string",
+         "description": "Sorunun altındaki küçük not"
+        },
+        "zorunlu": {
+         "type": "boolean",
+         "description": "Varsayılan true"
+        },
+        "diger": {
+         "type": "boolean",
+         "description": "'Diğer' seçeneği ekle (coktan_secmeli, onay_kutusu)"
+        },
+        "yonlendir": {
+         "type": "object",
+         "description": "Ankette yanıta göre bölüme git: {\"Hayır\": \"Bölüm başlığı\"} veya \"gonder\""
+        },
+        "bicim": {
+         "type": "string",
+         "description": "kisa türünde denetim",
+         "enum": [
+          "eposta",
+          "sayi"
+         ]
+        },
+        "sure": {
+         "type": "integer",
+         "description": "Kahoot ve Wayground için saniye"
+        },
+        "alt": {
+         "type": "integer",
+         "description": "olcek: 0 veya 1"
+        },
+        "ust": {
+         "type": "integer",
+         "description": "olcek ve yildiz: en çok 10"
+        },
+        "alt_etiket": {
+         "type": "string",
+         "description": "ör. Hiç katılmıyorum"
+        },
+        "ust_etiket": {
+         "type": "string",
+         "description": "ör. Tamamen katılıyorum"
+        },
+        "satirlar": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "sutunlar": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "sorular_dosyasi": {
+      "type": "string",
+      "description": "Soru listesi bir JSON dosyasındaysa yolu"
+     },
+     "aciklama": {
+      "type": "string",
+      "description": "Form açıklaması"
+     },
+     "sinav": {
+      "type": "boolean",
+      "description": "Puanlı test"
+     },
+     "eposta": {
+      "type": "boolean",
+      "description": "Yanıtlayanın e-postasını topla; kullanıcı isterse"
+     },
+     "tek_yanit": {
+      "type": "boolean",
+      "description": "Kişi başına tek yanıt; Google girişi ister"
+     },
+     "karistir": {
+      "type": "boolean",
+      "description": "Soruların sırasını karıştır"
+     },
+     "tablo": {
+      "type": "boolean",
+      "description": "Yanıtlar için Google E-Tablosu aç; ek izin ister"
+     },
+     "yayimla": {
+      "type": "boolean",
+      "description": "Varsayılan true: form yanıta açılır"
+     },
+     "tesekkur": {
+      "type": "string",
+      "description": "Gönderince görünen ileti"
+     }
+    },
+    "required": [
+     "baslik"
+    ]
+   }
+  },
+  {
+   "ad": "soru_dosyalari",
+   "aciklama": "Tek soru listesinden Word ve PDF sınav kâğıdı, animasyonlu web testi, Kahoot, Wayground, Anki, Moodle, H5P ve Scratch dosyası üretir.",
+   "dosya": "scripts/sorular.py",
+   "fonksiyon": "soru_dosyalari",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "baslik": {
+      "type": "string",
+      "description": "Başlık"
+     },
+     "bicimler": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "word",
+        "pdf",
+        "web",
+        "kahoot",
+        "wayground",
+        "anki",
+        "moodle",
+        "h5p",
+        "scratch"
+       ]
+      }
+     },
+     "sorular": {
+      "type": "array",
+      "description": "Soru listesi, sırayla",
+      "items": {
+       "type": "object",
+       "required": [
+        "soru"
+       ],
+       "properties": {
+        "tur": {
+         "type": "string",
+         "description": "Yazılmazsa seçenek varsa coktan_secmeli, yoksa kisa",
+         "enum": [
+          "coktan_secmeli",
+          "onay_kutusu",
+          "acilir",
+          "dogru_yanlis",
+          "kisa",
+          "paragraf",
+          "olcek",
+          "yildiz",
+          "izgara",
+          "onay_izgara",
+          "tarih",
+          "saat",
+          "bolum",
+          "aciklama"
+         ]
+        },
+        "soru": {
+         "type": "string",
+         "description": "Soru metni; bolum ve aciklama türünde başlık"
+        },
+        "secenekler": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "dogru": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Doğru yanıtlar: seçenek metni veya harfi. kisa türünde kabul edilen yanıtlar"
+        },
+        "puan": {
+         "type": "integer"
+        },
+        "aciklama": {
+         "type": "string",
+         "description": "Yanıtın nedeni; bolum ve aciklama türünde alt metin"
+        },
+        "yardim": {
+         "type": "string",
+         "description": "Sorunun altındaki küçük not"
+        },
+        "zorunlu": {
+         "type": "boolean",
+         "description": "Varsayılan true"
+        },
+        "diger": {
+         "type": "boolean",
+         "description": "'Diğer' seçeneği ekle (coktan_secmeli, onay_kutusu)"
+        },
+        "yonlendir": {
+         "type": "object",
+         "description": "Ankette yanıta göre bölüme git: {\"Hayır\": \"Bölüm başlığı\"} veya \"gonder\""
+        },
+        "bicim": {
+         "type": "string",
+         "description": "kisa türünde denetim",
+         "enum": [
+          "eposta",
+          "sayi"
+         ]
+        },
+        "sure": {
+         "type": "integer",
+         "description": "Kahoot ve Wayground için saniye"
+        },
+        "alt": {
+         "type": "integer",
+         "description": "olcek: 0 veya 1"
+        },
+        "ust": {
+         "type": "integer",
+         "description": "olcek ve yildiz: en çok 10"
+        },
+        "alt_etiket": {
+         "type": "string",
+         "description": "ör. Hiç katılmıyorum"
+        },
+        "ust_etiket": {
+         "type": "string",
+         "description": "ör. Tamamen katılıyorum"
+        },
+        "satirlar": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "sutunlar": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "sorular_dosyasi": {
+      "type": "string",
+      "description": "Soru listesi bir JSON dosyasındaysa yolu"
+     },
+     "aciklama": {
+      "type": "string",
+      "description": "Yönerge"
+     },
+     "cevap_anahtari": {
+      "type": "boolean",
+      "description": "Word ve PDF sonuna ekle, varsayılan true"
+     }
+    },
+    "required": [
+     "baslik",
+     "bicimler"
+    ]
+   }
+  },
+  {
+   "ad": "arac_dosyasi",
+   "aciklama": "GeoGebra etkinliği, Desmos ifadeleri, Google Colab not defteri veya Excalidraw şeması üretir.",
+   "dosya": "scripts/araclar.py",
+   "fonksiyon": "arac_dosyasi",
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "arac": {
+      "type": "string",
+      "description": "Hedef araç",
+      "enum": [
+       "geogebra",
+       "desmos",
+       "colab",
+       "excalidraw"
+      ]
+     },
+     "baslik": {
+      "type": "string",
+      "description": "Başlık"
+     },
+     "icerik": {
+      "type": "object",
+      "description": "geogebra: {komutlar: [..], uygulama, aciklama}. desmos: {ifadeler: [LaTeX]}. colab: {hucreler: [{metin} veya {kod}]}. excalidraw: {kutular: [{id, metin}], oklar: [[id, id, etiket]]}"
+     }
+    },
+    "required": [
+     "arac",
+     "baslik",
+     "icerik"
+    ]
+   }
+  }
+ ]
+}

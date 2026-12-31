@@ -1,0 +1,260 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Kaynak denetimi ve kanıt",
+  "yazar": "NogAi",
+  "simge": "verified",
+  "gereksinimler": [
+    "pypdf",
+    "python-docx"
+  ],
+  "izinler": [
+    "ag",
+    "llm"
+  ],
+  "ayarlar": [
+    {
+      "ad": "OPENALEX_KEY",
+      "etiket": "OpenAlex anahtarı",
+      "gizli": true,
+      "yardim": "İsteğe bağlı ve ücretsiz. Anahtarsız günlük istek sayısı düşüktür. openalex.org/settings/api"
+    },
+    {
+      "ad": "SEMANTIC_SCHOLAR_KEY",
+      "etiket": "Semantic Scholar anahtarı",
+      "gizli": true,
+      "yardim": "İsteğe bağlı. Atıf bağlamı aracında istek sınırını yükseltir."
+    },
+    {
+      "ad": "ILETISIM_EPOSTA",
+      "etiket": "İletişim e-postası",
+      "gizli": false,
+      "yardim": "İsteğe bağlı. Yazarsanız Crossref'e gönderilir ve istek sınırınız artar. Boşsa hiçbir kişisel bilgi gönderilmez."
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "kaynak_denetle",
+      "aciklama": "Kaynakların gerçekten var olduğunu (DOI, başlık, yazar, yıl) ve geri çekilip çekilmediğini denetler. Boş çağrılırsa projenin kaynakçasını denetler.",
+      "dosya": "scripts/denetim.py",
+      "fonksiyon": "kaynak_denetle",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kaynaklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Künye satırları, DOI'ler veya kaynakça kimlikleri"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "Kaynakçası denetlenecek docx, pdf, md, txt, tex, bib veya ris dosyası"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "iddia_denetle",
+      "aciklama": "Bir cümledeki iddiayı kaynağın gerçekten destekleyip desteklemediğini, kaynaktan alıntıyla gösterir.",
+      "dosya": "scripts/denetim.py",
+      "fonksiyon": "iddia_denetle",
+      "sure": 600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "iddia": {
+            "type": "string",
+            "description": "Denetlenecek cümle"
+          },
+          "kaynak": {
+            "type": "string",
+            "description": "Kaynakça kimliği veya DOI"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "Yayının elinizdeki dosyası, varsa"
+          }
+        },
+        "required": [
+          "iddia"
+        ]
+      }
+    },
+    {
+      "ad": "makale_denetle",
+      "aciklama": "Bir metnin bütün kaynaklarını ve atıf verilen bütün cümlelerini denetler; kopuk atıfları bulur ve rapor yazar.",
+      "dosya": "scripts/denetim.py",
+      "fonksiyon": "makale_denetle",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "docx, pdf, md, txt veya tex dosyası"
+          },
+          "azami_iddia": {
+            "type": "integer",
+            "description": "Modelle denetlenecek en çok cümle, varsayılan 40, en çok 150"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "kanit_tablosu",
+      "aciklama": "Yayınlardan amaç, yöntem, örneklem, bulgu gibi bilgileri kaynaktaki alıntısıyla tabloya çıkarır (HTML ve Excel için CSV).",
+      "dosya": "scripts/kanit.py",
+      "fonksiyon": "kanit_tablosu",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaynakça kimliği veya DOI. Boş: kaynakçadaki hepsi"
+          },
+          "dosyalar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaynakçada olmayan yayınların dosyaları (pdf, docx, txt)"
+          },
+          "sutunlar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Varsayılan: Amaç, Yöntem, Örneklem, Temel bulgu, Sınırlılık. En çok 10"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "gorus_dagilimi",
+      "aciklama": "Evet/hayır sorusuna yayınların verdiği yanıtları alıntılarıyla sayar. Geri çekilmiş yayınları saymaz.",
+      "dosya": "scripts/kanit.py",
+      "fonksiyon": "gorus_dagilimi",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "soru": {
+            "type": "string",
+            "description": "Evet veya hayır ile yanıtlanabilen soru"
+          },
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaynakça kimliği veya DOI. Boş: kaynakçadaki hepsi"
+          },
+          "dosyalar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaynakçada olmayan yayınların dosyaları (pdf, docx, txt)"
+          }
+        },
+        "required": [
+          "soru"
+        ]
+      }
+    },
+    {
+      "ad": "yayin_ele",
+      "aciklama": "Sistematik derleme için yayınları dahil ve hariç ölçütlerine göre ön elemeden geçirir, akış sayılarını verir.",
+      "dosya": "scripts/kanit.py",
+      "fonksiyon": "yayin_ele",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dahil_olcutleri": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dahil etme ölçütleri"
+          },
+          "haric_olcutleri": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Hariç tutma ölçütleri"
+          },
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaynakça veya arama kimlikleri, DOI. Boş: kaynakçadaki hepsi"
+          }
+        },
+        "required": [
+          "dahil_olcutleri"
+        ]
+      }
+    },
+    {
+      "ad": "atif_baglami",
+      "aciklama": "Bir yayına atıf yapan cümleleri destekleyen, karşı çıkan ve yalnızca anan diye ayırır.",
+      "dosya": "scripts/kanit.py",
+      "fonksiyon": "atif_baglami",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlik": {
+            "type": "string",
+            "description": "Kaynakça kimliği veya DOI"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "En çok cümle, varsayılan 60"
+          }
+        },
+        "required": [
+          "kimlik"
+        ]
+      }
+    },
+    {
+      "ad": "eksik_yayin_oner",
+      "aciklama": "Kaynakçadaki yayınların ortak atıf yaptığı ama kaynakçada olmayan yayınları önerir.",
+      "dosya": "scripts/kanit.py",
+      "fonksiyon": "eksik_yayin_oner",
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "kimlikler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaynakça kimliği veya DOI. Boş: kaynakçadaki hepsi"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Varsayılan 15"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

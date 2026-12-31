@@ -1,0 +1,7 @@
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+@using Site.Tablolar
+@attribute [Authorize]
+@layout PanelDuzen
+@inject IDbContextFactory<Veritabani> Fabrika
+@inject NavigationManager Gezgin

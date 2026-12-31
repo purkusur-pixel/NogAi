@@ -1,0 +1,616 @@
+{
+  "surum": "1.1.0",
+  "baslik": "Site kur ve paket güvenliği",
+  "yazar": "NogAi",
+  "simge": "globe",
+  "gereksinimler": [],
+  "izinler": [],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "site_ortam",
+      "aciklama": "Kurulu geliştirme araçlarını (.NET, Node.js, Python) ve kurulabilecek teknolojileri listeler.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_ortam",
+      "parametreler": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "ad": "site_port",
+      "aciklama": "Portun boş olup olmadığına bakar. proje verilirse o projenin portunu değiştirir.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_port",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "integer",
+            "description": "1024-65535"
+          },
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          }
+        },
+        "required": [
+          "port"
+        ]
+      }
+    },
+    {
+      "ad": "site_kur",
+      "aciklama": "Yeni site veya uygulama projesi kurar. varliklar verilirse veritabanını, arka yüzü, yönetim panelini ve sayfaları tek seferde kurup siteyi açar.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_kur",
+      "onay": true,
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "ad": {
+            "type": "string",
+            "description": "Projenin adı"
+          },
+          "teknoloji": {
+            "type": "string",
+            "description": "Teknoloji",
+            "enum": [
+              "razor",
+              "blazor",
+              "fastapi",
+              "django",
+              "flask",
+              "express",
+              "statik"
+            ]
+          },
+          "port": {
+            "type": "integer",
+            "description": "Kullanıcı port söylediyse o; söylemediyse boş bırak, boş port seçilir"
+          },
+          "baslik": {
+            "type": "string",
+            "description": "Sitede görünen başlık"
+          },
+          "aciklama": {
+            "type": "string",
+            "description": "Sitenin bir iki cümlelik tanıtımı"
+          },
+          "klasor": {
+            "type": "string",
+            "description": "İsteğe bağlı klasör adı"
+          },
+          "varliklar": {
+            "type": "array",
+            "description": "Veritabanı tabloları (yalnızca blazor, django, fastapi). Verilirse veritabanı, yönetim paneli ve sayfalar da kurulur, site açılıp denenir.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ad": {
+                  "type": "string",
+                  "description": "Tekil ad, ör. Ürün"
+                },
+                "cogul": {
+                  "type": "string",
+                  "description": "Çoğul ad, ör. Ürünler. Adres bundan üretilir: /urunler"
+                },
+                "herkese_acik": {
+                  "type": "boolean",
+                  "description": "true ise bütün alanlar ziyaretçilere ve /api altında görünür. Kişisel veri içeren tabloda kullanma"
+                },
+                "alanlar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ad": {
+                        "type": "string",
+                        "description": "Ekranda görünen alan adı, ör. Stok adedi"
+                      },
+                      "tur": {
+                        "type": "string",
+                        "enum": [
+                          "metin",
+                          "uzun_metin",
+                          "sayi",
+                          "ondalik",
+                          "evet_hayir",
+                          "tarih",
+                          "secim",
+                          "iliski"
+                        ]
+                      },
+                      "zorunlu": {
+                        "type": "boolean"
+                      },
+                      "secenekler": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Yalnızca secim türünde"
+                      },
+                      "iliski": {
+                        "type": "string",
+                        "description": "Yalnızca iliski türünde: bağlanan tablonun tekil adı"
+                      }
+                    },
+                    "required": [
+                      "ad",
+                      "tur"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "ad",
+                "cogul",
+                "alanlar"
+              ]
+            }
+          }
+        },
+        "required": [
+          "ad",
+          "teknoloji"
+        ]
+      }
+    },
+    {
+      "ad": "site_varlik_ekle",
+      "aciklama": "Var olan blazor, django veya fastapi projesine yeni veritabanı tabloları, panel sayfaları ve isteğe bağlı açık listeler ekler. Olmazsa önceki haline döner.",
+      "dosya": "scripts/varlik.py",
+      "fonksiyon": "site_varlik_ekle",
+      "onay": true,
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "varliklar": {
+            "type": "array",
+            "description": "Eklenecek tablolar",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ad": {
+                  "type": "string",
+                  "description": "Tekil ad, ör. Ürün"
+                },
+                "cogul": {
+                  "type": "string",
+                  "description": "Çoğul ad, ör. Ürünler. Adres bundan üretilir: /urunler"
+                },
+                "herkese_acik": {
+                  "type": "boolean",
+                  "description": "true ise bütün alanlar ziyaretçilere ve /api altında görünür. Kişisel veri içeren tabloda kullanma"
+                },
+                "alanlar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ad": {
+                        "type": "string",
+                        "description": "Ekranda görünen alan adı, ör. Stok adedi"
+                      },
+                      "tur": {
+                        "type": "string",
+                        "enum": [
+                          "metin",
+                          "uzun_metin",
+                          "sayi",
+                          "ondalik",
+                          "evet_hayir",
+                          "tarih",
+                          "secim",
+                          "iliski"
+                        ]
+                      },
+                      "zorunlu": {
+                        "type": "boolean"
+                      },
+                      "secenekler": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Yalnızca secim türünde"
+                      },
+                      "iliski": {
+                        "type": "string",
+                        "description": "Yalnızca iliski türünde: bağlanan tablonun tekil adı"
+                      }
+                    },
+                    "required": [
+                      "ad",
+                      "tur"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "ad",
+                "cogul",
+                "alanlar"
+              ]
+            }
+          }
+        },
+        "required": [
+          "proje",
+          "varliklar"
+        ]
+      }
+    },
+    {
+      "ad": "site_veritabani_guncelle",
+      "aciklama": "Model dosyasında yapılan değişikliği (alan ekleme, silme, değiştirme) veritabanına uygular. Önce yedek alır, olmazsa geri döner.",
+      "dosya": "scripts/varlik.py",
+      "fonksiyon": "site_veritabani_guncelle",
+      "onay": true,
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "ad": {
+            "type": "string",
+            "description": "Değişikliğin kısa adı, ör. urune marka"
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    },
+    {
+      "ad": "site_tanit",
+      "aciklama": "Hazır şablonu olmayan dildeki (PHP, Go, Java, Next.js, Ruby, Rust gibi) veya var olan projeyi tanıtır; hazirla komutlarını çalıştırıp siteyi açabilir. Komutları kullanıcı onaylar.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_tanit",
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "klasor": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "ad": {
+            "type": "string",
+            "description": "Projenin adı"
+          },
+          "port": {
+            "type": "integer",
+            "description": "Boşsa boş port seçilir"
+          },
+          "baslat": {
+            "type": "string",
+            "description": "Başlatma komutu; {port} ve {host} içermeli"
+          },
+          "teknoloji": {
+            "type": "string",
+            "description": "ozel veya şablon düzenindeyse teknoloji adı"
+          },
+          "hazirla": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Açmadan önce proje klasöründe sırayla çalışacak komutlar, ör. [\"composer install\", \"php artisan migrate --force\"]"
+          },
+          "calistir": {
+            "type": "boolean",
+            "description": "true ise siteyi hemen açar ve yanıt verdiğini denetler"
+          }
+        },
+        "required": [
+          "klasor",
+          "ad"
+        ]
+      },
+      "sure": 3600
+    },
+    {
+      "ad": "site_calistir",
+      "aciklama": "Siteyi yalnızca bu bilgisayardan erişilecek biçimde başlatır ve açıldığını denetler.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_calistir",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    },
+    {
+      "ad": "site_durdur",
+      "aciklama": "Çalışan siteyi durdurur.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_durdur",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    },
+    {
+      "ad": "site_durum",
+      "aciklama": "Projelerin çalışma durumunu listeler. proje verilirse günlüğünü gösterir.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_durum",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "site_onizle",
+      "aciklama": "Çalışan sitenin bir sayfasını denetler ve ekran görüntüsünü alır.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_onizle",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "yol": {
+            "type": "string",
+            "description": "Sayfa yolu, ör. /hakkinda"
+          },
+          "tarayicida_ac": {
+            "type": "boolean",
+            "description": "Kullanıcının tarayıcısında da aç"
+          },
+          "genislik": {
+            "type": "integer",
+            "description": "Görüntü genişliği; telefon için 390"
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    },
+    {
+      "ad": "site_aga_ac",
+      "aciklama": "Siteyi aynı ağdaki diğer cihazlara açar (telefondan bakmak için). Yalnızca kullanıcı isterse.",
+      "dosya": "scripts/kur.py",
+      "fonksiyon": "site_aga_ac",
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    },
+    {
+      "ad": "site_paketle",
+      "aciklama": "Sunucuya kurulacak veya masaüstünde çalışacak zip paketi ve kurulum adımlarını üretir. Hiçbir yere yüklemez.",
+      "dosya": "scripts/yayin.py",
+      "fonksiyon": "site_paketle",
+      "onay": true,
+      "sure": 2400,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "hedef": {
+            "type": "string",
+            "description": "Nerede çalışacağı",
+            "enum": [
+              "linux",
+              "windows",
+              "docker",
+              "masaustu"
+            ]
+          },
+          "alan_adi": {
+            "type": "string",
+            "description": "Biliniyorsa alan adı, ör. ornek.com"
+          }
+        },
+        "required": [
+          "proje",
+          "hedef"
+        ]
+      }
+    },
+    {
+      "ad": "paket_tara",
+      "aciklama": "Projedeki pip, npm ve NuGet paketlerinin bilinen güvenlik açıklarını ve güncel sürümlerini gösterir. Hiçbir şeyi değiştirmez.",
+      "dosya": "scripts/paket.py",
+      "fonksiyon": "paket_tara",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "bicim": {
+            "type": "string",
+            "description": "metin veya json",
+            "enum": [
+              "metin",
+              "json"
+            ]
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    },
+    {
+      "ad": "paket_guncelle",
+      "aciklama": "Kullanıcının seçtiği paketleri günceller. Önce yedek alır; site bozulursa geri döner. Girdiyi paket_tara sonucundan al.",
+      "dosya": "scripts/paket.py",
+      "fonksiyon": "paket_guncelle",
+      "onay": true,
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "paketler": {
+            "type": "array",
+            "description": "Güncellenecek paketler",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ekosistem": {
+                  "type": "string",
+                  "description": "Paket türü",
+                  "enum": [
+                    "pip",
+                    "npm",
+                    "nuget"
+                  ]
+                },
+                "ad": {
+                  "type": "string",
+                  "description": "Paket adı"
+                },
+                "eski": {
+                  "type": "string",
+                  "description": "Kurulu sürüm"
+                },
+                "yeni": {
+                  "type": "string",
+                  "description": "Yeni sürüm"
+                },
+                "buyuk_surum": {
+                  "type": "boolean",
+                  "description": "Ana sürüm değişiyorsa true"
+                }
+              },
+              "required": [
+                "ekosistem",
+                "ad",
+                "eski",
+                "yeni",
+                "buyuk_surum"
+              ]
+            }
+          }
+        },
+        "required": [
+          "proje",
+          "paketler"
+        ]
+      }
+    },
+    {
+      "ad": "paket_ekle",
+      "aciklama": "Projeye yeni paket ekler; adını ve bilinen açıklarını denetler.",
+      "dosya": "scripts/paket.py",
+      "fonksiyon": "paket_ekle",
+      "onay": true,
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "ekosistem": {
+            "type": "string",
+            "description": "Paket türü",
+            "enum": [
+              "pip",
+              "npm",
+              "nuget"
+            ]
+          },
+          "ad": {
+            "type": "string",
+            "description": "Paketin tam adı"
+          },
+          "surum": {
+            "type": "string",
+            "description": "Boşsa açığı olmayan en yeni kararlı sürüm"
+          },
+          "risk_kabul": {
+            "type": "boolean",
+            "description": "Yalnızca kullanıcı çok yeni veya açığı bilinen paketi kabul ettiyse"
+          }
+        },
+        "required": [
+          "proje",
+          "ekosistem",
+          "ad"
+        ]
+      }
+    },
+    {
+      "ad": "paket_geri_al",
+      "aciklama": "Son paket güncellemesini geri alır.",
+      "dosya": "scripts/paket.py",
+      "fonksiyon": "paket_geri_al",
+      "onay": true,
+      "sure": 1800,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "proje": {
+            "type": "string",
+            "description": "Proje klasörü, çalışma klasörüne göre. Ör. kirtasiye"
+          },
+          "yedek": {
+            "type": "string",
+            "description": "İsteğe bağlı yedek adı"
+          }
+        },
+        "required": [
+          "proje"
+        ]
+      }
+    }
+  ]
+}

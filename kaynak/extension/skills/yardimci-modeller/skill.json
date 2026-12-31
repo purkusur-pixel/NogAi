@@ -1,0 +1,135 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Yardımcı modeller",
+  "yazar": "NogAi",
+  "simge": "server-process",
+  "gereksinimler": [
+    "pypdfium2",
+    "Pillow",
+    "python-docx",
+    "python-pptx"
+  ],
+  "izinler": [
+    "llm"
+  ],
+  "ayarlar": [],
+  "araclar": [
+    {
+      "ad": "yazi_oku",
+      "aciklama": "Görseldeki veya PDF'teki yazıyı okur; taranmış sayfalarda OCR kullanır.",
+      "dosya": "scripts/yardimci.py",
+      "fonksiyon": "yazi_oku",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Görsel veya PDF yolu"
+          },
+          "sayfalar": {
+            "type": "string",
+            "description": "ör. 1-5,8. Boş: hepsi"
+          },
+          "hep_ocr": {
+            "type": "boolean",
+            "description": "PDF'in bozuk metin katmanını yok say"
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "ses_tani",
+      "aciklama": "Ses kaydını yazıya çevirir; altyazı veya konuşmacı ayrımı da verebilir.",
+      "dosya": "scripts/yardimci.py",
+      "fonksiyon": "ses_tani",
+      "sure": 2400,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Ses dosyası"
+          },
+          "dil": {
+            "type": "string",
+            "description": "tr, en ..."
+          },
+          "bicim": {
+            "type": "string",
+            "enum": [
+              "text",
+              "srt",
+              "diarized_json"
+            ]
+          }
+        },
+        "required": [
+          "dosya"
+        ]
+      }
+    },
+    {
+      "ad": "gorsel_sor",
+      "aciklama": "Görsel anlayan modele görseller hakkında soru sorar.",
+      "dosya": "scripts/yardimci.py",
+      "fonksiyon": "gorsel_sor",
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "dosyalar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Görsel yolları"
+          },
+          "soru": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dosyalar",
+          "soru"
+        ]
+      }
+    },
+    {
+      "ad": "metin_isle",
+      "aciklama": "Uzun belgeyi veya metni ucuz modele işletir: özet, soru yanıtlama, bilgi çıkarma, sınıflama, çeviri, düzeltme.",
+      "dosya": "scripts/yardimci.py",
+      "fonksiyon": "metin_isle",
+      "sure": 3600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "istek": {
+            "type": "string",
+            "description": "Ne yapılacağı"
+          },
+          "dosya": {
+            "type": "string",
+            "description": "PDF, Word, PowerPoint veya metin dosyası"
+          },
+          "metin": {
+            "type": "string",
+            "description": "Dosya yerine doğrudan metin"
+          },
+          "tur": {
+            "type": "string",
+            "description": "soru: yanıt üretir. donustur: bütün metni yeniden yazar",
+            "enum": [
+              "soru",
+              "donustur"
+            ]
+          }
+        },
+        "required": [
+          "istek"
+        ]
+      }
+    }
+  ]
+}

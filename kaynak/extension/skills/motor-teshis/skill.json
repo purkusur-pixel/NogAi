@@ -1,0 +1,27 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Görsel motoru teşhisi",
+  "yazar": "NogAi",
+  "simge": "pulse",
+  "gereksinimler": [],
+  "izinler": [],
+  "araclar": [
+    {
+      "ad": "motor_teshis",
+      "aciklama": "Yerel görsel motorunu (ComfyUI) uygulamadan ayrı açar, ekran kartını, modelleri ve açılış kilitlenmesini dener, bir deneme görseli üretir; nerede takıldığını Türkçe raporlar. Bir şeyi değiştirmez.",
+      "dosya": "scripts/evren_teshis.py",
+      "fonksiyon": "motor_teshis",
+      "sure": 2700,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "uret": {
+            "type": "boolean",
+            "description": "Deneme görseli de üretilsin mi; varsayılan true"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

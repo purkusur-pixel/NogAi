@@ -1,0 +1,69 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Çekiliş (raffle-winner-picker)",
+ "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+ "simge": "gift",
+ "gereksinimler": [
+  "openpyxl"
+ ],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Çekiliş",
+   "baslik": "Kazananı belirle",
+   "istek": "[katılımcı dosyası] listesinden 1 kazanan ve 2 yedek seç, tutanağını hazırla."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "cekilis_yap",
+   "aciklama": "Katılımcılardan rastgele kazanan ve yedek seçer, tutanak yazar.",
+   "dosya": "scripts/cekilis.py",
+   "fonksiyon": "cekilis_yap",
+   "sure": 120,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "kazanan": {
+      "type": "integer",
+      "description": "Kazanan sayısı, varsayılan 1"
+     },
+     "dosya": {
+      "type": "string",
+      "description": "txt (her satır bir kişi), csv veya xlsx"
+     },
+     "liste": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Dosya yerine katılımcı listesi"
+     },
+     "sutun": {
+      "type": "string",
+      "description": "csv veya xlsx'te kişinin yazdığı sütunun başlığı"
+     },
+     "yedek": {
+      "type": "integer",
+      "description": "Yedek sayısı, varsayılan 0"
+     },
+     "haric": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Katılamayacaklar"
+     },
+     "tekrar_sayilsin": {
+      "type": "boolean",
+      "description": "true: yinelenen her kayıt ayrı hak"
+     }
+    },
+    "required": [
+     "kazanan"
+    ]
+   }
+  }
+ ]
+}

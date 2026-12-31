@@ -1,0 +1,8 @@
+{% extends "taban.html" %}
+{% block baslik %}{{ kayit_adi }}{% endblock %}
+{% block icerik %}
+<link rel="stylesheet" href="/static/panel.css">
+<p><a href="/{{ v.yol }}">{{ v.cogul }}</a></p>
+<h1>{{ kayit_adi }}</h1>
+<dl class="ayrinti">{% for a in alanlar %}<dt>{{ a.etiket }}</dt><dd>{{ a.deger }}</dd>{% endfor %}</dl>
+{% endblock %}

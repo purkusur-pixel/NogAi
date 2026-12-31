@@ -1,0 +1,68 @@
+html, body, #kok { height: 100%; }
+#kok { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.ust { display: flex; align-items: center; gap: 2px; padding: 6px 8px 6px 14px; min-width: 0; }
+.ust b { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yan, .oneriler { display: none; }
+.oturumlar { overflow: auto; flex: 1; min-height: 0; }
+.oturum { display: flex; align-items: center; border-radius: 6px; } .oturum:hover { background: var(--ustune); } .oturum.secili { background: var(--vscode-list-inactiveSelectionBackground); }
+.oturum > button:first-child { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 6px 8px; } .oturum span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oturum small { color: var(--soluk); } .oturum .simge { opacity: 0; } .oturum:hover .simge, .oturum .simge:focus { opacity: 1; }
+.gecmis { position: absolute; top: 38px; right: 8px; left: 8px; max-height: 60%; overflow: auto; z-index: 5; background: var(--vscode-menu-background, var(--yuzey)); border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 4px; box-shadow: 0 6px 24px var(--vscode-widget-shadow); }
+.akis { overflow-y: auto; padding: 6px 14px 20px; } .genis .akis { padding: 6px max(24px, calc((100% - 780px) / 2)) 24px; }
+.akis > * { margin-bottom: 12px; }
+.bos { min-height: 82%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; }
+.bos img { width: 52px; margin-bottom: 8px; } .bos h1 { font-size: 18px; font-weight: 600; margin: 0; } .bos p { margin: 0 0 12px; color: var(--soluk); max-width: 34ch; }
+.oneri { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 340px; }
+.oneri > button { display: flex; gap: 9px; align-items: center; text-align: left; background: none; border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 8px 11px; } .oneri > button:hover { background: var(--ustune); } .oneri i { color: var(--vurgu); }
+.ornekler { width: 100%; text-align: left; } .katlar { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 8px; }
+.katlar button { background: none; border: 0; border-radius: 7px; padding: 4px 10px; color: var(--soluk); } .katlar button:hover { background: var(--ustune); } .katlar button[aria-pressed=true] { background: var(--vscode-list-inactiveSelectionBackground); color: var(--vscode-foreground); }
+.ornekListe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+.ornekListe button { text-align: left; background: none; border: 1px solid var(--cizgi); border-radius: var(--yari); padding: 9px 12px; min-width: 0; } .ornekListe button:hover { background: var(--ustune); }
+.ornekListe b { display: block; font-weight: 600; margin-bottom: 2px; } .ornekListe span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--soluk); }
+.kul { margin-left: 28px; background: var(--vscode-input-background); border: 1px solid var(--cizgi); border-radius: 10px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kul .cip { margin-top: 6px; }
+.ajan { overflow-wrap: anywhere; }
+details.dusunce { color: var(--soluk); } details.dusunce summary { cursor: pointer; } details.dusunce div { white-space: pre-wrap; padding: 6px 0 0 16px; max-height: 260px; overflow: auto; }
+.arac { border: 1px solid var(--cizgi); border-radius: var(--yari); overflow: hidden; }
+.arac .bas { display: flex; align-items: center; gap: 8px; padding: 6px 10px; list-style: none; min-width: 0; } .arac summary { cursor: pointer; } .arac summary:hover { background: var(--ustune); }
+.arac .oz { flex: 1; min-width: 0; color: var(--soluk); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arac .ek { color: var(--vscode-gitDecoration-addedResourceForeground); } .arac .sl { color: var(--vscode-gitDecoration-deletedResourceForeground); }
+.arac pre.cikti { border-top: 1px solid var(--cizgi); max-height: 240px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--soluk); }
+.tamam { color: var(--vscode-testing-iconPassed); } .kotu { color: var(--vscode-errorForeground); }
+.onay { border-top: 1px solid var(--cizgi); padding: 10px; background: var(--yuzey); } .onay p { margin: 0 0 8px; font-weight: 600; }
+.onay pre { margin: 0 0 10px; padding: 8px 10px; background: var(--kod); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; font: 12px/1.5 var(--vscode-editor-font-family); }
+.sira { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dosyalar { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; }
+.cip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--cizgi); border-radius: 6px; padding: 3px 8px; background: var(--yuzey); max-width: 100%; } button.cip:hover { background: var(--ustune); } .cip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hata { border: 1px solid var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground)); border-radius: var(--yari); padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; } .hata .dugme { margin-top: 8px; }
+.bilgi { color: var(--soluk); }
+.alt { padding: 0 10px 10px; } .genis .alt { padding: 0 max(24px, calc((100% - 780px) / 2)) 20px; }
+.plan { border: 1px solid var(--cizgi); border-radius: var(--yari); margin-bottom: 8px; background: var(--yuzey); } .plan summary { cursor: pointer; padding: 6px 11px; font-weight: 600; } .plan summary small { color: var(--soluk); font-weight: 400; margin-left: 6px; }
+.plan ol { list-style: none; margin: 0; padding: 0 11px 9px; max-height: 180px; overflow: auto; } .plan li { display: flex; gap: 8px; padding: 2px 0; } .plan li.bitti { color: var(--soluk); } .plan i { margin-top: 2px; }
+.kuyruk { color: var(--soluk); margin: 0 4px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kutu { border: 1px solid var(--vscode-input-border, var(--cizgi)); border-radius: 12px; background: var(--vscode-input-background); padding: 8px; } .kutu:focus-within { border-color: var(--vscode-focusBorder); }
+.kutu textarea { display: block; width: 100%; background: none; border: 0; outline: 0; resize: none; padding: 3px 5px; min-height: 44px; max-height: 240px; color: var(--vscode-input-foreground); } .kutu textarea::placeholder { color: var(--vscode-input-placeholderForeground); }
+.kutu .sira { flex-wrap: nowrap; margin-top: 4px; gap: 4px; } .kutu .bosluk { flex: 1; }
+.kutu select { background: transparent; border: 0; border-radius: 6px; padding: 3px 2px; color: var(--soluk); max-width: 170px; min-width: 0; text-overflow: ellipsis; } .kutu select:hover { background: var(--vscode-toolbar-hoverBackground); } .kutu option { background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); }
+.yolla { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--vscode-button-background); color: var(--vscode-button-foreground); } .yolla:disabled { opacity: .4; cursor: default; }
+.ekler { display: flex; flex-wrap: wrap; gap: 5px; } .ekler:not(:empty) { margin-bottom: 6px; } .ekler button { background: none; border: 0; padding: 0; line-height: 0; }
+.not { display: block; width: 100%; margin-top: 8px; background: var(--vscode-input-background); border: 1px solid var(--cizgi); border-radius: 6px; padding: 4px 8px; }
+
+.kulan { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--soluk); font-size: .85em; }
+.turbo { display: inline-flex; align-items: center; gap: 4px; background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 7px; color: var(--soluk); cursor: pointer; font: inherit; } .turbo:hover { color: var(--vscode-foreground); background: var(--vscode-toolbar-hoverBackground); }
+.turbo[aria-pressed=true] { color: var(--vscode-editorWarning-foreground, #d9a441); border-color: currentColor; }
+.turboSerit { display: flex; align-items: center; gap: 8px; padding: 6px 12px; margin-bottom: 8px; border: 1px solid var(--vscode-editorWarning-foreground, #d9a441); border-radius: 8px; } .turboSerit[hidden] { display: none; } .turboSerit > i { color: var(--vscode-editorWarning-foreground, #d9a441); } .turboSerit > span { flex: 1; }
+body .turboSerit.calisanSerit { display: flex; border-color: var(--vscode-focusBorder, #4d8dff); } body .turboSerit.calisanSerit[hidden] { display: none; } .okunur .alt .kutu { display: none; }
+.turboSerit button { background: none; border: 0; color: var(--vscode-textLink-foreground); cursor: pointer; font: inherit; padding: 2px 4px; }
+.turboListe { padding: 4px 12px 0; } .turboListe > div { display: flex; gap: 8px; align-items: center; padding: 2px 0; } .turboListe button { background: none; border: 0; padding: 0; color: var(--vscode-textLink-foreground); cursor: pointer; font: inherit; text-align: left; overflow-wrap: anywhere; } .turboListe small { color: var(--soluk); }
+.bag { border: 0; padding: 0; background: none; color: var(--soluk); font: inherit; text-decoration: underline; cursor: pointer; }
+.bag:hover { color: var(--vscode-foreground); }
+.soru .bilgi { font-weight: 400; } .soru .dosyalar { padding: 0; } .soru textarea.not { box-sizing: border-box; font: inherit; color: inherit; resize: vertical; margin-bottom: 8px; }
+
+/* çalışıyor göstergesi: sırayla yanan dört nokta, yapılan iş ve geçen süre */
+.noktalar { display: inline-grid; grid-template-columns: 4px 4px; gap: 3px; flex: none; width: 11px; height: 11px; align-self: center; margin: 0 2px !important; } .noktalar b { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .25; animation: nokta 1.2s infinite; }
+.noktalar b:nth-child(2) { animation-delay: .3s; } .noktalar b:nth-child(4) { animation-delay: .6s; } .noktalar b:nth-child(3) { animation-delay: .9s; }
+@keyframes nokta { 0%, 60%, 100% { opacity: .25; } 20% { opacity: 1; } }
+.isCizgi { display: flex; align-items: center; gap: 9px; padding: 4px 6px 10px; color: var(--soluk); min-width: 0; } .isCizgi[hidden] { display: none; } .isCizgi .noktalar { color: var(--vscode-foreground); } .isYazi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .isSure { flex: none; font-variant-numeric: tabular-nums; }
+.isCizgi.bekler .noktalar b { animation: none; opacity: 1; } .isCizgi.bekler .isYazi { color: var(--vscode-foreground); }
+@media (prefers-reduced-motion: reduce) { .noktalar b { animation-duration: 3s; } }

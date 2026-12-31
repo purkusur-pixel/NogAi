@@ -1,0 +1,5 @@
+Ayşe: Merhaba, bugün yapay zekâyı konuşuyoruz.
+Mehmet: Merhaba Ayşe. En basit anlatımla nedir bu yapay zekâ?
+Ayşe: Örneklere bakarak öğrenen programlardır.
+Mehmet: Yani kuralları biz yazmıyoruz, kendisi mi buluyor?
+Ayşe: Aynen öyle. Dinlediğiniz için teşekkürler.

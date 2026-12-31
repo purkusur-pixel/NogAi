@@ -1,0 +1,237 @@
+{
+  "surum": "1.0.0",
+  "baslik": "Dünya haberleri",
+  "yazar": "NogAi",
+  "simge": "broadcast",
+  "gereksinimler": [],
+  "izinler": [
+    "ag",
+    "llm"
+  ],
+  "ayarlar": [
+    {
+      "ad": "YEREL_SEHIRLER",
+      "etiket": "Yerel gazete şehirleri",
+      "gizli": false,
+      "yardim": "İsteğe bağlı, virgülle ayırın. ör. Trabzon, İzmir. Boşsa listedeki bütün yerel gazeteler taranır."
+    },
+    {
+      "ad": "OLAY_SAYISI",
+      "etiket": "Özetteki olay sayısı",
+      "gizli": false,
+      "varsayilan": "15",
+      "yardim": "3 ile 30 arası. Azaldıkça kredi kullanımı düşer."
+    },
+    {
+      "ad": "GUARDIAN_API_KEY",
+      "etiket": "Guardian API anahtarı",
+      "gizli": true,
+      "yardim": "İsteğe bağlı, yalnızca konu aramasında kullanılır. Ücretsiz geliştirici anahtarı: open-platform.theguardian.com"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "dunyada_ne_oldu",
+      "aciklama": "Günün haberlerini dünya basınından tarar, aynı olayı birleştirir ve kaynaklı Türkçe özet verir.",
+      "dosya": "scripts/haber.py",
+      "fonksiyon": "dunyada_ne_oldu",
+      "sure": 600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "bolgeler": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "turkiye",
+                "yerel",
+                "arap",
+                "asya",
+                "cin",
+                "avrupa",
+                "uluslararasi"
+              ]
+            },
+            "description": "Boşsa hepsi"
+          },
+          "gun": {
+            "type": "integer",
+            "description": "Son kaç gün, 1-7. Varsayılan 1"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Olay sayısı, 3-30"
+          },
+          "sehir": {
+            "type": "string",
+            "description": "Yerel gazeteler için şehir, ör. Trabzon"
+          },
+          "yenile": {
+            "type": "boolean",
+            "description": "Kayıtlı özet yerine yeniden tara"
+          },
+          "dosyaya_yaz": {
+            "type": "boolean",
+            "description": "Özeti .md dosyası olarak da kaydet"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "ad": "haber_ara",
+      "aciklama": "Bir konuyu haber arşivinde ve GDELT dünya haber dizininde arar, kaynaklı Türkçe özet verir.",
+      "dosya": "scripts/haber.py",
+      "fonksiyon": "haber_ara",
+      "sure": 600,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "konu": {
+            "type": "string",
+            "description": "Türkçe konu"
+          },
+          "ingilizce": {
+            "type": "string",
+            "description": "Konunun İngilizcesi, 1-3 sözcük"
+          },
+          "karsiliklar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arapça, Çince ve başka yazılışları"
+          },
+          "bolgeler": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "turkiye",
+                "yerel",
+                "arap",
+                "asya",
+                "cin",
+                "avrupa",
+                "uluslararasi"
+              ]
+            },
+            "description": "Boşsa hepsi"
+          },
+          "gun": {
+            "type": "integer",
+            "description": "Son kaç gün, 1-14. Varsayılan 3"
+          },
+          "adet": {
+            "type": "integer",
+            "description": "Olay sayısı, 3-20"
+          }
+        },
+        "required": [
+          "konu",
+          "ingilizce"
+        ]
+      }
+    },
+    {
+      "ad": "haber_kaynaklari",
+      "aciklama": "Haber kaynaklarını listeler, ekler, çıkarır, açar, kapatır veya hangilerinin okunduğunu denetler.",
+      "dosya": "scripts/haber.py",
+      "fonksiyon": "haber_kaynaklari",
+      "sure": 300,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "islem": {
+            "type": "string",
+            "description": "Yapılacak iş",
+            "enum": [
+              "listele",
+              "ekle",
+              "cikar",
+              "ac",
+              "kapat",
+              "denetle"
+            ]
+          },
+          "ad": {
+            "type": "string",
+            "description": "Yayının adı"
+          },
+          "rss": {
+            "type": "string",
+            "description": "RSS adresi veya sitenin adresi"
+          },
+          "bolge": {
+            "type": "string",
+            "description": "Bölge",
+            "enum": [
+              "turkiye",
+              "yerel",
+              "arap",
+              "asya",
+              "cin",
+              "avrupa",
+              "uluslararasi"
+            ]
+          },
+          "tur": {
+            "type": "string",
+            "description": "Yayın türü",
+            "enum": [
+              "ozel",
+              "kamu",
+              "devlet",
+              "devlet-destekli"
+            ]
+          },
+          "ulke": {
+            "type": "string",
+            "description": "Ülke"
+          },
+          "sehir": {
+            "type": "string",
+            "description": "Yerel gazetenin şehri"
+          },
+          "dil": {
+            "type": "string",
+            "description": "Dil kodu, ör. tr, en, ar, zh"
+          }
+        },
+        "required": [
+          "islem"
+        ]
+      }
+    },
+    {
+      "ad": "gunluk_tarama",
+      "aciklama": "Haberleri her gün belirli saatte toplayan zamanlanmış görevi açar, kapatır veya durumunu gösterir. Model kullanmaz.",
+      "dosya": "scripts/haber.py",
+      "fonksiyon": "gunluk_tarama",
+      "sure": 60,
+      "onay": true,
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "islem": {
+            "type": "string",
+            "description": "Yapılacak iş",
+            "enum": [
+              "ac",
+              "kapat",
+              "durum"
+            ]
+          },
+          "saat": {
+            "type": "string",
+            "description": "ör. 08:00"
+          }
+        },
+        "required": [
+          "islem"
+        ]
+      }
+    }
+  ]
+}

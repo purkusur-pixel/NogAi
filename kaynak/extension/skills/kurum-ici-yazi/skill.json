@@ -1,0 +1,22 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Kurum içi duyuru ve rapor (internal-comms)",
+ "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+ "simge": "megaphone",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Kurum içi yazı",
+   "baslik": "Haftalık durum özeti",
+   "istek": "Şu notlardan yönetime haftalık durum özeti yaz: [notlar]"
+  },
+  {
+   "kategori": "Kurum içi yazı",
+   "baslik": "Duyuru yaz",
+   "istek": "[konu] için kurum içi duyuru yaz. Kime: [kitle], tarih: [tarih]."
+  }
+ ],
+ "araclar": []
+}

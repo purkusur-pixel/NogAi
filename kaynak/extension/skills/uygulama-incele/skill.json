@@ -1,0 +1,132 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Uygulama inceleme (rea)",
+ "yazar": "morluto/rea, NogAi uyarlaması",
+ "simge": "microscope",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "istegeBagli": true,
+ "kurulum": {
+  "dosya": "scripts/incele.py",
+  "hazirla": "hazirla",
+  "kaldir": "kaldir",
+  "sure": 3600,
+  "ne": "Bir programın içine çalıştırmadan bakar: hangi adreslere bağlanıyor, hangi kütüphaneleri kullanıyor, dosyada unutulmuş anahtar var mı, iki sürüm arasında ne değişmiş.",
+  "nasil": "Electron ve JavaScript uygulamaları, exe, dll, so ve apk dosyalarıyla çalışır. Sohbette dosyanın yolunu yazın. Yalnızca kendi yazdığınız veya incelemeye hakkınız olan programlar içindir.",
+  "boyut": "İşaretlerseniz yaklaşık 100 MB iner, diskte 390 MB yer kaplar (bir kez). İşaretlemezseniz hiçbir şey inmez.",
+  "gizlilik": "İnceleme bu bilgisayarda yapılır, dosya bir yere gönderilmez. Bulgular yanıt için sohbet modelinize gider."
+ },
+ "ornekler": [
+  {
+   "kategori": "Uygulama inceleme",
+   "baslik": "Bu uygulama nereye bağlanıyor?",
+   "istek": "[uygulama klasörü] uygulamasını çalıştırmadan incele. Hangi adreslere bağlandığını ve hangi kütüphaneleri kullandığını yaz."
+  },
+  {
+   "kategori": "Uygulama inceleme",
+   "baslik": "Yayımlamadan önce denetle",
+   "istek": "[derlenmiş uygulamamın yolu] içinde anahtar, kaynak kodu veya hata ayıklama dosyası kalmış mı, denetle."
+  },
+  {
+   "kategori": "Uygulama inceleme",
+   "baslik": "İki sürümü karşılaştır",
+   "istek": "[eski sürüm klasörü] ile [yeni sürüm klasörü] arasında bağlandığı adresler ve kütüphaneler bakımından ne değişmiş?"
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "uygulama_incele",
+   "aciklama": "Uygulamayı çalıştırmadan inceler: adresler, IPC kanalları, pencereler, kütüphaneler; program dosyasında biçim, içerik ve korumalar.",
+   "dosya": "scripts/incele.py",
+   "fonksiyon": "uygulama_incele",
+   "sure": 1200,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "yol": {
+      "type": "string",
+      "description": "Program dosyası (exe, dll, so, apk, asar) veya uygulama klasörü"
+     },
+     "en_cok": {
+      "type": "integer",
+      "description": "Her başlıkta en çok satır, varsayılan 40"
+     }
+    },
+    "required": [
+     "yol"
+    ]
+   }
+  },
+  {
+   "ad": "uygulama_acik_denetle",
+   "aciklama": "Yayımlanan dosyada açıkta kalanları denetler: anahtar izi, kaynak haritası, hata ayıklama dosyası, Electron ayarları.",
+   "dosya": "scripts/incele.py",
+   "fonksiyon": "uygulama_acik_denetle",
+   "sure": 900,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "yol": {
+      "type": "string",
+      "description": "Program dosyası (exe, dll, so, apk, asar) veya uygulama klasörü"
+     }
+    },
+    "required": [
+     "yol"
+    ]
+   }
+  },
+  {
+   "ad": "uygulama_metinleri",
+   "aciklama": "Bir dosyanın içindeki okunabilir yazıları listeler veya arar.",
+   "dosya": "scripts/incele.py",
+   "fonksiyon": "uygulama_metinleri",
+   "sure": 600,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "yol": {
+      "type": "string",
+      "description": "Dosya yolu"
+     },
+     "ara": {
+      "type": "string",
+      "description": "Aranan sözcük veya düzenli ifade"
+     },
+     "en_cok": {
+      "type": "integer",
+      "description": "En çok sonuç, varsayılan 100"
+     }
+    },
+    "required": [
+     "yol"
+    ]
+   }
+  },
+  {
+   "ad": "uygulama_karsilastir",
+   "aciklama": "İki JavaScript/Electron sürümünü adres, kanal ve kütüphane bakımından karşılaştırır.",
+   "dosya": "scripts/incele.py",
+   "fonksiyon": "uygulama_karsilastir",
+   "sure": 1800,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "eski": {
+      "type": "string",
+      "description": "Eski sürümün klasörü veya .asar dosyası"
+     },
+     "yeni": {
+      "type": "string",
+      "description": "Yeni sürümün klasörü veya .asar dosyası"
+     }
+    },
+    "required": [
+     "eski",
+     "yeni"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{% extends "taban.html" %}
+{% block baslik %}{{ v.cogul }}{% endblock %}
+{% block icerik %}
+<link rel="stylesheet" href="/static/panel.css">
+<h1>{{ v.cogul }}</h1>
+<form class="ara" method="get" role="search"><input type="search" name="q" value="{{ q }}" aria-label="{{ v.cogul }} içinde ara"><button class="dugme ikincil">Ara</button></form>
+{% if satirlar %}<ul class="kartlar">{% for s in satirlar %}
+  <li><h2><a href="/{{ v.yol }}/{{ s.id }}">{{ s.ad }}</a></h2></li>{% endfor %}
+</ul>
+{% include "panel/sayfalar.html" %}
+{% else %}<p class="bilgi">{% if q %}Aramaya uyan kayıt yok.{% else %}Henüz kayıt yok.{% endif %}</p>{% endif %}
+{% endblock %}

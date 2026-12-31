@@ -1,0 +1,176 @@
+{
+ "surum": "1.0.0",
+ "baslik": "Uzun görev planı (AutoGPT)",
+ "yazar": "Significant-Gravitas/AutoGPT, NogAi uyarlaması",
+ "simge": "checklist",
+ "gereksinimler": [],
+ "izinler": [],
+ "ayarlar": [],
+ "ornekler": [
+  {
+   "kategori": "Uzun görev",
+   "baslik": "Sonuna kadar götür",
+   "istek": "[büyük iş] işini planla ve adım adım bitir. Her adımın sonucunu denetle, takılırsan yolu değiştir."
+  },
+  {
+   "kategori": "Uzun görev",
+   "baslik": "Kaldığımız yerden devam et",
+   "istek": "Bu projedeki uzun görevde nerede kaldık? Sıradaki adımdan devam et."
+  }
+ ],
+ "araclar": [
+  {
+   "ad": "uzun_gorev_basla",
+   "aciklama": "Hedefi ve adımları projeye kaydeder.",
+   "dosya": "scripts/gorev.py",
+   "fonksiyon": "uzun_gorev_basla",
+   "sure": 30,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "hedef": {
+      "type": "string",
+      "description": "Bir cümlelik hedef"
+     },
+     "adimlar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "is": {
+         "type": "string",
+         "description": "Yapılacak iş"
+        },
+        "olcut": {
+         "type": "string",
+         "description": "Bittiğini gösteren, denetlenebilir ölçüt"
+        }
+       },
+       "required": [
+        "is",
+        "olcut"
+       ]
+      },
+      "description": "3-7 adım"
+     },
+     "sinirlar": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Uyulacak sınırlar ve varsayımlar"
+     }
+    },
+    "required": [
+     "hedef",
+     "adimlar"
+    ]
+   }
+  },
+  {
+   "ad": "uzun_gorev_guncelle",
+   "aciklama": "Adımın durumunu kanıtıyla yazar.",
+   "dosya": "scripts/gorev.py",
+   "fonksiyon": "uzun_gorev_guncelle",
+   "sure": 30,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "adim": {
+      "type": "integer",
+      "description": "Adım numarası"
+     },
+     "durum": {
+      "type": "string",
+      "description": "Yeni durum",
+      "enum": [
+       "suruyor",
+       "bitti",
+       "takildi",
+       "iptal",
+       "bekliyor"
+      ]
+     },
+     "kanit": {
+      "type": "string",
+      "description": "bitti için zorunlu: ölçütün sağlandığını gösteren sonuç"
+     },
+     "ders": {
+      "type": "string",
+      "description": "takildi için zorunlu: ne neden olmadı"
+     },
+     "gorev": {
+      "type": "string",
+      "description": "Görev adı; tek açık görev varsa boş"
+     }
+    },
+    "required": [
+     "adim",
+     "durum"
+    ]
+   }
+  },
+  {
+   "ad": "uzun_gorev_yeniden_planla",
+   "aciklama": "Kalan adımları değiştirir, bitenleri korur.",
+   "dosya": "scripts/gorev.py",
+   "fonksiyon": "uzun_gorev_yeniden_planla",
+   "sure": 30,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "neden": {
+      "type": "string",
+      "description": "Plan neden değişti"
+     },
+     "adimlar": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "is": {
+         "type": "string",
+         "description": "Yapılacak iş"
+        },
+        "olcut": {
+         "type": "string",
+         "description": "Bittiğini gösteren, denetlenebilir ölçüt"
+        }
+       },
+       "required": [
+        "is",
+        "olcut"
+       ]
+      },
+      "description": "3-7 adım"
+     },
+     "gorev": {
+      "type": "string",
+      "description": "Görev adı"
+     }
+    },
+    "required": [
+     "neden",
+     "adimlar"
+    ]
+   }
+  },
+  {
+   "ad": "uzun_gorev_durum",
+   "aciklama": "Kayıtlı görevi veya görev listesini gösterir.",
+   "dosya": "scripts/gorev.py",
+   "fonksiyon": "uzun_gorev_durum",
+   "sure": 30,
+   "parametreler": {
+    "type": "object",
+    "properties": {
+     "gorev": {
+      "type": "string",
+      "description": "Görev adı"
+     }
+    },
+    "required": []
+   }
+  }
+ ]
+}

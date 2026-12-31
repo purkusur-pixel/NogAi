@@ -1,0 +1,57 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__BASLIK__</title>
+<style>
+:root{--z:#f3f7f4;--k:#fff;--y:#15302a;--s:#50685f;--c:#cbdad3;--m:#0b6b53;--e:#fff;--d:#12733c;--x:#b3261e}
+@media(prefers-color-scheme:dark){:root{--z:#0f1a17;--k:#182723;--y:#e6f2ed;--s:#a3bbb1;--c:#345048;--m:#6fd6b4;--e:#0f1a17;--d:#7be0a0;--x:#ff9a91}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--z);color:var(--y);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:28px 18px 48px}h1{font-size:22px;line-height:1.3;margin:0 0 4px;overflow-wrap:anywhere}h2{font-size:24px;line-height:1.35;margin:26px 0 18px;overflow-wrap:anywhere;white-space:pre-line}h2:focus{outline:0}
+.s{color:var(--s);margin:0 0 14px}.yol{height:8px;border-radius:4px;background:var(--c);overflow:hidden}.yol i{display:block;height:100%;width:100%;background:var(--m);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+button,input[type=text]{font:inherit;color:inherit}.o{display:flex;gap:12px;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;background:var(--k);border:2px solid var(--c);border-radius:10px;cursor:pointer;transition:transform .15s,border-color .15s;overflow-wrap:anywhere}
+.o b{color:var(--m)}.o:hover:not(:disabled){transform:translateX(4px);border-color:var(--m)}.o[aria-pressed=true]{border-color:var(--m);background:color-mix(in srgb,var(--m) 14%,var(--k))}.o:disabled{cursor:default}
+.o.d{border-color:var(--d)}.o.d::after{content:"✓";margin-left:auto;color:var(--d);font-weight:700}.o.x{border-color:var(--x)}.o.x::after{content:"✗";margin-left:auto;color:var(--x);font-weight:700}
+input[type=text]{width:100%;padding:14px;border:2px solid var(--c);border-radius:10px;background:var(--k)}.i{margin-top:16px;padding:12px 26px;border:0;border-radius:10px;background:var(--m);color:var(--e);font-weight:600;cursor:pointer}.i:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}#g{min-height:28px;margin-top:14px;font-weight:600}#g.d{color:var(--d)}#g.x{color:var(--x)}#g span{display:block;font-weight:400;color:var(--y)}
+.gir{animation:gir .35s ease-out}@keyframes gir{from{opacity:0;transform:translateX(24px)}}.puan{font-size:60px;font-weight:700;color:var(--m);margin:20px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><main><h1 id="b"></h1><p class="s" id="a"></p><div class="yol"><i id="y"></i></div><p class="s" id="n"></p><section id="k"></section></main>
+<script>
+const V = __VERI__, $ = (x) => document.getElementById(x), el = (t, o = {}) => Object.assign(document.createElement(t), o);
+$('b').textContent = V.baslik; $('a').textContent = V.aciklama;
+const sade = (t) => t.trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr');
+let i, puan, yanlis;
+function basla() { i = 0; puan = 0; yanlis = []; ciz(); }
+function ciz() {
+  const k = $('k'), q = V.sorular[i]; k.replaceChildren(); k.className = ''; void k.offsetWidth; k.className = 'gir';
+  $('y').style.transform = `scaleX(${i / V.sorular.length})`;
+  if (!q) return bitir(k);
+  $('n').textContent = `Soru ${i + 1} / ${V.sorular.length}`;
+  const h = el('h2', { textContent: q.s, tabIndex: -1 }), g = el('div', { id: 'g' }), dugme = el('button', { className: 'i', textContent: 'Yanıtla', disabled: true });
+  g.setAttribute('role', 'status'); k.append(h);
+  let kutu, sec = new Set(), ops = [], bitti = false;
+  if (q.o) {
+    if (q.c) k.append(el('p', { className: 's', textContent: 'Birden çok doğru yanıt olabilir.' }));
+    ops = q.o.map((t, j) => { const b = el('button', { className: 'o', type: 'button' }); b.append(el('b', { textContent: String.fromCharCode(65 + j) + ')' }), el('span', { textContent: t })); b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { if (q.c) sec.has(j) ? sec.delete(j) : sec.add(j); else sec = new Set([j]); ops.forEach((x, m) => x.setAttribute('aria-pressed', sec.has(m))); dugme.disabled = !sec.size; }; return b; });
+    k.append(...ops);
+  } else { kutu = el('input', { type: 'text', autocomplete: 'off' }); kutu.setAttribute('aria-label', 'Yanıtınız'); kutu.oninput = () => { dugme.disabled = !kutu.value.trim(); }; kutu.onkeydown = (e) => { if (e.key === 'Enter' && !dugme.disabled) dugme.click(); }; k.append(kutu); }
+  dugme.onclick = () => {
+    if (bitti) { i++; return ciz(); }
+    bitti = true;
+    const iyi = q.o ? sec.size === q.d.length && q.d.every((x) => sec.has(x)) : q.d.some((x) => sade(x) === sade(kutu.value));
+    ops.forEach((b, j) => { b.disabled = true; if (q.d.includes(j)) b.classList.add('d'); else if (sec.has(j)) b.classList.add('x'); });
+    if (kutu) kutu.readOnly = true;
+    if (iyi) puan++; else yanlis.push(q);
+    g.className = iyi ? 'd' : 'x'; g.textContent = iyi ? 'Doğru!' : 'Yanlış. Doğru yanıt: ' + dogru(q); if (q.a) g.append(el('span', { textContent: q.a }));
+    dugme.textContent = i + 1 < V.sorular.length ? 'Sonraki soru' : 'Sonucu gör';
+  };
+  k.append(g, dugme); if (i || puan || yanlis.length) h.focus();
+}
+const dogru = (q) => q.o ? q.d.map((x) => String.fromCharCode(65 + x) + ') ' + q.o[x]).join(', ') : q.d[0];
+function bitir(k) {
+  $('n').textContent = 'Bitti';
+  const b = el('button', { className: 'i', textContent: 'Yeniden başla' }); b.onclick = basla;
+  k.append(el('p', { className: 'puan', textContent: `${puan} / ${V.sorular.length}` }), el('p', { textContent: yanlis.length ? 'Tekrar bakılacak sorular:' : 'Hepsi doğru!' }));
+  if (yanlis.length) { const l = el('ul'); yanlis.forEach((q) => l.append(el('li', { textContent: `${q.s} (${dogru(q)})` }))); k.append(l); }
+  k.append(b);
+}
+basla();
+</script></html>

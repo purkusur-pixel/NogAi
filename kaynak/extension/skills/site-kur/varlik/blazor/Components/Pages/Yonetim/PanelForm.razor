@@ -1,0 +1,86 @@
+@page "/panel/{Yol}/yeni"
+@page "/panel/{Yol}/{No:long}"
+@rendermode InteractiveServer
+<PageTitle>@_t?.Bilgi.Ad</PageTitle>
+
+@if (_t is not null)
+{
+  <h1>@(No is null ? $"Yeni {_t.Bilgi.Ad}" : $"{_t.Bilgi.Ad} düzenle")</h1>
+  <form class="form" @onsubmit="Kaydet">
+    @foreach (var a in _t.Alanlar)
+    {
+      <div @key="a.Ad">
+        <label for="@a.Ad">@a.Etiket@(a.Zorunlu ? " *" : "")</label>
+        @if (a.Tur == AlanTuru.UzunMetin)
+        {
+          <textarea id="@a.Ad" @bind="_d[a.Ad]"></textarea>
+        }
+        else if (Secenekler(a) is { } liste)
+        {
+          <select id="@a.Ad" @bind="_d[a.Ad]">
+            <option value="">Seçin</option>
+            @foreach (var (deger, yazi) in liste)
+            {
+              <option value="@deger">@yazi</option>
+            }
+          </select>
+        }
+        else if (a.Tur == AlanTuru.EvetHayir)
+        {
+          <input type="checkbox" id="@a.Ad" checked="@(_d[a.Ad] == "1")" @onchange="e => Isaretle(a, e)">
+        }
+        else
+        {
+          <input id="@a.Ad" type="@Tip(a)" step="@(a.Tur == AlanTuru.Ondalik ? "0.01" : null)" @bind="_d[a.Ad]">
+        }
+        @if (_hatalar.TryGetValue(a.Ad, out var h))
+        {
+          <p class="uyari" role="alert">@h</p>
+        }
+      </div>
+    }
+    <div><button class="dugme">Kaydet</button> <a class="dugme ikincil" href="/panel/@Yol">Vazgeç</a></div>
+  </form>
+}
+
+@code {
+    [Parameter] public string Yol { get; set; } = "";
+    [Parameter] public long? No { get; set; }
+    Tablo? _t;
+    readonly Dictionary<string, string> _d = [], _hatalar = [];
+    readonly Dictionary<string, List<(string, string)>> _iliskiler = [];
+
+    void Isaretle(Alan a, ChangeEventArgs e) => _d[a.Ad] = e.Value is true ? "1" : "";
+    static string Tip(Alan a) => a.Tur switch { AlanTuru.Sayi or AlanTuru.Ondalik => "number", AlanTuru.Tarih => "date", _ => "text" };
+    IEnumerable<(string, string)>? Secenekler(Alan a) => a.Tur == AlanTuru.Iliski ? _iliskiler[a.Ad] : a.Secenekler?.Select(s => (s, s));
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Tablo.Bul(Yol) is not { } t) { Gezgin.NotFound(); return; }
+        await using var vt = await Fabrika.CreateDbContextAsync();
+        var kayit = No is null ? t.Yeni() : await vt.Kayitlar(t).FirstOrDefaultAsync(k => k.Id == No);
+        if (kayit is null) { Gezgin.NotFound(); return; }
+        foreach (var a in t.Alanlar)
+        {
+            _d[a.Ad] = No is null ? "" : a.Ham(kayit);
+            if (a.Iliski is not null && Tablo.Hepsi.First(x => x.Tip == a.Iliski.PropertyType) is var hedef)
+                _iliskiler[a.Ad] = [.. (await vt.Kayitlar(hedef).AsNoTracking().OrderByDescending(k => k.Id).ToListAsync()).Select(k => (k.Id.ToString(), k.ToString() ?? ""))];
+        }
+        _t = t;
+    }
+
+    async Task Kaydet()
+    {
+        _hatalar.Clear();
+        await using var vt = await Fabrika.CreateDbContextAsync();
+        var kayit = No is null ? _t!.Yeni() : await vt.Kayitlar(_t!).FirstOrDefaultAsync(k => k.Id == No);
+        if (kayit is null) { Gezgin.NavigateTo($"/panel/{Yol}"); return; }
+        foreach (var a in _t!.Alanlar)
+            if (a.Yaz(kayit, _d[a.Ad]) is { } h) _hatalar[a.Ad] = h;
+        if (_hatalar.Count > 0) return;
+        if (No is null) vt.Add(kayit);
+        try { await vt.SaveChangesAsync(); }
+        catch (DbUpdateException) { _hatalar[_t.Alanlar[0].Ad] = "Kaydedilemedi. Seçilen kayıtlar silinmiş olabilir; sayfayı yenileyin."; return; }
+        Gezgin.NavigateTo($"/panel/{Yol}");
+    }
+}

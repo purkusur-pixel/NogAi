@@ -1,0 +1,60 @@
+{
+  "surum": "1.2.0",
+  "baslik": "Gemini'ye sor",
+  "yazar": "NogAi",
+  "simge": "sparkle",
+  "gereksinimler": [],
+  "izinler": [
+    "ag"
+  ],
+  "ayarlar": [
+    {
+      "ad": "GEMINI_API_KEY",
+      "etiket": "Gemini API anahtarı",
+      "gizli": true,
+      "yardim": "aistudio.google.com/apikey adresinden alınır. Boşsa bilgisayarınızda kurulu Antigravity CLI kullanılır. Ücretsiz katmanda Google gönderilenleri ürünlerini geliştirmek için kullanır."
+    },
+    {
+      "ad": "GEMINI_MODEL",
+      "etiket": "API modeli",
+      "gizli": false,
+      "varsayilan": "gemini-flash-latest",
+      "yardim": "API anahtarıyla kullanılan model"
+    }
+  ],
+  "araclar": [
+    {
+      "ad": "gemini_sor",
+      "aciklama": "Gemini'ye sorar: API anahtarı varsa resmi API, yoksa kurulu Antigravity CLI ile. Yanıt kendiliğinden gelir.",
+      "dosya": "scripts/gemini.py",
+      "fonksiyon": "gemini_sor",
+      "sure": 1900,
+      "etki": [
+        "gonder"
+      ],
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "istek": {
+            "type": "string",
+            "description": "Gemini'ye yazılacak, kendi başına anlaşılır istek"
+          },
+          "dosyalar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eklenecek dosyalar; en çok 10, toplam 15 MB. Antigravity CLI yolunda yalnızca metin ve Word"
+          },
+          "devam": {
+            "type": "string",
+            "description": "Aynı sohbeti sürdürmek için önceki yanıtla dönen değer"
+          }
+        },
+        "required": [
+          "istek"
+        ]
+      }
+    }
+  ]
+}
