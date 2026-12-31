@@ -270,9 +270,9 @@
       "aciklama": "Yerel görsel modeli açılmadığında, 'Görsel motoru açılıyor' yazısında takıldığında, çok yavaş kaldığında veya bellek hatası verdiğinde nedeni bulur.",
       "yazar": "NogAi",
       "simge": "pulse",
-      "surum": "1.0.0",
-      "dosya": "paketler/motor-teshis-1.0.0.evrenskill",
-      "sha256": "96ac7b0224f612d49ce4d0e49d170caffbfc6368e60e195bc28adcb451d6b5fb"
+      "surum": "1.0.1",
+      "dosya": "paketler/motor-teshis-1.0.1.evrenskill",
+      "sha256": "2a1c6fc4ba1f05516e43302ee022c303fc7116a7075335098598f095df6d5cf5"
     },
     {
       "id": "ozgecmis-uyarla",
@@ -340,9 +340,9 @@
       "aciklama": "Kullanıcı bir web sitesi, web uygulaması, panel, API veya proje tarif edip 'kur, yap, çalıştır, ayağa kaldır' dediğinde aç. Tarifi çalışan projeye çevirir: arayüz, arka yüz, veritabanı ve yönetim panelini kurar, port seçip açar, dener. Blazor, Razor, Django, FastAPI, Flask, Express, statik; ayrıca Laravel, Next.js, Vue, Go gibi diğerleri. Var olan projeyi çalıştırma, sunucu veya masaüstü paketi yapma, pip, npm ve NuGet güvenlik açıklarını bulup güncelleme de buradadır.",
       "yazar": "NogAi",
       "simge": "globe",
-      "surum": "1.1.0",
-      "dosya": "paketler/site-kur-1.1.0.evrenskill",
-      "sha256": "64ea62120af606260e00063237eacd7a271f9024b21788dc48242c3552698bbc"
+      "surum": "1.1.1",
+      "dosya": "paketler/site-kur-1.1.1.evrenskill",
+      "sha256": "fbe0c693c41594d98009c711bf5ea1cae81fb36edd800be49e514ae63cbd6f75"
     },
     {
       "id": "slayt-olustur",
