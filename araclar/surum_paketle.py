@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -95,7 +96,26 @@ def kaynak_zip_uret() -> bytes:
     return buf.getvalue()
 
 
-def depo_paketle(fark_ozet: str) -> tuple[Path, str]:
+def fark_exe_uret(fark_zip: Path) -> tuple[Path | None, str]:
+    """1.19.x kurulu Windows istemcilerinin 1.20.0'ı görüp artımlı güncelleyebilmesi için küçük .exe köprüsü."""
+    csc = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
+    cs = KOK / "araclar/fark_exe.cs"
+    if not csc.exists() or not cs.exists():
+        return None, ""
+    hedef = KOK / f"NogAiStudio-Guncelleme-1.19.0-{SURUM}.exe"
+    subprocess.run([
+        str(csc), "/nologo", "/optimize+", "/target:winexe",
+        f"/out:{hedef}",
+        "/r:System.IO.Compression.dll",
+        f"/res:{fark_zip},fark.zip",
+        str(cs),
+    ], check=True)
+    ozet = sha256_bytes(hedef.read_bytes())
+    print(f"[tamam] {hedef.name}: {hedef.stat().st_size:,} bayt | sha256={ozet}")
+    return hedef, ozet
+
+
+def depo_paketle(fark_ozet: str, exe_ad: str = "", exe_ozet: str = "") -> tuple[Path, str]:
     eski_zip = KOK / "NogAi-depo.zip"
     onceki: dict[str, list[str]] = {}
     if eski_zip.exists():
@@ -119,6 +139,11 @@ def depo_paketle(fark_ozet: str) -> tuple[Path, str]:
         "dosya": f"https://github.com/{DEPO}/releases/download/{ETIKET}/NogAiStudio-Fark-{SURUM}.zip",
         "sha256": fark_ozet,
     }
+    if exe_ad and exe_ozet:
+        win_url = f"https://github.com/{DEPO}/releases/download/{ETIKET}/{exe_ad}"
+        uyg["dosya"] = win_url
+        uyg["sha256"] = exe_ozet
+        uyg.setdefault("dosyalar", {})["win32-x64"] = {"dosya": win_url, "sha256": exe_ozet}
     (KOK / "uygulama.json").write_text(json.dumps(uyg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Depo dosyalarını topla (git-tracked depo dosyaları + yeni kaynak.zip)
@@ -135,6 +160,7 @@ def depo_paketle(fark_ozet: str) -> tuple[Path, str]:
         "araclar/katalog.py",
         "araclar/surum_paketle.py",
         "simge.png",
+        "uygulama.json",
     ]
     for klasor in ("gorseller", "paketler"):
         d = KOK / klasor
@@ -157,28 +183,26 @@ def depo_paketle(fark_ozet: str) -> tuple[Path, str]:
     return hedef, ozet
 
 
-def bat_guncelle(depo_ozet: str, fark_ozet: str) -> None:
+def bat_guncelle(depo_ozet: str, fark_ozet: str, exe_ad: str = "", exe_ozet: str = "") -> None:
     bat_yol = KOK / "NogAi-Yukle.bat"
     metin = bat_yol.read_text(encoding="utf-8")
     metin = re.sub(r"\$Depo = '[^']+'; \$Surum = '[^']+'; \$Etiket = \"v\$Surum\"",
                    f"$Depo = '{DEPO}'; $Surum = '{SURUM}'; $Etiket = \"v$Surum\"", metin)
     metin = re.sub(r"\$ZipOzet = '[0-9a-f]{64}'", f"$ZipOzet = '{depo_ozet}'", metin)
 
-    # Kurulum tablosu: Artımlı fark paketi zorunlu; tam kurulum dosyaları varsa (opsiyonel) ayrıca yüklenir.
-    yeni_kurulum = f"""$Kurulum = [ordered]@{{
-  'NogAiStudio-Fark-{SURUM}.zip' = '{fark_ozet}'
-}}"""
+    satirlar = [f"  'NogAiStudio-Fark-{SURUM}.zip' = '{fark_ozet}'"]
+    if exe_ad and exe_ozet:
+        satirlar.append(f"  '{exe_ad}' = '{exe_ozet}'")
+    yeni_kurulum = "$Kurulum = [ordered]@{\n" + "\n".join(satirlar) + "\n}"
     metin = re.sub(r"\$Kurulum = \[ordered\]@\{[\s\S]*?\}", yeni_kurulum, metin, count=1)
-    metin = metin.replace(
-        "Baslik '4/5  Kurulum dosyaları (toplam yaklaşık 2,2 GB, pencereyi kapatmayın)'",
-        f"Baslik '4/5  Sürüm {SURUM} artımlı güncelleme paketi (NogAiStudio-Fark-{SURUM}.zip)'",
-    )
     bat_yol.write_text(metin, encoding="utf-8")
     print(f"[tamam] NogAi-Yukle.bat v{SURUM} için güncellendi.")
 
 
 if __name__ == "__main__":
     sunucu_paketle()
-    _, fark_ozet = fark_paketle()
-    _, depo_ozet = depo_paketle(fark_ozet)
-    bat_guncelle(depo_ozet, fark_ozet)
+    fark_zip, fark_ozet = fark_paketle()
+    exe_yol, exe_ozet = fark_exe_uret(fark_zip)
+    exe_ad = exe_yol.name if exe_yol else ""
+    _, depo_ozet = depo_paketle(fark_ozet, exe_ad, exe_ozet)
+    bat_guncelle(depo_ozet, fark_ozet, exe_ad, exe_ozet)

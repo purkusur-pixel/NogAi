@@ -34,6 +34,11 @@ jobs:
           dosyalar = {}
           for platform, ad in adlar.items():
               f = Path("/tmp/surum") / ad
+              if not f.exists() and platform == "win32-x64":
+                  adaylar = sorted(Path("/tmp/surum").glob(f"NogAiStudio-Guncelleme-*-{surum}.exe"))
+                  if adaylar:
+                      f = adaylar[0]
+                      ad = f.name
               if f.exists():
                   with f.open("rb") as d:
                       ozet = hashlib.file_digest(d, "sha256").hexdigest()
