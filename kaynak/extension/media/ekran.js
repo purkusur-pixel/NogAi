@@ -57,14 +57,30 @@ window.projeCiz = () => {
   oturumlar.replaceChildren(...(l.length ? l : [el('div', { sinif: 'bilgi', style: 'padding:8px 10px' }, 'Eşleşen sohbet yok.')]));
 };
 
-/** Üst satır: proje / sohbet adı, sağda menü, dosyalar ve terminal. */
-const ustDugme = el('span', { sinif: 'ustDugme' }); ust.append(ustDugme);
+/** Üst satır: proje / sohbet adı, telefon eşleşme uyarısı (varsa), sağda menü, dosyalar ve terminal. */
+const telUyari = el('div', { sinif: 'telUyari', hidden: true, role: 'status' });
+const ustDugme = el('span', { sinif: 'ustDugme' }); ust.append(telUyari, ustDugme);
 function ustCiz() {
   yol.replaceChildren(el('button', { title: 'Sohbete dön', onclick: () => git('sohbet') }, G.klasor || ''), (sayfa !== 'sohbet' || G.baslik) ? ' / ' : '');
   baslik.textContent = sayfa === 'sohbet' ? G.baslik || '' : SAYFA[sayfa][1];
+  const t = G.telefon;
+  telUyari.hidden = !t?.esli;
+  if (t?.esli) {
+    telUyari.classList.toggle('bagli', !!t.bagli);
+    const etiket = t.bagli
+      ? `Bu NogAi telefon tarafından da kontrol ediliyor${t.cihaz ? ` (${t.cihaz})` : ''}`
+      : 'Bu NogAi bir telefonla eşli (uzaktan kontrol açık)';
+    telUyari.replaceChildren(
+      simge('device-mobile'),
+      el('span', { title: etiket }, etiket),
+      el('button', { sinif: 'telKopar', title: 'Kendi eşleşmeniz değilse telefon bağlantısını hemen koparın', onclick: () => y('telefonKopar') }, 'Bağlantıyı Kopar'),
+      dugme('settings-gear', 'Telefon (P2P) ayarları', () => y('ayarlar', { bolum: 'telefon' }))
+    );
+  }
   const dosya = dugme('files', 'Dosyalar', () => git(sayfa === 'dosyalar' ? 'sohbet' : 'dosyalar')); dosya.setAttribute('aria-pressed', String(sayfa === 'dosyalar'));
   ustDugme.replaceChildren(dugme('kebab-vertical', 'Sohbet menüsü', () => y('sohbetMenu', { id: G.id, kipler: true })), dugme('terminal', 'Terminal', () => cagir('terminal')), dosya);
 }
+window.ustCiz = ustCiz;
 function git(k) {
   if (k !== sayfa) document.body.classList.remove('onizde');
   sayfa = k;

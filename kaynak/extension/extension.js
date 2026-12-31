@@ -17,6 +17,7 @@ const { Git } = require('./lib/git');
 const { Depolar } = require('./lib/depo');
 const llm = require('./lib/llm');
 const masaustu = require('./lib/masaustupanel');
+const { TelefonSenkron } = require('./lib/telefon');
 
 async function activate(context) {
   const depo = context.globalStorageUri.fsPath;
@@ -53,15 +54,27 @@ async function activate(context) {
     context.globalState.update('notSurumu', surum);
     if (!ayarlar.ilk) vscode.window.showInformationMessage(`NogAi Studio ${surum} kuruldu.`, 'Yenilikleri gör').then((x) => x && panel.goster('guncelleme'));
   }
-  const site = (o.site = new Site({ ayarlar, surum: context.extension.packageJSON.version, uygulamaKoku: vscode.env.appRoot, depolar }));
+  const site = (o.site = new Site({ ayarlar, surum: context.extension.packageJSON.version, uygulamaKoku: vscode.env.appRoot, eklentiKoku: context.extensionPath, depolar }));
   o.guncelle = async () => {
     const u = site.uygulama;
     if (!u) throw new Error('Yeni sürüm yok.');
-    if (await vscode.window.showInformationMessage(`NogAi Studio ${u.surum} kurulsun mu?`, { modal: true, detail: `${u.notlar ? u.notlar + '\n\n' : ''}${u.kucuk ? 'Yalnızca değişen dosyalar iner. ' : ''}İndirilen dosya doğrulanır, uygulama kapanır ve yeni sürüm kurulur. Ayarlarınız, anahtarlarınız, sohbetleriniz ve skill'leriniz korunur.` }, 'Güncelleme al') !== 'Güncelleme al') return;
-    await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, cancellable: true, title: `NogAi Studio ${u.surum} indiriliyor` }, async (pr, iptal) => {
+    const artimli = !!u.fark;
+    if (await vscode.window.showInformationMessage(`NogAi Studio ${u.surum} kurulsun mu?`, { modal: true, detail: `${u.notlar ? u.notlar + '\n\n' : ''}${artimli ? 'Yalnızca değişen dosyalar yerinde güncellenir; tüm proje silinip yeniden yüklenmez. ' : u.kucuk ? 'Yalnızca değişen dosyalar iner. ' : ''}İndirilen dosya doğrulanır ve yeni sürüm etkinleşir. Ayarlarınız, anahtarlarınız, sohbetleriniz ve skill\'leriniz korunur.` }, 'Güncelleme al') !== 'Güncelleme al') return;
+    await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, cancellable: true, title: `NogAi Studio ${u.surum} güncelleniyor` }, async (pr, iptal) => {
       const k = new AbortController(); iptal.onCancellationRequested(() => k.abort());
       let son = 0;
-      const f = await site.guncellemeIndir((n, boy) => { const y = boy ? (n / boy) * 100 : 0; if (y - son >= 1) { pr.report({ increment: y - son, message: `%${Math.round(y)}` }); son = y; } }, k.signal).catch((e) => { if (!k.signal.aborted) throw e; });
+      const ilerle = (n, boy) => { const y = boy ? (n / boy) * 100 : 0; if (y - son >= 1) { pr.report({ increment: y - son, message: `%${Math.round(y)}` }); son = y; } };
+      if (artimli) {
+        const res = await site.artimliGuncelle(ilerle, k.signal).catch((e) => { if (k.signal.aborted) return null; if (!u.dosya) throw e; return null; });
+        if (k.signal.aborted) return;
+        if (res?.artimli) {
+          vscode.window.showInformationMessage(`NogAi Studio ${u.surum} hazır: yalnızca ${res.degisen} değişen dosya güncellendi (${res.atlanan} dosya yerinde kaldı). Pencere yenileniyor…`);
+          setTimeout(() => vscode.commands.executeCommand('workbench.action.reloadWindow'), 1200);
+          return;
+        }
+      }
+      son = 0;
+      const f = await site.guncellemeIndir(ilerle, k.signal).catch((e) => { if (!k.signal.aborted) throw e; });
       if (!f) return;
       pr.report({ message: 'Kuruluyor' }); await site.kur(f); vscode.commands.executeCommand('workbench.action.quit');
     });
@@ -73,6 +86,9 @@ async function activate(context) {
   o.masaustu = masaustu.kur(o);
   context.subscriptions.push({ dispose: () => o.masaustu.durdur() });
   if (ayarlar.v.masaustu?.acik) o.masaustu.baslat().catch((e) => vscode.window.showErrorMessage(`Claude Desktop bağlantısı açılamadı: ${e.message}`));
+  o.telefon = new TelefonSenkron(o);
+  context.subscriptions.push({ dispose: () => o.telefon.dispose() });
+  o.telefon.baslat().catch(() => {});
   o.eklentiKur = async (kimlik) => {
     try { await vscode.commands.executeCommand('workbench.extensions.installExtension', kimlik); } catch (e) { throw new Error(`${kimlik} kurulamadı: ${e.message}`); }
   };

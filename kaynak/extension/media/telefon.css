@@ -1,0 +1,12 @@
+/* Ayarlar > Telefon (P2P) sayfası */
+.telKart { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; background: var(--vscode-sideBar-background); border: 1px solid var(--cizgi); border-radius: 12px; padding: 18px; margin: 14px 0; }
+.telQr { background: #fff; padding: 10px; border-radius: 10px; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
+.telQr img { width: 200px; height: 200px; display: block; image-rendering: pixelated; }
+.telQr small { color: #333; font-size: 11px; font-weight: 600; }
+.telRozet { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+.telRozet.bagli { background: rgba(116, 201, 145, .18); color: #74c991; border: 1px solid rgba(116, 201, 145, .45); }
+.telRozet.esli { background: rgba(229, 181, 103, .16); color: #e5b567; border: 1px solid rgba(229, 181, 103, .4); }
+.telRozet.yok { background: var(--ustune); color: var(--soluk); border: 1px solid var(--cizgi); }
+.telTehlike { background: rgba(220, 53, 69, .18) !important; color: #ff8a80 !important; border-color: rgba(239, 83, 80, .5) !important; }
+.telTehlike:hover { background: #dc3545 !important; color: #fff !important; }
+@media (max-width: 680px) { .telKart { grid-template-columns: 1fr; } }

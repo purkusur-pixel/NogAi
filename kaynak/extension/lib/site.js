@@ -17,14 +17,17 @@ const DOSYA = {
 };
 /** Yalnızca değişen dosyaları taşıyan Windows paketi: NogAiStudio-Guncelleme-<en eski sürüm>-<yeni sürüm>.exe */
 const KUCUK = /^NogAiStudio-Guncelleme-(\d+\.\d+\.\d+)-(\d+\.\d+\.\d+)\.exe$/;
+/** Tüm platformlarda yalnızca değişen eklenti/uygulama dosyalarını güncelleyen artımlı paket: NogAiStudio-Fark-<surum>.zip */
+const FARK = /^NogAiStudio-Fark-(\d+\.\d+\.\d+)\.zip$/;
 const ozetOku = (f) => /^sha256:([0-9a-f]{64})$/i.exec(f?.digest || '')?.[1] || '';
 /** Küçük paket kurulu dosyalara uymazsa kurulum bu dosyaya sürümünü yazar; o sürüm tam paketle kurulur. Sonraki sürümde yine küçük paket denenir. */
 const tamGerek = (surum) => { try { return fs.readFileSync(path.join(process.env.LOCALAPPDATA || '-', 'EvrenStudio', 'tam-kurulum'), 'utf16le').replace('\uFEFF', '').split(/\r?\n/)[0] === surum; } catch { return false; } };
+const dosyaSha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
 
 class Site {
-  /** @param uygulamaKoku vscode.env.appRoot; Mac'te değişecek .app buradan bulunur. depolar: özel depo için bağlı GitHub hesabı. */
-  constructor({ ayarlar, surum, platform = `${process.platform}-${process.arch}`, uygulamaKoku = '', depolar = null }) { Object.assign(this, { ayarlar, surum, platform, uygulamaKoku, depolar }); this.uygulama = null; this.baskaPlatform = ''; this.yenilik = { yeni: [], guncelle: [] }; }
+  /** @param uygulamaKoku vscode.env.appRoot; Mac'te değişecek .app buradan bulunur. eklentiKoku: artımlı güncellemede yalnızca değişen dosyaların yazılacağı klasör. */
+  constructor({ ayarlar, surum, platform = `${process.platform}-${process.arch}`, uygulamaKoku = '', eklentiKoku = '', depolar = null }) { Object.assign(this, { ayarlar, surum, platform, uygulamaKoku, eklentiKoku, depolar }); this.uygulama = null; this.baskaPlatform = ''; this.yenilik = { yeni: [], guncelle: [] }; }
 
   /** Kaynak: GitHub deposu (kullanici/depo veya adresi) ya da https sitesi. Boşsa null. */
   kaynak() {
@@ -67,7 +70,9 @@ class Site {
       if (!surum) return null;
       const f = (j.assets || []).find((x) => x.name === DOSYA[this.platform]?.(surum) && x.state === 'uploaded'), sha256 = ozetOku(f);
       const kucuk = this.platform !== 'win32-x64' ? [] : (j.assets || []).map((x) => ({ x, m: KUCUK.exec(x.name) })).filter(({ x, m }) => m && m[2] === surum && x.state === 'uploaded' && ozetOku(x)).map(({ x, m }) => ({ taban: m[1], dosya: x.url, sha256: ozetOku(x) }));
-      return { surum, dosya: sha256 ? f.url : '', sha256, kucuk, notlar: String(j.body || '') };
+      const farkAsset = (j.assets || []).find((x) => { const m = FARK.exec(x.name); return m && m[1] === surum && x.state === 'uploaded' && ozetOku(x); });
+      const fark = farkAsset ? { dosya: farkAsset.url, sha256: ozetOku(farkAsset) } : null;
+      return { surum, dosya: sha256 ? f.url : '', sha256, kucuk, fark, notlar: String(j.body || '') };
     } catch { return null; }
   }
 
@@ -75,7 +80,8 @@ class Site {
   kataloktan(u) {
     if (!u?.surum) return null;
     const p = u.dosyalar?.[this.platform] || (this.platform.startsWith('win32') ? u : null), iyi = p?.dosya && /^[0-9a-f]{64}$/i.test(p.sha256 || '');
-    return { surum: String(u.surum).slice(0, 20), dosya: iyi ? String(p.dosya) : '', sha256: iyi ? p.sha256 : '', notlar: String(u.notlar || '') };
+    const f = u.fark && u.fark.dosya && /^[0-9a-f]{64}$/i.test(u.fark.sha256 || '') ? { dosya: String(u.fark.dosya), sha256: u.fark.sha256.toLowerCase() } : null;
+    return { surum: String(u.surum).slice(0, 20), dosya: iyi ? String(p.dosya) : '', sha256: iyi ? p.sha256 : '', fark: f, notlar: String(u.notlar || '') };
   }
 
   /** Katalog yoksa null döner. */
@@ -118,12 +124,13 @@ class Site {
   async denetle() {
     const [k, r] = await Promise.all([this.katalog(), this.sonSurum()]), l = [this.kataloktan(k?.uygulama), r].filter(Boolean);
     this.uygulama = null; this.baskaPlatform = '';
-    const u = l.filter((x) => x.dosya).reduce((a, b) => (!a || yeniMi(b.surum, a.surum) ? b : a), null);
+    const u = l.filter((x) => x.dosya || x.fark).reduce((a, b) => (!a || yeniMi(b.surum, a.surum) ? b : a), null);
     if (u && yeniMi(u.surum, this.surum)) {
       const kucuk = l.flatMap((x) => (x.surum === u.surum && x.kucuk) || []).find((x) => !yeniMi(x.taban, this.surum));
-      this.uygulama = { ...u, kucuk, sha256: u.sha256.toLowerCase(), notlar: u.notlar.slice(0, 2000) }; return 'var';
+      const fark = l.find((x) => x.surum === u.surum && x.fark)?.fark || u.fark || null;
+      this.uygulama = { ...u, kucuk, fark, sha256: (u.sha256 || '').toLowerCase(), notlar: u.notlar.slice(0, 2000) }; return 'var';
     }
-    this.baskaPlatform = l.find((x) => !x.dosya && yeniMi(x.surum, this.surum))?.surum || '';
+    this.baskaPlatform = l.find((x) => !x.dosya && !x.fark && yeniMi(x.surum, this.surum))?.surum || '';
     return this.baskaPlatform ? 'dosyayok' : u ? 'guncel' : 'yok';
   }
 
@@ -138,6 +145,67 @@ class Site {
     await dosya.close();
     if (ozet.digest('hex') !== String(sha256).toLowerCase()) { fs.rmSync(d, { recursive: true, force: true }); throw new Error('İndirilen dosya katalogdaki özetle uyuşmuyor. Dosya silindi, hiçbir şey kurulmadı.'); }
     return f;
+  }
+
+  /**
+   * Dosya bazlı artımlı güncelleme: tüm projeyi/kurulumu silmeden yalnızca SHA-256 özeti değişen veya yeni eklenen dosyaları yazar.
+   * Yazma izni yoksa veya fark paketi yoksa null döner (tam/küçük kurulum yedeğine geçilir).
+   */
+  async artimliGuncelle(ilerleme, sinyal) {
+    const f = this.uygulama?.fark;
+    if (!f || !this.eklentiKoku) return null;
+    try { fs.accessSync(this.eklentiKoku, fs.constants.W_OK); } catch { return null; }
+    const zipYol = await this.indir(f.dosya, f.sha256, `NogAiStudio-Fark-${this.uygulama.surum.replace(/[^\w.-]/g, '')}.zip`, ilerleme, sinyal);
+    const gecici = path.dirname(zipYol), acilan = path.join(gecici, 'acilan'), yedek = path.join(gecici, 'yedek');
+    fs.mkdirSync(acilan, { recursive: true }); fs.mkdirSync(yedek, { recursive: true });
+    const yazilan = [], eklenen = [];
+    try {
+      const r = this.platform.startsWith('win32')
+        ? await calistir('powershell.exe', ['-NoLogo', '-NoProfile', '-Command', `Expand-Archive -LiteralPath '${zipYol.replace(/'/g, "''")}' -DestinationPath '${acilan.replace(/'/g, "''")}' -Force`])
+        : await calistir('unzip', ['-oq', zipYol, '-d', acilan]);
+      if (r.kod !== 0) throw new Error('Artımlı güncelleme paketi açılamadı.');
+      const manifest = JSON.parse(fs.readFileSync(path.join(acilan, 'manifest.json'), 'utf8'));
+      const dosyalar = manifest.dosyalar || {}, silinen = Array.isArray(manifest.silinen) ? manifest.silinen : [];
+      const kok = path.resolve(this.eklentiKoku);
+      const guvenli = (goreli) => {
+        const g = String(goreli || '').replace(/\\/g, '/').replace(/^\/+/, '');
+        if (!g || g.includes('..') || path.isAbsolute(g)) throw new Error(`Geçersiz dosya yolu: ${goreli}`);
+        const hedef = path.resolve(kok, g);
+        if (!hedef.startsWith(kok + path.sep)) throw new Error(`Klasör dışına yazma engellendi: ${goreli}`);
+        return { g, hedef };
+      };
+      let degisen = 0, atlanan = 0, silinenSay = 0;
+      for (const [goreli, beklenenSha] of Object.entries(dosyalar)) {
+        const { g, hedef } = guvenli(goreli);
+        const kaynak = path.join(acilan, 'dosyalar', ...g.split('/'));
+        if (!fs.existsSync(kaynak)) throw new Error(`Pakette eksik dosya: ${g}`);
+        if (dosyaSha(kaynak) !== String(beklenenSha).toLowerCase()) throw new Error(`Dosya özeti uyuşmuyor: ${g}`);
+        if (fs.existsSync(hedef) && dosyaSha(hedef) === String(beklenenSha).toLowerCase()) { atlanan++; continue; }
+        fs.mkdirSync(path.dirname(hedef), { recursive: true });
+        if (fs.existsSync(hedef)) {
+          const ydk = path.join(yedek, ...g.split('/'));
+          fs.mkdirSync(path.dirname(ydk), { recursive: true });
+          fs.copyFileSync(hedef, ydk);
+          yazilan.push([hedef, ydk]);
+        } else {
+          eklenen.push(hedef);
+        }
+        fs.copyFileSync(kaynak, hedef);
+        degisen++;
+      }
+      for (const goreli of silinen) {
+        const { hedef } = guvenli(goreli);
+        if (fs.existsSync(hedef)) { fs.rmSync(hedef, { force: true }); silinenSay++; }
+      }
+      return { artimli: true, degisen, atlanan, silinen: silinenSay };
+    } catch (e) {
+      // Yarıda kalırsa değiştirilen dosyaları geri al
+      for (const [hedef, ydk] of yazilan) try { fs.copyFileSync(ydk, hedef); } catch { /* yoksay */ }
+      for (const hedef of eklenen) try { fs.rmSync(hedef, { force: true }); } catch { /* yoksay */ }
+      throw e;
+    } finally {
+      fs.rmSync(gecici, { recursive: true, force: true });
+    }
   }
 
   async guncellemeIndir(ilerleme, sinyal) {

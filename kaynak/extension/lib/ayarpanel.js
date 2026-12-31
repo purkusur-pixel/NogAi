@@ -22,7 +22,7 @@ class AyarPaneli {
     this.p = vscode.window.createWebviewPanel('evren.ayarlar', 'NogAi Ayarları', vscode.ViewColumn.One,
       { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(this.o.context.extensionUri, 'media')] });
     this.p.iconPath = vscode.Uri.joinPath(this.o.context.extensionUri, 'media', 'logo.svg');
-    this.p.webview.html = sayfa(this.p.webview, this.o.context.extensionUri, 'ayarlar', '', ['gorselmodel', 'depo', 'masaustu']);
+    this.p.webview.html = sayfa(this.p.webview, this.o.context.extensionUri, 'ayarlar', '', ['gorselmodel', 'depo', 'masaustu', 'telefon']);
     this.p.onDidDispose(() => { this.p = null; this.acildi = false; this.bekleyen = null; });
     this.p.webview.onDidReceiveMessage(async (m) => {
       if (m.t === 'baglanti' && /^https:\/\//.test(m.adres)) return vscode.env.openExternal(vscode.Uri.parse(m.adres));
@@ -57,6 +57,7 @@ class AyarPaneli {
       skiller: this.o.skiller.liste.map((s) => ({ id: s.id, baslik: s.baslik, aciklama: s.aciklama, simge: s.simge, surum: s.surum, yazar: s.yazar, hazir: s.hazir, asil: s.asil || '', etkin: s.etkin, hata: s.hata, istegeBagli: s.istegeBagli, kurulum: s.kurulum })),
       yenilik: { yeni: this.o.site.yenilik.yeni.length, guncelle: this.o.site.yenilik.guncelle.length },
       depo: require('./depopanel').ozet(this.o),
+      telefon: this.o.telefon?.durumBilgisi() || { esli: false, bagli: false },
       tema: ((c) => (c.get('window.autoDetectColorScheme') ? 'sistem' : ({ 'Evren Koyu': 'koyu', 'Evren Açık': 'acik' })[c.get('workbench.colorTheme')] || 'baska'))(vscode.workspace.getConfiguration()), surum: this.o.context.extension.packageJSON.version,
     };
   }
@@ -533,6 +534,50 @@ const YONTEM = {
     const m = /\{[\s\S]*\}/.exec(y);
     if (!m) throw new Error('Model beklenen biçimde yanıt vermedi. Yeniden deneyin.');
     return JSON.parse(m[0]);
+  },
+  async telefonYeni() {
+    await this.o.telefon.yeniEslesme();
+    this.tazele();
+    return 'Yeni 256-bit karekod oluşturuldu. Telefonunuzdan okutun.';
+  },
+  async telefonKopar() {
+    const onay = await vscode.window.showWarningMessage(
+      'Telefon eşleşmesi koparılsın mı?',
+      { modal: true, detail: '256-bit anahtar bu bilgisayardan kalıcı olarak silinir ve bağlı telefon anında çıkarılır.' },
+      'Eşleşmeyi Kopar'
+    );
+    if (onay !== 'Eşleşmeyi Kopar') return '';
+    await this.o.telefon.kopar();
+    this.tazele();
+    return 'Telefon eşleşmesi koparıldı.';
+  },
+  async telefonAyar({ sunucu, kopru }) {
+    const ek = {};
+    if (typeof sunucu === 'string') {
+      const s = sunucu.trim().replace(/\/+$/, '');
+      if (s && !/^https:\/\//i.test(s) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(s)) throw new Error('Sunucu adresi https:// ile başlamalı.');
+      ek.sunucu = s || 'https://nogai.com.tr';
+    }
+    if (typeof kopru === 'boolean') ek.kopru = kopru;
+    this.o.telefon.ayarYaz(ek);
+    if (this.o.telefon.anahtar && !this.o.telefon.bagli) this.o.telefon.baglan();
+    this.tazele();
+  },
+  async telefonAnahtarIndir() {
+    const d = this.o.telefon.durumBilgisi();
+    if (!d.anahtarB64) throw new Error('Önce karekod oluşturun.');
+    const u = await vscode.window.showSaveDialog({ defaultUri: vscode.Uri.file(path.join(this.o.kok(), 'nogai-telefon.key')), filters: { 'NogAi 256-bit Anahtar': ['key'] }, saveLabel: 'Kaydet' });
+    if (!u) return '';
+    fs.writeFileSync(u.fsPath, d.anahtarB64 + '\n', { mode: 0o600 });
+    return '256-bit .key dosyası kaydedildi. Bu dosyayı yalnızca kendi telefonunuzla paylaşın.';
+  },
+  async telefonAnahtarYukle() {
+    const l = await vscode.window.showOpenDialog({ canSelectMany: false, filters: { 'NogAi Anahtar': ['key', 'txt'] }, openLabel: 'Yükle' });
+    if (!l?.length) return '';
+    const metin = fs.readFileSync(l[0].fsPath, 'utf8').trim();
+    await this.o.telefon.anahtarYukle(metin);
+    this.tazele();
+    return '256-bit anahtar yüklendi ve bağlantı başlatıldı.';
   },
 };
 

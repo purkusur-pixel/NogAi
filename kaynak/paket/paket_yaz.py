@@ -3,7 +3,7 @@ from pathlib import Path
 K=Path(sys.argv[1])
 c=lambda ad,t,ic=None:{"command":"evren."+ad,"title":t,"category":"NogAi",**({"icon":f"$({ic})"} if ic else {})}
 P={
-"name":"evren-ajan","displayName":"NogAi Ajan","description":"NogAi Studio ajanı, skill yöneticisi ve belge arama.","version":"1.19.4","publisher":"evren","license":"MIT","private":True,
+"name":"evren-ajan","displayName":"NogAi Ajan","description":"NogAi Studio ajanı, skill yöneticisi ve belge arama.","version":"1.20.0","publisher":"evren","license":"MIT","private":True,
 "engines":{"vscode":"^1.106.0"},"main":"./extension.js","activationEvents":["*"],"extensionKind":["ui"],
 "capabilities":{"untrustedWorkspaces":{"supported":"limited","description":"Ajan dosya değiştirip komut çalıştırabildiği için yalnızca güvenilen klasörlerde çalışır; ajan ekranı her klasörde açılır."},"virtualWorkspaces":False},
 "contributes":{

@@ -77,7 +77,7 @@ class Sohbet {
     p.iconPath = vscode.Uri.joinPath(this.o.context.extensionUri, 'media', 'logo.svg');
     // Yanlışlıkla kapatılırsa kendiliğinden geri gelir.
     p.onDidDispose(() => { this.yonetici = null; setTimeout(() => { if (!this.yonetici) this.yoneticiAc(); }, 100); });
-    this.bagla(p.webview, p, 'genis', ['ekran']);
+    this.bagla(p.webview, p, 'genis', ['ekran', 'telefon_rtc']);
   }
 
   bagla(w, sahip, sinif, ek) {
@@ -92,6 +92,7 @@ class Sohbet {
     // Başka sohbet okunurken çalışan sohbetin parçaları ekrana karışmaz; dönülünce tamamı gelir.
     if (this.bakilan && ['oge', 'plan', 'kuyruk'].includes(m.t)) return m.t === 'oge' && this.gonder({ t: 'calisan', calisan: this.calisan() }, yalniz);
     for (const w of yalniz ? [yalniz] : this.gorunumler) w.postMessage(m);
+    if (!yalniz) this.o.telefon?.yansit(m);
   }
 
   /** Başka sohbet okunurken arka planda süren iş. */
@@ -104,6 +105,7 @@ class Sohbet {
       oturumlar: this.liste(), projeler: this.projeListe(), hazir: await a.hazirMi(), saglayici: s.ad, model: s.model, modeller: s.yerel ? s.modeller : ['otomatik', ...a.ozeller(s.id), ...s.modeller], yerel: !!s.yerel && !s.kaldirildi, yer: a.yerelde ? 'yerel' : 'api', kip: a.v.kip, onayKipi: a.v.onayKipi, calisma: a.v.calisma, turbo: this.turbo, yeniSurum: this.o.site.uygulama?.surum || '', yeniSkill: this.o.site.yenilik.guncelle.length + this.o.site.yenilik.yeni.length, guvenli: vscode.workspace.isTrusted,
       klasor: path.basename(this.o.kok()), skiller: this.o.skiller.etkinler().map((x) => ({ id: x.id, baslik: x.baslik, simge: x.simge })),
       ornekler: g.ogeler.length ? [] : this.o.skiller.etkinler().flatMap((x) => x.ornekler.map((o) => ({ ...o, kategori: o.kategori || x.baslik }))),
+      telefon: this.o.telefon?.ozet() || { esli: false, bagli: false },
     }, w);
   }
 
@@ -231,6 +233,23 @@ class Sohbet {
         if (!e) throw new Error('Önce düzenleyicide bir dosya açın.');
         return e.edit((x) => x.replace(e.selection, m.metin));
       }
+      case 'taslak': return this.o.telefon?.taslakYay(m.metin);
+      case 'telefonKopar': {
+        if (!this.o.telefon?.anahtar) return;
+        const onay = await vscode.window.showWarningMessage(
+          'Telefon eşleşmesi koparılsın mı?',
+          { modal: true, detail: '256-bit telefon anahtarı bu bilgisayardan kalıcı olarak silinir ve aktif telefon bağlantısı anında kesilir. Kendi eşleşmeniz değilse hemen koparın.' },
+          'Bağlantıyı Kopar'
+        );
+        if (onay === 'Bağlantıyı Kopar') await this.o.telefon.kopar();
+        return;
+      }
+      case 'rtcTeklif':
+      case 'rtcIceYerel':
+      case 'rtcAcildi':
+      case 'rtcKapandi':
+      case 'rtcVeri':
+        return this.o.telefon?.rtcOlay(m);
     }
   }
 

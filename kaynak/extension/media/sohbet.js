@@ -71,7 +71,12 @@ function yollaCiz() {
   yolla.title = dur ? 'Durdur' : G.mesgul ? 'Sıraya ekle' : 'Gönder'; yolla.setAttribute('aria-label', yolla.title);
   yolla.disabled = !dur && !yazi.value.trim() && !ekler.length;
 }
-yazi.addEventListener('input', boyla);
+let taslakZaman = null;
+yazi.addEventListener('input', () => {
+  boyla();
+  clearTimeout(taslakZaman);
+  taslakZaman = setTimeout(() => y('taslak', { metin: yazi.value }), 120);
+});
 yazi.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); gonder(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gecmisAcik) { gecmisAcik = false; oturumCiz(); } });
 
@@ -233,6 +238,8 @@ addEventListener('message', ({ data: m }) => {
   else if (m.t === 'kuyruk') { G.kuyruk = m.kuyruk; kuyrukCiz(); }
   else if (m.t === 'ekler') { for (const e of m.ekler) if (!ekler.some((x) => x.yol === e.yol)) ekler.push(e); ekCiz(); yazi.focus(); }
   else if (m.t === 'alinti') { yazi.value += (yazi.value && !yazi.value.endsWith('\n') ? '\n' : '') + m.metin; boyla(); yazi.focus(); }
+  else if (m.t === 'taslak') { if (yazi.value !== String(m.metin || '')) { yazi.value = String(m.metin || ''); boyla(); } }
+  else if (m.t === 'telefonDurum') { G.telefon = m.telefon; window.ustCiz?.(); }
   else if (m.t === 'odak') yazi.focus();
 });
 if (!genis) y('hazir');        // ajan ekranında ekran.js yüklendikten sonra istenir
