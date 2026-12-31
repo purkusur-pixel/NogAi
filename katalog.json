@@ -1,0 +1,554 @@
+{
+  "paketler": [
+    {
+      "id": "akademik-arama",
+      "baslik": "Akademik arama",
+      "aciklama": "Akademik veritabanlarında yayın arar; atıf takibi yapar, açık PDF indirir, kaynakça tutar ve kaynak doğrular.",
+      "yazar": "NogAi",
+      "simge": "mortar-board",
+      "surum": "1.0.0",
+      "dosya": "paketler/akademik-arama-1.0.0.evrenskill",
+      "sha256": "4da22b02af121c08244db27992e8be57ba92aedfc40fcff0f999781fbd03b063"
+    },
+    {
+      "id": "akademik-kanit",
+      "baslik": "Kaynak denetimi ve kanıt",
+      "aciklama": "Kaynakların gerçek olduğunu, geri çekilip çekilmediğini ve yazılan iddiayı destekleyip desteklemediğini denetler; yayınlardan alıntılı kanıt tablosu çıkarır.",
+      "yazar": "NogAi",
+      "simge": "verified",
+      "surum": "1.0.0",
+      "dosya": "paketler/akademik-kanit-1.0.0.evrenskill",
+      "sha256": "0a32984153ba1928b2ec0dbafea30a94e0a1f243fb1d872d891e5539c90bcb33"
+    },
+    {
+      "id": "algorithmic-art",
+      "baslik": "Kodla desen üret (algorithmic-art)",
+      "aciklama": "Akış alanı, daire paketleme, Voronoi, dalga girişimi, ağaç, tuhaf çekici ve karo desenlerini Python ile PNG olarak üretir. Soyut desen, duvar kâğıdı, arka plan, üretken sanat istendiğinde kullan.",
+      "yazar": "anthropics/skills, NogAi uyarlaması",
+      "simge": "sparkle",
+      "surum": "1.0.0",
+      "dosya": "paketler/algorithmic-art-1.0.0.evrenskill",
+      "sha256": "7d5b942a95fba8a3ba83edf7edf280aea90b1f59008100fe81b6c03ec75d7e6d"
+    },
+    {
+      "id": "anlamsal-arama",
+      "baslik": "Anlamsal arama",
+      "aciklama": "Kullanıcının kendi dosyalarında (PDF, Word, PowerPoint, Excel, metin) anlamca arar: sözcükler farklı olsa da ilgili bölümü sayfa numarasıyla bulur. Belgelerden soru yanıtlama, 'bu konu hangi dosyada geçiyor', 'bununla ilgili bölümleri bul' istekleri için.",
+      "yazar": "NogAi",
+      "simge": "search-sparkle",
+      "surum": "1.0.0",
+      "dosya": "paketler/anlamsal-arama-1.0.0.evrenskill",
+      "sha256": "72253916f56dcc438572caa79e7debeb66c8d4d33d058127035418079d6c0e5c"
+    },
+    {
+      "id": "belge-sablonlari",
+      "baslik": "Belge şablonları",
+      "aciklama": "Raporu (kılavuz, literatür taraması, değerlendirme, kısa özet) Word, ders ve proje sunusunu PowerPoint olarak kullanıcının önceki belgelerinin görünümüyle hızlıca üretir. Rapor veya sunu istendiğinde ilk tercih; dergi makalesi için word-belgesi.",
+      "yazar": "NogAi",
+      "simge": "files",
+      "surum": "1.0.0",
+      "dosya": "paketler/belge-sablonlari-1.0.0.evrenskill",
+      "sha256": "7e6a1eafaa7c10379b5e1eb618e19eb73aeb2b02a4aed6ae29e227be70b9bf7f"
+    },
+    {
+      "id": "blender-model",
+      "baslik": "Blender modeli",
+      "aciklama": "Tariften Blender'da çizgi film, dikey Shorts animasyonu, hayvan masalı ve 3B model üretir: konuşan karakterler, kelime kelime altyazı, giyimli ve yürüyen insanlar, köy kahvesi gibi çok kişili sahneler, istenen başka nesneler. Var olan .blend dosyasını değiştirir; .blend, GLB, resim ve video verir.",
+      "yazar": "NogAi",
+      "simge": "person",
+      "surum": "1.2.0",
+      "dosya": "paketler/blender-model-1.2.0.evrenskill",
+      "sha256": "954a42ff8618d5c7f715aa347c8406eeb7e4c0255ef8b0da67a5d11514c029f8"
+    },
+    {
+      "id": "canvas-design",
+      "baslik": "Afiş ve kapak tasarla (canvas-design)",
+      "aciklama": "Afiş, kapak, davetiye, sosyal medya görseli gibi tek sayfalık tasarımı Python ile PDF ve PNG olarak çizer. Fotoğraf üretmez, grafik ve akış şeması için değildir.",
+      "yazar": "anthropics/skills, NogAi uyarlaması",
+      "simge": "paintcan",
+      "surum": "1.0.0",
+      "dosya": "paketler/canvas-design-1.0.0.evrenskill",
+      "sha256": "d164993af435dc1f91d3daca59e83c2ee1e54880bcccec36cebdf37ecc4961eb"
+    },
+    {
+      "id": "cekilis",
+      "baslik": "Çekiliş (raffle-winner-picker)",
+      "aciklama": "Listeden, CSV'den veya Excel'den güvenli rastgele seçimle kazanan ve yedek belirler, tutanak yazar. Çekiliş, kura, rastgele seçim ve gruba rastgele kişi seçme isteklerinde kullan.",
+      "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+      "simge": "gift",
+      "surum": "1.0.0",
+      "dosya": "paketler/cekilis-1.0.0.evrenskill",
+      "sha256": "250a72256433f869cd6286b7f923c29e675137526693ed4a9cb315277bddc792"
+    },
+    {
+      "id": "dosya-duzenle",
+      "baslik": "Dosya düzenle (file-organizer)",
+      "aciklama": "Dağınık klasörü düzenler: türe, tarihe veya içeriğe göre klasörlere ayırır, dosyalara anlaşılır ad verir, aynı dosyaları bulur, faturaları adlandırıp listeler. Önce plan gösterir, onayla taşır, geri alabilir; hiçbir şeyi silmez.",
+      "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+      "simge": "folder-library",
+      "surum": "1.0.0",
+      "dosya": "paketler/dosya-duzenle-1.0.0.evrenskill",
+      "sha256": "41cdb0e805b9b6b3969de0be83568190216ba6f2de466abfe6ea23d1809efe70"
+    },
+    {
+      "id": "egitim-araclari",
+      "baslik": "Eğitim araçları",
+      "aciklama": "Öğretmenler için ücretsiz araçlar. Google Forms anketini veya testini tek seferde kuran kod ve nereye yapıştırılacağının tarifi; sorulardan Word, PDF, web testi, Kahoot, Wayground (Quizizz), Anki, Moodle, H5P ve Scratch dosyası; GeoGebra, Desmos, Colab ve Excalidraw dosyası; hangi aracın ücretsiz olduğu.",
+      "yazar": "NogAi",
+      "simge": "mortar-board",
+      "surum": "1.0.0",
+      "dosya": "paketler/egitim-araclari-1.0.0.evrenskill",
+      "sha256": "3c1b4aa4be3be5f704f990aab996d95034d10e5f0e925ebbac37c0b8e82d02ef"
+    },
+    {
+      "id": "gemini-sor",
+      "baslik": "Gemini'ye sor",
+      "aciklama": "Gemini'ye soru sorar ve yanıtını işte kullanır: API anahtarıyla veya kullanıcının kurduğu Antigravity CLI ile.",
+      "yazar": "NogAi",
+      "simge": "sparkle",
+      "surum": "1.2.0",
+      "dosya": "paketler/gemini-sor-1.2.0.evrenskill",
+      "sha256": "41f21df2e7cf896228e52d248d3350dcb36cf5fe099027163c1a64ae57d13162"
+    },
+    {
+      "id": "gorsel-video-uret",
+      "baslik": "Görsel bul, değiştir, görsel ve video üret",
+      "aciklama": "İnternetten açık lisanslı görsel bulur ve kaynağını kaydeder. Yapay zekâ servisleriyle (OpenAI, FLUX, Google, Runway, Cloudflare, Hugging Face modelleri) görsel ve video üretir, var olan resmi veya şablonu değiştirir, modelleri karşılaştırır, görselden video yapar. Sora ve Midjourney istendiğinde de bunu kullan.",
+      "yazar": "NogAi",
+      "simge": "device-camera-video",
+      "surum": "1.3.1",
+      "dosya": "paketler/gorsel-video-uret-1.3.1.evrenskill",
+      "sha256": "cd67adfced8f54b40d3a35ad6c37c4592e47da0c80551a0b011cdd46b0941081"
+    },
+    {
+      "id": "grill-me",
+      "baslik": "Planımı sına (grill-me)",
+      "aciklama": "Kullanıcının planını, fikrini veya kararını zor sorularla sınar ve netleştirir. 'Planımı sına', 'beni sorgula', 'grill me' denince kullan.",
+      "yazar": "mattpocock/skills, NogAi uyarlaması",
+      "simge": "question",
+      "surum": "1.0.0",
+      "dosya": "paketler/grill-me-1.0.0.evrenskill",
+      "sha256": "6436898562c831dd3f7f41a486e19387c07689c1b450c9770ebeaa0e3b2b484e"
+    },
+    {
+      "id": "haber-tara",
+      "baslik": "Dünya haberleri",
+      "aciklama": "Bugün dünyada ne oldu sorusunu Türkiye, yerel gazeteler, Arap dünyası, Asya, Çin, Avrupa ve uluslararası kaynakların RSS akışlarını tarayarak kaynaklı Türkçe özetle yanıtlar; konuya göre haber arar.",
+      "yazar": "NogAi",
+      "simge": "broadcast",
+      "surum": "1.0.0",
+      "dosya": "paketler/haber-tara-1.0.0.evrenskill",
+      "sha256": "f2dd83077c62623b217f111dec66bef104457e7444eebac70de558405a78a5cb"
+    },
+    {
+      "id": "handoff",
+      "baslik": "İşi devret (handoff)",
+      "aciklama": "Sohbetteki işi, yeni bir sohbetin veya başka bir ajanın kaldığı yerden sürdürebileceği kısa bir devir dosyasına yazar. 'Devret', 'yeni sohbete geçelim', 'handoff' denince kullan.",
+      "yazar": "mattpocock/skills, NogAi uyarlaması",
+      "simge": "export",
+      "surum": "1.0.0",
+      "dosya": "paketler/handoff-1.0.0.evrenskill",
+      "sha256": "b319a93221afb8a2a4fd6b457d42d5932d757dffb38945851886b51a97d67aa6"
+    },
+    {
+      "id": "html-video",
+      "baslik": "HTML'den video (hyperframes)",
+      "aciklama": "HTML ve CSS sahnesinden video yapar (mp4, webm, gif): hareketli yazı, tanıtım, açıklama, sosyal medya videosu, hareketli grafik. Kullanıcı 'video yap', 'animasyonlu tanıtım', 'reels', 'hareketli grafik' isteyince kullan. Var olan videoyu kesmek veya altyazılamak için değil.",
+      "yazar": "heygen-com/hyperframes, NogAi uyarlaması",
+      "simge": "device-camera-video",
+      "surum": "1.0.0",
+      "dosya": "paketler/html-video-1.0.0.evrenskill",
+      "sha256": "1bb0fc515298b43e3caabd63df94a2e708ef62980267f0f2773b427ffb649371"
+    },
+    {
+      "id": "kitap-tara",
+      "baslik": "Kitap tara, çevir, dinle",
+      "aciklama": "Birden çok kitabı (PDF, taranmış PDF, EPUB, Word) konuya göre tarar, ilgili yerleri sayfa numarası ve alıntıyla bulur, çevirir ve sesli okur. Metin ve belge çevirisi, MP3 seslendirme.",
+      "yazar": "NogAi",
+      "simge": "book",
+      "surum": "1.0.2",
+      "dosya": "paketler/kitap-tara-1.0.2.evrenskill",
+      "sha256": "fccf3d70731a3f21d91f6eb872ad189376bb1c2080cf170fc0ca24ad2048ab53"
+    },
+    {
+      "id": "kod-haritasi",
+      "baslik": "Kod haritası",
+      "aciklama": "Bir yazılım projesinin haritasını çıkarır: işlev ve sınıflar nerede tanımlı, kim kimi çağırıyor, bir yer değişirse neresi etkilenir, dosyalar nasıl bağlı. Büyük veya tanınmayan kodu anlama, değişiklik öncesi etki denetimi ve 'bu işlev nerede kullanılıyor' istekleri için. Belge ve PDF araması için değildir.",
+      "yazar": "NogAi",
+      "simge": "type-hierarchy",
+      "surum": "1.0.0",
+      "dosya": "paketler/kod-haritasi-1.0.0.evrenskill",
+      "sha256": "c609e75b921650938e788a51db96e15a85bc73d86c3afff79a5958c898f752f8"
+    },
+    {
+      "id": "kurum-ici-yazi",
+      "baslik": "Kurum içi duyuru ve rapor (internal-comms)",
+      "aciklama": "Kurum içi yazı hazırlar: haftalık durum özeti, yönetime rapor, duyuru, bülten, sık sorulan sorular, olay bildirimi, proje güncellemesi. Resmî yazışma kurallı dilekçe ve üst yazı için değil.",
+      "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+      "simge": "megaphone",
+      "surum": "1.0.0",
+      "dosya": "paketler/kurum-ici-yazi-1.0.0.evrenskill",
+      "sha256": "df4795a8c804f1f4b37ef09fc485dff4d33d76f61ba84baf6766c727d776a160"
+    },
+    {
+      "id": "makale-duzenle",
+      "baslik": "Makale düzenle",
+      "aciklama": "Word makalesini izlenen değişikliklerle düzeltir, yorum ekler, tutarlılığını denetler; hakem revizyonunu yürütür ve yanıt mektubu hazırlar.",
+      "yazar": "NogAi",
+      "simge": "edit",
+      "surum": "1.0.0",
+      "dosya": "paketler/makale-duzenle-1.0.0.evrenskill",
+      "sha256": "2be7f3d3a8b1b7cfeed33f7fd17dddb101e7015a43301c8114080a4fe6be4778"
+    },
+    {
+      "id": "makine-ogrenmesi",
+      "baslik": "Makine öğrenmesi",
+      "aciklama": "Sohbette tarif edilen makine öğrenmesi ve derin öğrenme işini hazır, denenmiş Python betikleriyle yapar: veriyi veya veritabanını inceler, uygun betiği seçip çalıştırır, sonucu açıklar. Tahmin, sınıflandırma, regresyon, satış veya talep tahmini, kümeleme, aykırı kayıt, metin ve resim sınıflandırma, sinir ağı, model eğitme istenince kullan.",
+      "yazar": "NogAi",
+      "simge": "circuit-board",
+      "surum": "1.0.1",
+      "dosya": "paketler/makine-ogrenmesi-1.0.1.evrenskill",
+      "sha256": "c88cc128d42799dc305303b5cbcf441bfb69d67253ad4867fd8e05d3d7ef0bd8"
+    },
+    {
+      "id": "masaustu",
+      "baslik": "Masaüstü kontrolü",
+      "aciklama": "Fareyi ve klavyeyi kontrol eder, ekran görüntüsü alır.",
+      "yazar": "NogAi",
+      "simge": "device-desktop",
+      "surum": "1.0.0",
+      "dosya": "paketler/masaustu-1.0.0.evrenskill",
+      "sha256": "b9279038216263949f7d8cdac26764497c7f4b55c09c8dd00e424af34d003762"
+    },
+    {
+      "id": "matematik-grafik",
+      "baslik": "Matematik ve grafik",
+      "aciklama": "Matematik sorusu çözer (denklem, türev, integral, limit, matris, diferansiyel denklem, olasılık, birim dönüşümü; adım adım), fonksiyon grafiği ve etkileşimli D3, Three.js, ağ görseli çizer, Python ve JavaScript kodunu adım adım gösterir.",
+      "yazar": "NogAi",
+      "simge": "graph-line",
+      "surum": "1.0.0",
+      "dosya": "paketler/matematik-grafik-1.0.0.evrenskill",
+      "sha256": "762fef4616b2fdcdd4a8a7d1511a5b64332a13c1118e3a348e6034c1fb01ad0d"
+    },
+    {
+      "id": "mcp-builder",
+      "baslik": "MCP sunucusu yaz (mcp-builder)",
+      "aciklama": "Bir API'yi veya veriyi Claude, Codex, VS Code gibi programlara bağlayan MCP sunucusu yazdırır ve dener. NogAi Studio'nun kendisine özellik eklemek için değildir.",
+      "yazar": "anthropics/skills, NogAi uyarlaması",
+      "simge": "plug",
+      "surum": "1.0.0",
+      "dosya": "paketler/mcp-builder-1.0.0.evrenskill",
+      "sha256": "5a9ecd87825502a6a0937a5409a113231b7e378b00e0a73a5a549e2f2a005938"
+    },
+    {
+      "id": "motor-teshis",
+      "baslik": "Görsel motoru teşhisi",
+      "aciklama": "Yerel görsel modeli açılmadığında, 'Görsel motoru açılıyor' yazısında takıldığında, çok yavaş kaldığında veya bellek hatası verdiğinde nedeni bulur.",
+      "yazar": "NogAi",
+      "simge": "pulse",
+      "surum": "1.0.0",
+      "dosya": "paketler/motor-teshis-1.0.0.evrenskill",
+      "sha256": "96ac7b0224f612d49ce4d0e49d170caffbfc6368e60e195bc28adcb451d6b5fb"
+    },
+    {
+      "id": "ozgecmis-uyarla",
+      "baslik": "Özgeçmişi ilana uyarla (tailored-resume)",
+      "aciklama": "Özgeçmişi (CV) bir iş veya akademik kadro ilanına göre düzenler, eksikleri ve uygunluğu gösterir, ön yazı hazırlar. 'CV'mi bu ilana göre düzenle' isteğinde kullan.",
+      "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+      "simge": "person",
+      "surum": "1.0.0",
+      "dosya": "paketler/ozgecmis-uyarla-1.0.0.evrenskill",
+      "sha256": "ce8f3dfc6e69e4f3c315db0044a387f8a4779a3eee49d5d0a5cff03d477205a8"
+    },
+    {
+      "id": "pdf-araclari",
+      "baslik": "PDF araçları",
+      "aciklama": "Hazır PDF'ler üzerinde işlem: birleştir, böl, sayfa çıkar/sil/sırala/döndür, Word/PowerPoint/metin/görsele çevir, Word/Excel/görselden PDF, filigran, sayfa no, imza, karartma, küçültme, parola.",
+      "yazar": "NogAi",
+      "simge": "file-pdf",
+      "surum": "1.0.0",
+      "dosya": "paketler/pdf-araclari-1.0.0.evrenskill",
+      "sha256": "cd5cea414b3be71b4d8e36adfbefd2d7dbdccbe893fb3ca88352e34271c23067"
+    },
+    {
+      "id": "pdf-olustur",
+      "baslik": "PDF oluştur",
+      "aciklama": "Rapor, yazı veya notu Türkçe karakter destekli PDF'e dönüştürür; PDF metnini okur. Birleştirme, bölme ve dönüştürme için pdf-araclari kullanılır.",
+      "yazar": "NogAi",
+      "simge": "file-pdf",
+      "surum": "1.0.0",
+      "dosya": "paketler/pdf-olustur-1.0.0.evrenskill",
+      "sha256": "122311fa651e93507b82b1e7ea40d2123b319dc0239422c688abe3bc3549da9d"
+    },
+    {
+      "id": "python-araclari",
+      "baslik": "Python araçları",
+      "aciklama": "556 hazır Python aracı. Podcast (belgeden iki kişilik sohbet), anlatım videosu, sesli okuma, altyazı, video ve ses kesme, resim ve fotoğraf düzenleme, nesne seçme, PSD, ekran görüntülü kılavuz, yazı okuma, simülasyon, animasyon, STL, 3B ve Blender, web, veri, eğitim ve ofis işlerinde sıfırdan kod yazmadan önce aç.",
+      "yazar": "NogAi",
+      "simge": "tools",
+      "surum": "1.0.0",
+      "dosya": "paketler/python-araclari-1.0.0.evrenskill",
+      "sha256": "4da202bca7972ef63624f87741d88957364ba61877b3b80d980bf7e2b986b2db"
+    },
+    {
+      "id": "requesting-code-review",
+      "baslik": "Kod inceleme (requesting-code-review)",
+      "aciklama": "Biten kodu, istenenle karşılaştırarak ikinci bir gözle inceler; hataları önem sırasıyla dosya:satır olarak yazar. İş bitince, birleştirmeden önce veya kullanıcı inceleme isteyince kullan.",
+      "yazar": "obra/superpowers, NogAi uyarlaması",
+      "simge": "git-pull-request",
+      "surum": "1.0.0",
+      "dosya": "paketler/requesting-code-review-1.0.0.evrenskill",
+      "sha256": "13971b16acfe2d7b0c29074612cff7bc11b5f4943262210c5476f65551ba34b9"
+    },
+    {
+      "id": "security-and-hardening",
+      "baslik": "Güvenlik sağlamlaştırma (security-and-hardening)",
+      "aciklama": "Giriş, form, dosya yükleme, veritabanı, dış servis veya kişisel veri içeren kodda güvenlik açıklarını bulur ve kapatır. Yayından önce ve güvenlik incelemesi istendiğinde kullan.",
+      "yazar": "addyosmani/agent-skills, NogAi uyarlaması",
+      "simge": "shield",
+      "surum": "1.0.0",
+      "dosya": "paketler/security-and-hardening-1.0.0.evrenskill",
+      "sha256": "4dd244179fa92745040008438a02d5f430ddf35e240783d9d03fb938cdd55edd"
+    },
+    {
+      "id": "site-kur",
+      "baslik": "Site kur ve paket güvenliği",
+      "aciklama": "Kullanıcı bir web sitesi, web uygulaması, panel, API veya proje tarif edip 'kur, yap, çalıştır, ayağa kaldır' dediğinde aç. Tarifi çalışan projeye çevirir: arayüz, arka yüz, veritabanı ve yönetim panelini kurar, port seçip açar, dener. Blazor, Razor, Django, FastAPI, Flask, Express, statik; ayrıca Laravel, Next.js, Vue, Go gibi diğerleri. Var olan projeyi çalıştırma, sunucu veya masaüstü paketi yapma, pip, npm ve NuGet güvenlik açıklarını bulup güncelleme de buradadır.",
+      "yazar": "NogAi",
+      "simge": "globe",
+      "surum": "1.1.0",
+      "dosya": "paketler/site-kur-1.1.0.evrenskill",
+      "sha256": "64ea62120af606260e00063237eacd7a271f9024b21788dc48242c3552698bbc"
+    },
+    {
+      "id": "slayt-olustur",
+      "baslik": "Slayt oluştur",
+      "aciklama": "Konudan veya belgeden düzenlenebilir PowerPoint (.pptx) sunusu hazırlar.",
+      "yazar": "NogAi",
+      "simge": "preview",
+      "surum": "1.0.0",
+      "dosya": "paketler/slayt-olustur-1.0.0.evrenskill",
+      "sha256": "87a1cc78538d4c09b44074e41cf433edae4c80242d6f9513d53f13228c6d99a3"
+    },
+    {
+      "id": "sosyal-ara",
+      "baslik": "Sosyal medyada ara",
+      "aciklama": "X, YouTube, Facebook, Instagram, Reddit ve Ekşi Sözlük'te konu arar: resmi API olan yerde API ile, olmayan yerde kullanıcının tarayıcısında.",
+      "yazar": "NogAi",
+      "simge": "comment-discussion",
+      "surum": "1.0.0",
+      "dosya": "paketler/sosyal-ara-1.0.0.evrenskill",
+      "sha256": "2c0ee1379fb53b528fb47513ce2870d8a31cb9bc9eb1052e06d4d8336cf47e31"
+    },
+    {
+      "id": "surum-notlari",
+      "baslik": "Sürüm notu yaz (changelog-generator)",
+      "aciklama": "Git geçmişinden kullanıcıların anlayacağı sürüm notu veya değişiklik listesi yazar. 'Sürüm notu', 'changelog', 'bu hafta ne değişti' isteklerinde kullan.",
+      "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+      "simge": "versions",
+      "surum": "1.0.0",
+      "dosya": "paketler/surum-notlari-1.0.0.evrenskill",
+      "sha256": "de6b33fb0410fec43d9ebb6989946514ad19ce2768fbade601dd3e87db5df138"
+    },
+    {
+      "id": "svg-cizici",
+      "baslik": "Şema ve çizim",
+      "aciklama": "Şema, akış şeması, araştırma modeli, PRISMA, zaman çizelgesi, iş takvimi, zihin haritası, simge, logo, afiş, bilgi grafiği çizer; Python kodunu açıklamalı akış şemasına çevirir. Çizimi Python yapar, PNG verir; sohbetle veya elle düzelttirir; TIFF, PDF yapar.",
+      "yazar": "NogAi",
+      "simge": "symbol-color",
+      "surum": "1.1.0",
+      "dosya": "paketler/svg-cizici-1.1.0.evrenskill",
+      "sha256": "976d76dc6975bdeb56d9d1555600bd3ee14d5e989db45acccbd3653e69dc7ec2"
+    },
+    {
+      "id": "systematic-debugging",
+      "baslik": "Sistemli hata ayıklama (systematic-debugging)",
+      "aciklama": "Hata, başarısız test veya beklenmeyen davranışta düzeltme önermeden önce kök nedeni kanıtla bulur. Bir düzeltme işe yaramadıysa mutlaka kullan.",
+      "yazar": "obra/superpowers, NogAi uyarlaması",
+      "simge": "debug-alt",
+      "surum": "1.0.0",
+      "dosya": "paketler/systematic-debugging-1.0.0.evrenskill",
+      "sha256": "de765a3565d96c50c9090c62987b7ff282f77fb25ab1c6e324054123eb8b871c"
+    },
+    {
+      "id": "tarayici",
+      "baslik": "Tarayıcı kontrolü",
+      "aciklama": "Gerçek tarayıcıda sayfa açar; tıklar, form doldurur, dosya yükler ve indirir, ekran görüntüsü alır.",
+      "yazar": "NogAi",
+      "simge": "browser",
+      "surum": "1.4.0",
+      "dosya": "paketler/tarayici-1.4.0.evrenskill",
+      "sha256": "6425214efe80288566c8ae47c79f43607a490a9408d384a8c08ed22d81961eb8"
+    },
+    {
+      "id": "tarayici-ajani",
+      "baslik": "Tarayıcı ajanı (browser-use)",
+      "aciklama": "Çok adımlı web işini tek istekle baştan sona yapar: birkaç siteyi gezip karşılaştırma, sayfa sayfa liste toplama, arama kutusu ve süzgeç kullanma. Tek sayfa okumak veya kullanıcının izleyeceği form işleri için değil.",
+      "yazar": "browser-use, NogAi uyarlaması",
+      "simge": "browser",
+      "surum": "1.0.0",
+      "dosya": "paketler/tarayici-ajani-1.0.0.evrenskill",
+      "sha256": "f23aad233f5c2afd3e58d3baedf7607a5ce5ae0253b76e9857debbb8f6840b33"
+    },
+    {
+      "id": "tarayici-tarama",
+      "baslik": "Tarayıcıda akademik tarama",
+      "aciklama": "Kullanıcının izniyle, onun bilgisayarındaki tarayıcıda ve ağında akademik sitelerde arar; üniversite erişimiyle açılan yayın sayfasını okur.",
+      "yazar": "NogAi",
+      "simge": "browser",
+      "surum": "1.1.0",
+      "dosya": "paketler/tarayici-tarama-1.1.0.evrenskill",
+      "sha256": "802e72c93dd8c57ff8d6dc3971b7470a4472bea05e5a74463f1ba5ea3a59abd0"
+    },
+    {
+      "id": "teach",
+      "baslik": "Konu öğret (teach)",
+      "aciklama": "Bir konuyu birkaç oturumda, kısa etkileşimli derslerle öğretir ve ilerlemeyi klasörde tutar. 'Bana X öğret' denince kullan. Tek soruluk açıklama için gerekmez.",
+      "yazar": "mattpocock/skills, NogAi uyarlaması",
+      "simge": "mortar-board",
+      "surum": "1.0.0",
+      "dosya": "paketler/teach-1.0.0.evrenskill",
+      "sha256": "44ee09a756a85c93a06035478ba62d52ab4b6aa923eb5921b8e410933870fe41"
+    },
+    {
+      "id": "teknik-cizim",
+      "baslik": "Teknik çizim",
+      "aciklama": "Tarif edilen parça veya makineyi FreeCAD'de parametrik 3B model ve ölçülü teknik resim (FCStd, STEP, PDF, SVG, DXF) olarak çizer; çizimleri Word/PDF çizim dosyasında toplar.",
+      "yazar": "NogAi",
+      "simge": "tools",
+      "surum": "1.0.0",
+      "dosya": "paketler/teknik-cizim-1.0.0.evrenskill",
+      "sha256": "2dedc5c351102ba7d7fefbbd9378ee9687f1ff6125d438a9dab8a1b7dabc82a4"
+    },
+    {
+      "id": "test-driven-development",
+      "baslik": "Önce test (test-driven-development)",
+      "aciklama": "Yeni özellik veya hata düzeltmesinde önce başarısız testi, sonra kodu yazdırır. Testli çalışan projelerde veya kullanıcı test istediğinde kullan.",
+      "yazar": "obra/superpowers, NogAi uyarlaması",
+      "simge": "pass",
+      "surum": "1.0.0",
+      "dosya": "paketler/test-driven-development-1.0.0.evrenskill",
+      "sha256": "81652a8aa2c30a2e96b8545892899b432d5f77540ece9a66c9c089d0fc070ce2"
+    },
+    {
+      "id": "theme-factory",
+      "baslik": "Tema uygula (theme-factory)",
+      "aciklama": "Site, HTML rapor, sunu veya PDF'e uyumlu renk ve yazı teması verir. 10 hazır tema var, kurum renginden yenisi üretilir. Görünüm düzgünleşsin, tema, renk istendiğinde kullan.",
+      "yazar": "anthropics/skills, NogAi uyarlaması",
+      "simge": "symbol-color",
+      "surum": "1.0.0",
+      "dosya": "paketler/theme-factory-1.0.0.evrenskill",
+      "sha256": "0540a189b515ca71a1fe79819ef122b8ef5acbbfac6519cf837c390303832aa5"
+    },
+    {
+      "id": "toplanti-analizi",
+      "baslik": "Toplantı analizi (meeting-insights)",
+      "aciklama": "Toplantı veya görüşme dökümünü inceler: konuşma payları, soru ve dinleme alışkanlıkları, kararlar, yapılacaklar, söylenmeden geçilen konular. Döküm dosyası (txt, vtt, srt, docx) verilince kullan. Yalnızca özet istenirse de uygundur.",
+      "yazar": "ComposioHQ/awesome-claude-skills, NogAi uyarlaması",
+      "simge": "organization",
+      "surum": "1.0.0",
+      "dosya": "paketler/toplanti-analizi-1.0.0.evrenskill",
+      "sha256": "1a0f52b4eb1c11f50aff30db1b6e9cc92efe48d41faa56b080ab29a79de27ab3"
+    },
+    {
+      "id": "topluluk-oku",
+      "baslik": "GitHub ve V2EX oku (Agent-Reach)",
+      "aciklama": "GitHub'da açık depo ve tartışma arar, deponun README ve dosyalarını, konu ve pull request yorumlarını okur; V2EX yazılım forumunu okur. 'Şu iş için hazır depo var mı', 'bu hatayı başkaları nasıl çözmüş', GitHub adresi verilince kullan.",
+      "yazar": "Panniantong/Agent-Reach, NogAi uyarlaması",
+      "simge": "comment-discussion",
+      "surum": "1.0.0",
+      "dosya": "paketler/topluluk-oku-1.0.0.evrenskill",
+      "sha256": "bae6c72f09e6717b8467d0259e24dcf030e98778fdf7c31d479f8d9622a075c7"
+    },
+    {
+      "id": "uygulama-incele",
+      "baslik": "Uygulama inceleme (rea)",
+      "aciklama": "Bir programı çalıştırmadan inceler: bağlandığı adresler, kütüphaneleri, IPC kanalları, korumaları, açıkta kalmış anahtarlar, iki sürüm arasındaki fark. Electron/JavaScript uygulaması, exe, dll, so ve apk için.",
+      "yazar": "morluto/rea, NogAi uyarlaması",
+      "simge": "microscope",
+      "surum": "1.0.0",
+      "dosya": "paketler/uygulama-incele-1.0.0.evrenskill",
+      "sha256": "84dfb880d968d7d0fcc2f739ebbe05b6f4849f03c1ab880d79a782ef36526684"
+    },
+    {
+      "id": "uzun-gorev",
+      "baslik": "Uzun görev planı (AutoGPT)",
+      "aciklama": "Birkaç oturum sürebilecek büyük işi yazılı planla yürütür: hedef, adımlar, bitti ölçütü ve kanıt projede saklanır, takılınca plan değişir, sonra kaldığı yerden sürer. 'Sonuna kadar götür', 'kaldığımız yerden devam et' istekleri ve çok aşamalı işler için. Tek yanıtlık işler için değil.",
+      "yazar": "Significant-Gravitas/AutoGPT, NogAi uyarlaması",
+      "simge": "checklist",
+      "surum": "1.0.0",
+      "dosya": "paketler/uzun-gorev-1.0.0.evrenskill",
+      "sha256": "2ffbc9550735e772762edefe93f9cb92f57847a143006bc96075877bf182b61f"
+    },
+    {
+      "id": "veri-analizi",
+      "baslik": "Veri analizi",
+      "aciklama": "Bir veya birden çok CSV, Excel, SPSS, SQLite ve Word tablosunu birlikte inceler, tablolar arası bağlantıları bulur, SQL Server, MySQL ve PostgreSQL sunucularına bağlanır, SQL ile sorgular; istatistik testleri, grafik ve temel makine öğrenmesi yapar. Veri, tablo veya veritabanı analizi istendiğinde kullan.",
+      "yazar": "NogAi",
+      "simge": "graph",
+      "surum": "2.1.0",
+      "dosya": "paketler/veri-analizi-2.1.0.evrenskill",
+      "sha256": "d6f4dc64785b85dbdfcb7ff85f035c8e0530ec16f1caeb03c471cef089208a42"
+    },
+    {
+      "id": "video-studyo",
+      "baslik": "Video ve slayt stüdyosu",
+      "aciklama": "Sohbetle video ve ses düzenler: keser, böler, birleştirir, araya ekler, sesi ayırır, konuşmayı metne çevirir, altyazı, yazı ve müzik ekler, klasördeki veya belgedeki fotoğraflardan istenen stilde, geçişli, müziğe uyan video ya da SlaytFilm taslağı yapar.",
+      "yazar": "NogAi",
+      "simge": "device-camera-video",
+      "surum": "1.3.1",
+      "dosya": "paketler/video-studyo-1.3.1.evrenskill",
+      "sha256": "147eed1e6aa6677a6480b6e11083e7d4f5aed672032575e11f43094322f5914a"
+    },
+    {
+      "id": "web-arama",
+      "baslik": "Web'de ara",
+      "aciklama": "İnternette güncel bilgi arar, sayfa okur ve kaynaklı araştırma yapar.",
+      "yazar": "NogAi",
+      "simge": "globe",
+      "surum": "1.0.0",
+      "dosya": "paketler/web-arama-1.0.0.evrenskill",
+      "sha256": "a5aeb00a727929c5b1c01e6118101f97bd678ead94b74818211c341f0e076136"
+    },
+    {
+      "id": "web-design-guidelines",
+      "baslik": "Arayüz denetimi (web-design-guidelines)",
+      "aciklama": "Site veya uygulama arayüzünü erişilebilirlik, form, odak, telefon ve performans kurallarına göre denetler, dosya:satır listesi verir. Arayüz inceleme isteklerinde kullan.",
+      "yazar": "vercel-labs/agent-skills, NogAi uyarlaması",
+      "simge": "checklist",
+      "surum": "1.0.0",
+      "dosya": "paketler/web-design-guidelines-1.0.0.evrenskill",
+      "sha256": "7897cdf0b45d2bb3b6462636ab7357d5f75d9903b2e355751ad5f1fa7636f91d"
+    },
+    {
+      "id": "webapp-testing",
+      "baslik": "Site deneme (webapp-testing)",
+      "aciklama": "Yazılan sitenin gerçek tarayıcıda çalıştığını dener: düğme ve form adımları, konsol ve ağ hataları, telefon görünümü, kırık bağlantı, ekran görüntüsü.",
+      "yazar": "anthropics/skills, NogAi uyarlaması",
+      "simge": "beaker",
+      "surum": "1.0.0",
+      "dosya": "paketler/webapp-testing-1.0.0.evrenskill",
+      "sha256": "d6fd4ef2e0ffcbcfb220d4ad9d0cdf809b2689ecc125771e5885116730815678"
+    },
+    {
+      "id": "word-belgesi",
+      "baslik": "Word belgesi",
+      "aciklama": "Makale, rapor, tez bölümü veya bildiriyi Word (.docx) olarak yazar; metin içi atıf ve kaynakça ekler, stiller arasında çevirir.",
+      "yazar": "NogAi",
+      "simge": "file-text",
+      "surum": "1.0.0",
+      "dosya": "paketler/word-belgesi-1.0.0.evrenskill",
+      "sha256": "158c9c3ecf80889d56c80fc402ed11c59b1b726f68add1f49fba73a356768eba"
+    },
+    {
+      "id": "yardimci-modeller",
+      "baslik": "Yardımcı modeller",
+      "aciklama": "Taranmış sayfadan yazı okuma (OCR), ses tanıma, görsel sorma, uzun belge özetleme, çeviri ve sınıflama işlerini Evren'in uygun modellerine yaptırır; ana modelin kredisini korur.",
+      "yazar": "NogAi",
+      "simge": "server-process",
+      "surum": "1.0.0",
+      "dosya": "paketler/yardimci-modeller-1.0.0.evrenskill",
+      "sha256": "dff3a3fa8ea8671f8237c9bffa70a317f717ff1a2a03792d82c9a39a717b4d7f"
+    }
+  ]
+}

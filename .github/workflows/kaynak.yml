@@ -1,0 +1,30 @@
+name: Kaynak kodu aç
+# Depoya kaynak.zip yüklenince içeriğini kaynak/ klasörüne açar ve zip'i siler.
+on:
+  push:
+    branches: [main]
+    paths: [kaynak.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: katalog
+jobs:
+  kaynak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Aç
+        run: |
+          [ -f kaynak.zip ] || exit 0
+          gecici="$(mktemp -d)"
+          unzip -q kaynak.zip -d "$gecici"
+          test -f "$gecici/kaynak/BENIOKU.md"
+          git rm -rq --ignore-unmatch kaynak
+          mv "$gecici/kaynak" kaynak
+          git rm -q --cached kaynak.zip
+          git add -f kaynak
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || { git commit -q -m "Kaynak kodu güncelle"; git push; }
