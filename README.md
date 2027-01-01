@@ -2,15 +2,15 @@
 
 <p align="center"><b>Türkçe yazarak iş yaptırdığınız, bilgisayarınıza kurulan bir yapay zekâ programı.</b></p>
 
-<p align="center"><a href="../../releases/download/v1.20.0/NogAiStudio-Kurulum-1.20.0.exe"><img src="gorseller/indir.png" width="480" alt="Windows için hemen indir"></a></p>
+<p align="center"><a href="../../releases/download/v1.20.2/NogAiStudio-Kurulum-1.20.2.exe"><img src="gorseller/indir.png" width="480" alt="Windows için hemen indir"></a></p>
 
-<p align="center">Sürüm 1.20.0 · <a href="GUNCELLEME-NOTLARI.md">Yenilikler</a> · <a href="https://nogai.com.tr">nogai.com.tr</a></p>
+<p align="center">Sürüm 1.20.2 · <a href="GUNCELLEME-NOTLARI.md">Yenilikler</a> · <a href="https://nogai.com.tr">nogai.com.tr</a></p>
 
 <p align="center">
-<a href="../../releases/download/v1.20.0/NogAiStudio-Kurulum-1.20.0.exe"><img src="gorseller/indir-windows.png" width="162" alt="Windows 10 ve 11 için indir"></a>
-<a href="../../releases/download/v1.20.0/NogAiStudio-1.20.0-mac-arm64.dmg"><img src="gorseller/indir-mac.png" width="162" alt="Mac, M1 ve sonrası için indir"></a>
-<a href="../../releases/download/v1.20.0/NogAiStudio-1.20.0-mac-x64.dmg"><img src="gorseller/indir-mac-intel.png" width="162" alt="Mac, Intel işlemci için indir"></a>
-<a href="../../releases/download/v1.20.0/NogAiStudio-1.20.0-linux-x64.deb"><img src="gorseller/indir-linux.png" width="162" alt="Ubuntu ve Debian için indir"></a>
+<a href="../../releases/download/v1.20.2/NogAiStudio-Kurulum-1.20.2.exe"><img src="gorseller/indir-windows.png" width="162" alt="Windows 10 ve 11 için indir"></a>
+<a href="../../releases/download/v1.20.2/NogAiStudio-1.20.2-mac-arm64.dmg"><img src="gorseller/indir-mac.png" width="162" alt="Mac, M1 ve sonrası için indir"></a>
+<a href="../../releases/download/v1.20.2/NogAiStudio-1.20.2-mac-x64.dmg"><img src="gorseller/indir-mac-intel.png" width="162" alt="Mac, Intel işlemci için indir"></a>
+<a href="../../releases/download/v1.20.2/NogAiStudio-1.20.2-linux-x64.deb"><img src="gorseller/indir-linux.png" width="162" alt="Ubuntu ve Debian için indir"></a>
 </p>
 
 <p align="center">Düğmeye basınca dosya iner. İndirdikten sonra: <a href="#kurulum">nasıl kurulur?</a></p>
@@ -88,10 +88,10 @@ Kendi bilgisayarınıza uygun dosyanın adına basın, inmeye başlar. Bütün s
 
 | Bilgisayarınız | İndirilecek dosya |
 |---|---|
-| Windows 10 veya 11 (64 bit) | [NogAiStudio-Kurulum-1.19.4.exe](../../releases/download/v1.19.4/NogAiStudio-Kurulum-1.19.4.exe) |
-| Mac, Apple M serisi işlemci (M1 ve sonrası) | [NogAiStudio-1.19.4-mac-arm64.dmg](../../releases/download/v1.19.4/NogAiStudio-1.19.4-mac-arm64.dmg) |
-| Mac, Intel işlemci | [NogAiStudio-1.19.4-mac-x64.dmg](../../releases/download/v1.19.4/NogAiStudio-1.19.4-mac-x64.dmg) |
-| Ubuntu 22.04 ve üstü, Debian 12 ve üstü (64 bit) | [NogAiStudio-1.19.4-linux-x64.deb](../../releases/download/v1.19.4/NogAiStudio-1.19.4-linux-x64.deb) |
+| Windows 10 veya 11 (64 bit) | [NogAiStudio-Kurulum-1.20.2.exe](../../releases/download/v1.20.2/NogAiStudio-Kurulum-1.20.2.exe) |
+| Mac, Apple M serisi işlemci (M1 ve sonrası) | [NogAiStudio-1.20.2-mac-arm64.dmg](../../releases/download/v1.20.2/NogAiStudio-1.20.2-mac-arm64.dmg) |
+| Mac, Intel işlemci | [NogAiStudio-1.20.2-mac-x64.dmg](../../releases/download/v1.20.2/NogAiStudio-1.20.2-mac-x64.dmg) |
+| Ubuntu 22.04 ve üstü, Debian 12 ve üstü (64 bit) | [NogAiStudio-1.20.2-linux-x64.deb](../../releases/download/v1.20.2/NogAiStudio-1.20.2-linux-x64.deb) |
 
 Mac'te macOS 14 veya üstü gerekir. İşlemcinizi Apple menüsü > **Bu Mac Hakkında** bölümünde görürsünüz.
 
