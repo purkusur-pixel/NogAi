@@ -1,6 +1,8 @@
 """Derlenmiş Windows klasöründen kurulum dosyasını yapar.
 
-win_paket.py --kaynak <derle.py çıktısı> --simge <evren.ico> --cikti <klasör> [--onceki <eski derleme> ...] [--kucuk <eski derleme> ...]
+win_paket.py --kaynak <derle.py çıktısı> --simge <evren.ico> --cikti <klasör> [--surum <x.y.z>] [--onceki <eski derleme> ...] [--kucuk <eski derleme> ...]
+--surum: çıktı adında ve kurulumda kullanılacak sürüm. Verilmezse paket/paket_yaz.py'deki sürüm kullanılır.
+         İş akışı bunu hedef etiketten geçirir; böylece dosya adı etiketle her zaman aynı olur.
 --onceki: içeriği değişmemiş dosyaları kurulu sürümden tanımak için (en çok 2; yalnızca 1.19.1 ve öncesi için gerekir, sonrakilerin zaman damgası içerikten gelir).
 --kucuk:  verilen sürümlerin hepsinden güncelleyebilen, yalnızca değişen dosyaları taşıyan NogAiStudio-Guncelleme-<en eski>-<yeni>.exe de yapılır.
 """
@@ -39,7 +41,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for x in ("kaynak", "simge", "cikti"): p.add_argument("--" + x, required=True, type=Path)
     for x in ("onceki", "kucuk"): p.add_argument("--" + x, nargs="*", default=[], type=Path)
-    a = p.parse_args(); k, a.cikti, a.simge = a.kaynak.resolve(), a.cikti.resolve(), a.simge.resolve(); assert len(a.onceki) <= 2 and surum(k) == SURUM
+    p.add_argument("--surum", default=None)
+    a = p.parse_args(); k, a.cikti, a.simge = a.kaynak.resolve(), a.cikti.resolve(), a.simge.resolve()
+    if a.surum:
+        SURUM = a.surum
+    assert len(a.onceki) <= 2 and surum(k) == SURUM, f"kaynak sürümü {surum(k)}, beklenen {SURUM}"
     yeni, eski = tara(k), [tara(x) for x in a.onceki]
     satir = ["BASLIK"] + ["D" + d.relative_to(k).as_posix().replace("/", "\\") for d in sorted(k.rglob("*")) if d.is_dir()]
     for ad, (boy, _, oz) in yeni.items():

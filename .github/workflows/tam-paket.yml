@@ -83,7 +83,8 @@ jobs:
           python3 kaynak/paket/win_paket.py \
             --kaynak "$WIN_KOK" \
             --simge "$WIN_KOK/resources/app/resources/win32/code.ico" \
-            --cikti /tmp/win-cikti
+            --cikti /tmp/win-cikti \
+            --surum "$SURUM"
           gh release upload "$ETIKET" "/tmp/win-cikti/NogAiStudio-Kurulum-${SURUM}.exe" --clobber
 
   linux:
