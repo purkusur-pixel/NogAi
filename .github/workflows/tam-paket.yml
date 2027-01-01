@@ -170,8 +170,20 @@ jobs:
           xattr -cr "/tmp/mac-stage/NogAi Studio.app" || true
           codesign --force --sign - "/tmp/mac-stage/NogAi Studio.app"
           ln -s /Applications /tmp/mac-stage/Applications
-          hdiutil create -volname "NogAi Studio" -srcfolder /tmp/mac-stage -ov -format UDZO "/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg"
-          gh release upload "$ETIKET" "/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg" --clobber
+          # hdiutil create ara sıra "Resource busy" ile düşer (runner'daki artık bağlama noktaları);
+          # aynı çalışmada ikinci kez denenince geçer. Bu yüzden 3 kez, aralarda bekleyip denenir.
+          CIKTI="/tmp/mac-cikti/NogAiStudio-${SURUM}-${ARCH}.dmg"
+          for deneme in 1 2 3; do
+            rm -f "$CIKTI"
+            if hdiutil create -volname "NogAi Studio" -srcfolder /tmp/mac-stage -ov -format UDZO "$CIKTI"; then
+              break
+            fi
+            echo "hdiutil create ${deneme}. denemede başarısız, 20 sn sonra yeniden denenecek"
+            [ "$deneme" = 3 ] && exit 1
+            sleep 20
+          done
+          test -s "$CIKTI"
+          gh release upload "$ETIKET" "$CIKTI" --clobber
 
   katalog:
     needs: [hazirla, windows, linux, macos]
