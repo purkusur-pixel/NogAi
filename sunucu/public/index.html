@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d0f">
+  <title>NogAi Studio — Türkçe Masaüstü Yapay Zekâ ve 256-Bit P2P Mobil Kontrol</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/simge.png">
+  <link rel="apple-touch-icon" href="/simge.png">
+  <link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+  <!-- Üst Menü: Ana Sayfa ve Yan Sekmede Telefondan Yönet (PWA) -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="/simge.png" alt="NogAi Studio">
+      <span>NogAi Studio</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Ana sekmeler">
+      <button class="tab active" id="tabHome" role="tab" aria-selected="true">Ana Sayfa</button>
+      <button class="tab" id="tabPwa" role="tab" aria-selected="false">📱 Telefondan Yönet (PWA)</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="pill" id="topStatus" hidden>Bağlı değil</span>
+      <button class="btn sm primary" id="btnInstallPwa" hidden>Ana Ekrana Ekle</button>
+    </div>
+  </header>
+
+  <!-- 1. ANA SAYFA SEKMESİ (NogAi Studio Resmi İndirme & Tanıtım) -->
+  <main class="home-wrap" id="homeView">
+    <img class="hero-logo" src="/simge.png" alt="NogAi Studio">
+    <h1>NogAi Studio</h1>
+    <p class="hero-sub">Türkçe yazarak iş yaptırdığınız, bilgisayarınıza kurulan bir yapay zekâ programı.</p>
+
+    <a class="cta-win" id="dlWinHero" href="https://github.com/purkusur-pixel/NogAi/releases/latest">
+      <strong>⬇ Windows için hemen indir</strong>
+      <small>Ücretsiz · Windows 10 ve 11</small>
+    </a>
+
+    <div class="ver-line">
+      Sürüm <strong id="verLabel">1.20.0</strong> ·
+      <a href="https://github.com/purkusur-pixel/NogAi/blob/main/GUNCELLEME-NOTLARI.md" target="_blank" rel="noopener">Yenilikler</a> ·
+      <a href="https://github.com/purkusur-pixel/NogAi" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="os-grid">
+      <a class="os-card" id="dlWin" href="https://github.com/purkusur-pixel/NogAi/releases/latest">
+        <div class="os-body">
+          <div class="os-ico">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="#ffffff" aria-hidden="true"><path d="M2 3.5L11 2.2V11.3H2V3.5ZM12.3 2L22 0.6V11.3H12.3V2ZM2 12.6H11V21.7L2 20.4V12.6ZM12.3 12.6H22V23.4L12.3 22V12.6Z"/></svg>
+          </div>
+          <h3>Windows</h3><p>10 ve 11</p>
+        </div>
+        <div class="os-dl">⬇ İndir</div>
+      </a>
+      <a class="os-card" id="dlMacArm" href="https://github.com/purkusur-pixel/NogAi/releases/latest">
+        <div class="os-body">
+          <div class="os-ico">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="#ffffff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+          </div>
+          <h3>Mac</h3><p>M1 ve sonrası</p>
+        </div>
+        <div class="os-dl">⬇ İndir</div>
+      </a>
+      <a class="os-card" id="dlMacX64" href="https://github.com/purkusur-pixel/NogAi/releases/latest">
+        <div class="os-body">
+          <div class="os-ico">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="#ffffff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+          </div>
+          <h3>Mac</h3><p>Intel işlemci</p>
+        </div>
+        <div class="os-dl">⬇ İndir</div>
+      </a>
+      <a class="os-card" id="dlLinux" href="https://github.com/purkusur-pixel/NogAi/releases/latest">
+        <div class="os-body">
+          <div class="os-ico">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="#ffffff" aria-hidden="true"><path d="M12 2c-2.2 0-3.6 1.7-3.6 4.1 0 .9.2 1.7.5 2.4-.9 1.2-2.1 2.9-2.5 5-.3 1.4-.1 2.7.5 3.6-.5.5-1.4.8-1.4 1.5 0 .7 1.1 1.4 2.8 1.4 1.1 0 2-.3 2.6-.7.4.1.7.2 1.1.2s.7-.1 1.1-.2c.6.4 1.5.7 2.6.7 1.7 0 2.8-.7 2.8-1.4 0-.7-.9-1-1.4-1.5.6-.9.8-2.2.5-3.6-.4-2.1-1.6-3.8-2.5-5 .3-.7.5-1.5.5-2.4C15.6 3.7 14.2 2 12 2zm-1.4 3.5a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zm2.8 0a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zM12 7.2c.9 0 1.6.4 1.6.8 0 .5-.7 1-1.6 1s-1.6-.5-1.6-1c0-.4.7-.8 1.6-.8zm0 3.3c1.6 0 2.9 1.9 2.9 4.3 0 1.9-1.2 3.1-2.9 3.1s-2.9-1.2-2.9-3.1c0-2.4 1.3-4.3 2.9-4.3z"/></svg>
+          </div>
+          <h3>Linux</h3><p>Ubuntu ve Debian</p>
+        </div>
+        <div class="os-dl">⬇ İndir</div>
+      </a>
+    </div>
+
+    <p style="color:var(--muted);font-size:13.5px">
+      Düğmeye basınca dosya iner. Kurulum adımları:
+      <a href="https://github.com/purkusur-pixel/NogAi#kurulum" target="_blank" rel="noopener">nasıl kurulur?</a>
+    </p>
+
+    <div class="feat-grid">
+      <div class="feat">
+        <h3>📱 256-Bit P2P Telefon Kontrolü</h3>
+        <p>Üstteki <b>Telefondan Yönet (PWA)</b> sekmesinden PC'nizdeki karekodu okutun. Sunucuda anahtar ve veri tutulmaz; P2P açıldığı saniye sunucu devreden çıkar.</p>
+      </div>
+      <div class="feat">
+        <h3>⚡ Yalnızca Değişen Dosyalar Güncellenir</h3>
+        <p>NogAi Studio içinden güncelle dediğinizde tüm proje silinip yeniden kurulmaz; yalnızca değişen dosyalar saniyeler içinde yerine yazılır.</p>
+      </div>
+      <div class="feat">
+        <h3>🔒 Tam Gizlilik ve Onay Kartları</h3>
+        <p>Dosya değiştirme, komut çalıştırma ve dış bağlantılar onayınıza gelir. Telefon bağlıyken PC üst çubuğunda her zaman güvenlik bildirimi görünür.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2. TELEFONDAN YÖNET (PWA) SEKMESİ -->
+  <section class="pwa-wrap" id="pwaView">
+    <!-- Eşleştirme Ekranı (Anahtar yoksa) -->
+    <div class="pair-box" id="pairBox">
+      <h2>📱 Telefonu PC ile Eşleştir</h2>
+      <p>PC'deki NogAi Studio uygulamasında <b>Ayarlar &gt; Telefon (P2P)</b> sayfasını açıp karekodu oluşturun ve aşağıdan okutun.</p>
+
+      <div class="pair-actions">
+        <button class="btn primary" id="btnScanQr">📷 Karekod Okut</button>
+        <label class="btn" style="cursor:pointer">
+          🔑 .key Dosyası Seç
+          <input type="file" id="fileKey" accept=".key,.txt" hidden>
+        </label>
+      </div>
+
+      <div class="qr-video-wrap" id="qrVideoWrap">
+        <video id="qrVideo" playsinline muted></video>
+        <button class="btn sm danger" id="btnStopQr" style="position:absolute;top:8px;right:8px">Kamerayı Kapat</button>
+      </div>
+
+      <div id="pairError" style="color:var(--red);font-size:13px;margin:8px 0;display:none"></div>
+
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;color:var(--muted);font-size:13px">Kamerasız / Elle Anahtar Yapıştır</summary>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <input class="pair-input" id="manualKey" type="password" placeholder="256-bit anahtar veya QR bağlantısı">
+          <button class="btn primary sm" id="btnSaveManual">Bağlan</button>
+        </div>
+      </details>
+
+      <p class="pair-note">
+        🔒 <b>Sıfır-Sızıntılı Güvenlik:</b> 256-bit anahtar yalnızca telefonunuzun yerel hafızasında saklanır, sunucuya asla gönderilmez.
+      </p>
+    </div>
+
+    <!-- Aktif Mobil NogAi Arayüzü (Eşli ise — tam ekran, üst site çubuğu gizli) -->
+    <div class="m-app" id="mApp">
+      <div class="m-bar">
+        <button class="btn sm" id="btnChats" title="Tüm projelerin sohbetleri">💬</button>
+        <div class="m-title" id="mTitle">PC bekleniyor…</div>
+        <span class="m-bar-stat" id="mMiniStat">…</span>
+        <button class="btn sm" id="btnFiles" title="Proje dosyaları">📁</button>
+        <button class="btn sm" id="btnTerm" title="Canlı PowerShell Terminali">&gt;_</button>
+        <button class="btn sm danger" id="btnUnpair" title="Eşleşmeyi Kopar">✕</button>
+      </div>
+
+      <div class="m-plan" id="mPlan" hidden></div>
+      <div class="m-main" id="mStream"></div>
+
+      <div class="m-foot">
+        <div class="m-ekler" id="mEkler"></div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px">
+          <button class="btn sm" id="btnNewChat">+ Yeni</button>
+          <button class="btn sm" id="btnTurbo">⚡ Turbo: Kapalı</button>
+          <label class="btn sm" style="cursor:pointer" title="Her türlü dosya ekle (zip, rar, resim, video, pdf…)">
+            📎 Dosya Ekle
+            <input type="file" id="chatFileIn" multiple hidden>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:4px;color:var(--muted);margin-left:auto">
+            <input type="checkbox" id="chkRelay"> Köprü
+          </label>
+        </div>
+        <div class="m-foot-row">
+          <textarea id="mInput" rows="1" placeholder="PC'deki NogAi'ye yazın…"></textarea>
+          <button class="btn primary" id="btnSend">Gönder</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Çekmeceler: Tüm Sohbetler / Dosyalar / Canlı PowerShell / Fark / Medya Önizleme -->
+  <div class="drawer" id="drawerChats">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <b>💬 Tüm Sohbetler</b>
+        <button class="btn sm" id="btnGoHome" title="Ana Sayfa">🏠</button>
+        <button class="btn sm" id="closeChats">Kapat</button>
+      </div>
+      <input class="pair-input" id="chatSearch" placeholder="Tüm projelerde ara…">
+      <select class="pair-input" id="chatFolderFilter"><option value="">Tüm klasörler</option></select>
+      <div class="drawer-list" id="chatList"></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawerFiles">
+    <div class="drawer-panel full">
+      <div class="drawer-head">
+        <b id="filesTitle">📁 Dosyalar</b>
+        <label class="btn sm primary" style="cursor:pointer">
+          ⬆ Yükle
+          <input type="file" id="folderFileIn" multiple hidden>
+        </label>
+        <button class="btn sm" id="filesUp">⬆ Üst</button>
+        <button class="btn sm" id="closeFiles">Kapat</button>
+      </div>
+      <div class="drawer-list" id="filesList"></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawerPreview">
+    <div class="drawer-panel full">
+      <div class="drawer-head">
+        <b id="prevTitle">Önizleme</b>
+        <a class="btn sm primary" id="prevDownload" download>⬇ İndir</a>
+        <button class="btn sm" id="closePreview">Kapat</button>
+      </div>
+      <div id="prevBody" style="flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#07080a;border-radius:10px;padding:10px"></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawerTerm">
+    <div class="drawer-panel full">
+      <div class="drawer-head">
+        <b>&gt;_ Canlı PowerShell Terminali</b>
+        <button class="btn sm danger" id="termKill">Durdur</button>
+        <button class="btn sm" id="closeTerm">Kapat</button>
+      </div>
+      <div class="term-out" id="termOut">Aktif proje klasöründe komut çalıştırmak için aşağıya yazın…\n</div>
+      <div style="display:flex;gap:6px">
+        <input class="pair-input" id="termIn" placeholder="Komut yazın (ör. dir, git status, py --version)">
+        <button class="btn primary sm" id="termRun">Çalıştır</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawerDiff">
+    <div class="drawer-panel full">
+      <div class="drawer-head">
+        <b id="diffTitle">Kod Farkı</b>
+        <button class="btn sm" id="closeDiff">Kapat</button>
+      </div>
+      <div class="term-out" id="diffBody"></div>
+    </div>
+  </div>
+
+  <script src="/jsqr.js"></script>
+  <script src="/p2p-web.js"></script>
+  <script src="/mobil.js"></script>
+</body>
+</html>

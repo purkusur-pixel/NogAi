@@ -17,6 +17,7 @@ const { Git } = require('./lib/git');
 const { Depolar } = require('./lib/depo');
 const llm = require('./lib/llm');
 const masaustu = require('./lib/masaustupanel');
+const antigravity = require('./lib/antigravitypanel');
 const { TelefonSenkron } = require('./lib/telefon');
 
 async function activate(context) {
@@ -86,6 +87,9 @@ async function activate(context) {
   o.masaustu = masaustu.kur(o);
   context.subscriptions.push({ dispose: () => o.masaustu.durdur() });
   if (ayarlar.v.masaustu?.acik) o.masaustu.baslat().catch((e) => vscode.window.showErrorMessage(`Claude Desktop bağlantısı açılamadı: ${e.message}`));
+  o.antigravity = antigravity.kur(o);
+  context.subscriptions.push({ dispose: () => o.antigravity.durdur() });
+  if (ayarlar.v.antigravity?.acik !== false) o.antigravity.baslat().catch((e) => vscode.window.showErrorMessage(`Antigravity MCP köprüsü açılamadı: ${e.message}`));
   o.telefon = new TelefonSenkron(o);
   context.subscriptions.push({ dispose: () => o.telefon.dispose() });
   o.telefon.baslat().catch(() => {});

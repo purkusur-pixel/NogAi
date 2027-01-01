@@ -52,6 +52,7 @@ const VARSAYILAN = {
   gunlukSinir: 0,           // ana modelde günlük token sınırı; 0: sınırsız
   depo: { hesaplar: [], klasorler: [] },   // Git hesapları (anahtarları kasada) ve klasör-depo eşleşmeleri
   masaustu: { acik: false },   // skill'leri Claude Desktop'a açan yerel bağlantı
+  antigravity: { acik: true, onayKipi: 'otomatik', kodCalistir: true }, // Antigravity tam kontrol MCP köprüsü
   site: '',   // güncelleme ve paket kaynağı: GitHub deposu (kullanici/depo) veya https sitesi
   yerelBaglam: 16384,       // bilgisayarda çalışan modele ayrılan bağlam (token)
   yerelDisari: false,       // yerel model seçiliyken ek işler internetteki API'ye gidebilir mi

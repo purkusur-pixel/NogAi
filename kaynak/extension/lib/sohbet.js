@@ -148,7 +148,7 @@ class Sohbet {
       case 'gonder': if (this.bakilan) throw new Error('Başka bir sohbette iş sürerken bu sohbet yalnızca okunur. İş bitince yazabilirsiniz.'); return this.al(String(m.metin || ''), m.ekler || []);
       case 'durdur': this.kuyruk = []; for (const o of this.onaylar.values()) o.coz({ izin: false, not: 'Durduruldu.' }); this.kesici?.abort(); return;
       case 'onay': return this.onaylar.get(m.id)?.coz({ izin: !!m.izin, hep: !!m.hep, not: String(m.not || '').slice(0, 4000) });
-      case 'yeni': return this.yeni();
+      case 'yeni': if (w && this.o.telefon) this.o.telefon.etkinKok = ''; return this.yeni();
       case 'projeAc': return this.projeAc(String(m.kok || ''), m.id && String(m.id));
       case 'ac':
         if (this.kesici) { this.bakilan = m.id === this.s.id ? null : JSON.parse(fs.readFileSync(this.dosya(m.id), 'utf8')); return this.durumGonder(); }
@@ -379,7 +379,10 @@ class Sohbet {
   async gorselOkur() { const s = this.o.ayarlar.saglayici(); return !s.yerel && (await this.o.ayarlar.baglanti()).gorsel; }
 
   async tur({ metin, ekler }, sinyal) {
-    const s = this.s, kok = this.o.kok();
+    const s = this.s;
+    // Telefondan başka projenin sohbeti açıldıysa o klasörde çalış; aksi halde PC'de açık klasör.
+    const tk = this.o.telefon?.etkinKok;
+    const kok = (tk && fs.existsSync(tk) && (!s.kok || ayniYol(s.kok, tk))) ? tk : this.o.kok();
     s.kok = kok;
     if (!s.baslik) s.baslik = (metin.trim().split('\n')[0] || ekler[0]?.ad || 'Sohbet').slice(0, 60);
     s.ogeler.push({ tip: 'kullanici', metin, ekler: ekler.map((e) => e.ad) });

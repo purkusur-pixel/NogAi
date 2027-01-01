@@ -22,7 +22,7 @@ class AyarPaneli {
     this.p = vscode.window.createWebviewPanel('evren.ayarlar', 'NogAi Ayarları', vscode.ViewColumn.One,
       { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(this.o.context.extensionUri, 'media')] });
     this.p.iconPath = vscode.Uri.joinPath(this.o.context.extensionUri, 'media', 'logo.svg');
-    this.p.webview.html = sayfa(this.p.webview, this.o.context.extensionUri, 'ayarlar', '', ['gorselmodel', 'depo', 'masaustu', 'telefon']);
+    this.p.webview.html = sayfa(this.p.webview, this.o.context.extensionUri, 'ayarlar', '', ['gorselmodel', 'depo', 'masaustu', 'antigravity', 'telefon']);
     this.p.onDidDispose(() => { this.p = null; this.acildi = false; this.bekleyen = null; });
     this.p.webview.onDidReceiveMessage(async (m) => {
       if (m.t === 'baglanti' && /^https:\/\//.test(m.adres)) return vscode.env.openExternal(vscode.Uri.parse(m.adres));
@@ -581,6 +581,6 @@ const YONTEM = {
   },
 };
 
-Object.assign(YONTEM, require('./gorselpanel').YONTEM, require('./depopanel').YONTEM, require('./masaustupanel').YONTEM);
+Object.assign(YONTEM, require('./gorselpanel').YONTEM, require('./depopanel').YONTEM, require('./masaustupanel').YONTEM, require('./antigravitypanel').YONTEM);
 
 module.exports = { AyarPaneli, YONTEM };

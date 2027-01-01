@@ -1,0 +1,19 @@
+{
+  "name": "NogAi Studio — Mobil Kontrol",
+  "short_name": "NogAi Mobil",
+  "description": "NogAi Studio masaüstü ajanınızı telefonunuzdan 256-bit P2P ile yönetin.",
+  "start_url": "/mobil",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0d0f",
+  "theme_color": "#0c0d0f",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/simge.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

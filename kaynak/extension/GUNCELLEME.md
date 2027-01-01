@@ -2,6 +2,21 @@
 
 Her sürümün yenilikleri, düzeltmeleri ve kaldırılanları burada yazar.
 
+## 1.20.2 (1 Ocak 2027)
+
+### Yeni
+
+- **Antigravity Tam Kontrol MCP Köprüsü (`nogai-kontrol`):** **Ayarlar > Antigravity (MCP)** sayfası ve 14 tam kapsamlı MCP aracıyla NogAi Studio artık Google Antigravity, Python/Node betikleri ve diğer MCP istemcileri tarafından kodla %100 yönetilebilir: uygulama başlatma/yeniden yükleme, sohbet gönderme ve okuma, onay kartları ve Turbo yönetimi, 55+ skill çalıştırma ve Python kodundan yeni skill üretme, model/API/RAG ayarları, proje geçişi, güncelleme ve canlı JS/VS Code API otomasyonu (`nogai_kod_calistir`).
+- **Çevrimdışı ve otomatik başlatmalı MCP sunucusu:** NogAi Studio kapalıyken bile MCP sunucusu durum, sohbet, ayar ve skill okuma/yazma işlemlerine yanıt verir; canlı görev gönderildiğinde NogAi Studio'yu kendiliğinden başlatıp bağlanır.
+
+## 1.20.1 (1 Ocak 2027)
+
+### Yeni
+
+- **Telefonda satır içi resim, video ve ses önizleme:** Ajanın ürettiği görseller, videolar ve ses dosyaları 256-bit P2P üzerinden doğrudan telefon sohbet ekranında önizlenir ve indirilebilir.
+- **Telefondan her türlü dosya yükleme:** Sohbet altındaki **📎 Dosya Ekle** veya Dosyalar çekmesindeki **⬆ Yükle** ile `.zip`, `.rar`, resim, video, PDF ve her türlü dosya 256-bit şifreli P2P üzerinden PC'deki proje klasörüne aktarılıp ajana eklenebilir.
+- **Tam ekran mobil PWA:** Eşli telefon modunda üst web sitesi çubuğu gizlenerek tam ekran uygulama alanı sağlanır.
+
 ## 1.20.0 (31 Aralık 2026)
 
 ### Yeni

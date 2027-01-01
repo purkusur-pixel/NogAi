@@ -1,5 +1,5 @@
 'use strict';
-/* global vs, el, simge, markdown, gorselCiz, depoCiz, masaustuCiz, masaustuGeldi, telefonCiz */
+/* global vs, el, simge, markdown, gorselCiz, depoCiz, masaustuCiz, masaustuGeldi, antigravityCiz, antigravityGeldi, telefonCiz */
 let D = null, bolum = 'model', acik = null, taslak = null, ekleme = false, sartlar = null, paketler = null, arama = '';
 const bekleyen = new Map(); let no = 0;
 const cagir = (ad, veri) => new Promise((coz, at) => { bekleyen.set(++no, { coz, at }); vs.postMessage({ t: 'cagir', no, ad, veri }); });
@@ -9,7 +9,7 @@ kok.append(nav, ana);
 
 let yerGor = null;
 const yazilar = {};
-const BOLUM = { model: ['key', 'Model ve API'], modeller: ['add', 'Model ekle'], gorsel: ['device-camera', 'Görsel modeli'], telefon: ['device-mobile', 'Telefon (P2P)'], depo: ['github', 'GitHub ve depolar'], skiller: ['extensions', "Skill'ler"], masaustu: ['plug', 'Claude Desktop'], belgeler: ['library', 'Belgeler (RAG)'], ajan: ['settings', 'Ajan ve görünüm'], kilavuz: ['book', 'Kılavuz'], guncelleme: ['history', 'Güncelleme notları'] };
+const BOLUM = { model: ['key', 'Model ve API'], modeller: ['add', 'Model ekle'], gorsel: ['device-camera', 'Görsel modeli'], telefon: ['device-mobile', 'Telefon (P2P)'], depo: ['github', 'GitHub ve depolar'], skiller: ['extensions', "Skill'ler"], antigravity: ['hubot', 'Antigravity (MCP)'], masaustu: ['plug', 'Claude Desktop'], belgeler: ['library', 'Belgeler (RAG)'], ajan: ['settings', 'Ajan ve görünüm'], kilavuz: ['book', 'Kılavuz'], guncelleme: ['history', 'Güncelleme notları'] };
 
 /** Düğme: iş sürerken kapanır, hatayı yanındaki satıra yazar. */
 function is(ad, fn, { sinif = '', sonuc, surerken } = {}) {
@@ -31,7 +31,7 @@ function ciz() {
   if (!D) return;
   nav.replaceChildren(el('button', { sinif: 'geri', onclick: () => cagir('geri') }, simge('arrow-left'), 'Ajan ekranı'), ...Object.entries(BOLUM).map(([k, [s, t]]) => el('button', { 'aria-current': k === bolum ? 'page' : null, onclick: () => { bolum = k; acik = taslak = sartlar = null; ekleme = false; ciz(); } }, simge(s), t)), el('small', {}, `NogAi Studio ${D.surum}`));
   hata.textContent = '';
-  ana.replaceChildren(hata, ...{ model: modelCiz, modeller: modellerCiz, skiller: skillerCiz, belgeler: belgelerCiz, ajan: ajanCiz, kilavuz: () => yaziCiz('kilavuz'), guncelleme: () => yaziCiz('guncelleme'), gorsel: () => gorselCiz(), depo: () => depoCiz(), masaustu: () => masaustuCiz(), telefon: () => telefonCiz() }[bolum]().flat(2).filter(Boolean));
+  ana.replaceChildren(hata, ...{ model: modelCiz, modeller: modellerCiz, skiller: skillerCiz, belgeler: belgelerCiz, ajan: ajanCiz, kilavuz: () => yaziCiz('kilavuz'), guncelleme: () => yaziCiz('guncelleme'), gorsel: () => gorselCiz(), depo: () => depoCiz(), antigravity: () => antigravityCiz(), masaustu: () => masaustuCiz(), telefon: () => telefonCiz() }[bolum]().flat(2).filter(Boolean));
 }
 
 // ------------------------------------------------------------------ model ve API
@@ -405,6 +405,7 @@ addEventListener('message', ({ data: m }) => {
     if (simdi.length === once.length) simdi.forEach((s, i) => { [s.className, s.textContent] = once[i]; });
     scrollTo(0, y);
   } else if (m.t === 'masaustu') masaustuGeldi(m.d);
+  else if (m.t === 'antigravity') antigravityGeldi(m.d);
   else if (m.t === 'git') { bolum = m.bolum; yerGor = m.yer || null; acik = null; M.yerel = null; taslak = m.taslak || null; ekleme = !!m.ekle; sartlar = null; if (m.paketler) { paketler = { bekle: true }; paketGetir(); } if (m.skill) ac(m.skill); else ciz(); }
 });
 cagir('basla').then((d) => { D = d; ciz(); });
