@@ -8,7 +8,7 @@
       },
       "darwin-arm64": {
         "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-mac-arm64.dmg",
-        "sha256": "97ec55b5c4e58c188572c0201c31d235d57b7f395660ce3690c8312a41159a95"
+        "sha256": "eb05cabebbe2aa38d7ebe4da0b405e0ea7ecf6948046dd6dd3dc9937cf54cfe3"
       },
       "darwin-x64": {
         "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-mac-x64.dmg",
