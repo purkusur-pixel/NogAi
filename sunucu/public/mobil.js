@@ -41,13 +41,13 @@
   $('tabPwa').onclick = () => setTab('pwa');
 
   // GitHub'dan son sürüm ve tam kurulum indirme bağlantılarını tazele (ana sayfa)
-  // Not: Yeni sürümde yalnızca artımlı fark paketi varsa, sıfırdan kurulum düğmeleri son tam kurulum sürümüne (v1.19.4) yönlenir;
-  // kurulan uygulama açılışta 1.20.0+ artımlı güncellemesini otomatik alır.
+  // Not: Yeni sürümde yalnızca artımlı fark paketi varsa, sıfırdan kurulum düğmeleri son tam kurulum sürümüne (v1.20.2) yönlenir;
+  // kurulan uygulama açılışta artımlı güncellemeyi otomatik alır.
   const TAM_YEDEK = {
-    'win32-x64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-Kurulum-1.19.4.exe',
-    'darwin-arm64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-mac-arm64.dmg',
-    'darwin-x64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-mac-x64.dmg',
-    'linux-x64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.19.4/NogAiStudio-1.19.4-linux-x64.deb',
+    'win32-x64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-Kurulum-1.20.2.exe',
+    'darwin-arm64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-mac-arm64.dmg',
+    'darwin-x64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-mac-x64.dmg',
+    'linux-x64': 'https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-linux-x64.deb',
   };
   const uygulaIndir = (d) => {
     const win = d['win32-x64']?.dosya && !/Guncelleme-/.test(d['win32-x64'].dosya) ? d['win32-x64'].dosya : TAM_YEDEK['win32-x64'];
