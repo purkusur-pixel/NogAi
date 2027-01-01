@@ -1,17 +1,23 @@
 {
   "surum": "1.20.2",
+  "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-Kurulum-1.20.2.exe",
+  "sha256": "80cf502f7e16a4e6767344735124e5bc82da60c3c206cf94fdadf006dd5c19eb",
   "dosyalar": {
+    "win32-x64": {
+      "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-Kurulum-1.20.2.exe",
+      "sha256": "80cf502f7e16a4e6767344735124e5bc82da60c3c206cf94fdadf006dd5c19eb"
+    },
     "linux-x64": {
       "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-linux-x64.deb",
       "sha256": "ddc90859f5f45f9bfd74ce61a871d8dad32c31219511d3b3556e423da8ab1144"
     },
     "darwin-arm64": {
       "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-mac-arm64.dmg",
-      "sha256": "eb05cabebbe2aa38d7ebe4da0b405e0ea7ecf6948046dd6dd3dc9937cf54cfe3"
+      "sha256": "bf2e0b6a6c295288a777fa317f14c565133ad337b486f2f8fc848d54fa343802"
     },
     "darwin-x64": {
       "dosya": "https://github.com/purkusur-pixel/NogAi/releases/download/v1.20.2/NogAiStudio-1.20.2-mac-x64.dmg",
-      "sha256": "f3166bd13489ac98224208227016fc5ea21a32ad898e948a43bc7575bf43291c"
+      "sha256": "c4637ff5005f366fe41182fe75969d2402188c4997c412908d54e6d332d2dcd3"
     }
   },
   "notlar": "### Yeni\n\n- **Antigravity Tam Kontrol MCP Köprüsü (`nogai-kontrol`):** **Ayarlar > Antigravity (MCP)** sayfasından tek tıkla Antigravity'ye ekleyin; NogAi Studio'nun sohbetlerini, ajanını, onaylarını, Turbo kipini, 55+ skill'ini, model/API ayarlarını, projelerini, güncellemelerini ve canlı JS/VS Code API otomasyonunu (`nogai_kod_calistir`) kodla %100 kontrol edin.\n- **Çevrimdışı MCP & Python SDK (`araclar/nogai_kontrol.py`):** NogAi Studio kapalıyken bile MCP sunucusu yanıt verir, gerektiğinde uygulamayı otomatik başlatır ve 127.0.0.1 üzerinde 256-bit Bearer korumalı köprüye bağlanır.\n- **Dosya bazlı artımlı güncelleme (`NogAiStudio-Fark-1.20.2.zip`):** Yalnızca değişen dosyalar yerinde güncellenir; ayarlar, anahtarlar ve sohbetler korunur.\n",
