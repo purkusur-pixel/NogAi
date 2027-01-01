@@ -120,7 +120,7 @@ Mac'te macOS 14 veya üstü gerekir. İşlemcinizi Apple menüsü > **Bu Mac Hak
 Dosyayı indirdiğiniz klasörde terminal açıp şunu yazın:
 
 ```
-sudo apt install ./NogAiStudio-1.19.4-linux-x64.deb
+sudo apt install ./NogAiStudio-1.20.2-linux-x64.deb
 ```
 
 Program, uygulama menüsünde **NogAi Studio** adıyla görünür.
